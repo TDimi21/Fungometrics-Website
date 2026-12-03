@@ -181,7 +181,7 @@ const submitClaimForm = async () => {
     const response = await axios.post(api_url + 'player/join', dataForm)
     const body = response?.data || {}
 
-    if (body?.data?.next_action === 'verify_contact') { claimChallenge.value = body.data; claimStep.value = 'verify'; return }
+    if (['verify_contact', 'confirm_profile'].includes(body?.data?.next_action)) { claimChallenge.value = body.data; claimStep.value = 'verify'; return }
     throw new Error('Contact verification is unavailable. Please try again later.')
   } catch (error) {
     const message = error?.response?.data?.message || error?.message || 'Could not claim profile. Please try again.'

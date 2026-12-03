@@ -50,7 +50,7 @@ class JoinTeamByCode extends Controller
 
         return response()->json([
             'code' => '018',
-            'message' => isset($result['challenge_id']) ? 'Enter the verification code sent to your contact.' : 'Complete your profile setup to continue.',
+            'message' => ($result['next_action'] ?? null) === 'verify_contact' ? 'Enter the verification code sent to your contact.' : 'Confirm your profile and complete setup to continue.',
             'status' => 'success',
             'data' => $result,
         ])->header('Cache-Control', 'no-store');

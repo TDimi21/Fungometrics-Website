@@ -2,6 +2,7 @@
 namespace Tests\Concerns;
 trait VerifiesPlayerContact {
     protected function claimVerifiedTeam(array $payload) {
+        config(['player_claim.verify_contact'=>true]);
         $code=null;
         $this->mock(\App\Services\Security\PlayerClaimCodeDelivery::class, function($mock) use (&$code) {
             $mock->shouldReceive('send')->once()->andReturnUsing(function($contact,$sent) use (&$code) {$code=$sent;});

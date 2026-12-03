@@ -18,7 +18,7 @@ class PlayerProfileClaimService
     {
     }
 
-    /** Start contact verification; a team code never issues an authentication token. */
+    /** Find matching profiles; confirmation is required before issuing a restricted setup token. */
     public function claim(string $contact, string $teamCode, Request $request): array
     {
         return app(PlayerContactVerification::class)->start($contact, $teamCode);

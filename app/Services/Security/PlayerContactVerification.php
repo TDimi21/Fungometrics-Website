@@ -39,6 +39,10 @@ class PlayerContactVerification {
         if (!$team || $this->matches($team->id,$contact)->isEmpty()) $this->fail();
         $code=(string)random_int(100000,999999);
         $challenge=PlayerClaimChallenge::create(['team_id'=>$team->id,'contact'=>$contact,'contact_hash'=>$hash,'code_hash'=>Hash::make($code),'expires_at'=>now()->addMinutes(10)]);
+        if (!config('player_claim.verify_contact')) {
+            return ['next_action'=>'confirm_profile','challenge_id'=>$challenge->id]
+                + $this->verify($challenge->id,$code);
+        }
         try { app(PlayerClaimCodeDelivery::class)->send($contact,$code); }
         catch (\Throwable $e) { $challenge->delete(); $this->fail('We could not send your verification code. Try again when connected, or ask your coach to check the contact.'); }
         return ['next_action'=>'verify_contact','challenge_id'=>$challenge->id,'delivery'=>str_contains($contact,'@')?'email':'sms','expires_in'=>600];
@@ -65,7 +69,7 @@ class PlayerContactVerification {
             if (!$this->matches($c->team_id,$c->contact)->contains('id',$playerId)) $this->fail();
             $player=User::lockForUpdate()->findOrFail($playerId);
             $c->update(['used_at'=>now()]);
-            app(SecurityAuditLogger::class)->record('player_claim.contact_verified', $player->id, $c->team_id, request());
+            app(SecurityAuditLogger::class)->record('player_claim.profile_confirmed', $player->id, $c->team_id, request());
             if (filled($player->password)) return ['next_action'=>'sign_in','team_code'=>Team::find($c->team_id)?->join_code];
             $player->tokens()->where('name','like','profile_claim%')->delete();
             $token=$player->createToken('profile_claim:'.$c->team_id,['profile-claim'],now()->addMinutes(10));

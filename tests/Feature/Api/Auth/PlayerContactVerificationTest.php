@@ -6,6 +6,25 @@ use App\Services\Security\PlayerClaimCodeDelivery;
 use Laravel\Sanctum\PersonalAccessToken;
 class PlayerContactVerificationTest extends TestCase {
     private string $code='';
+    protected function setUp(): void {
+        parent::setUp();
+        config(['player_claim.verify_contact'=>true]);
+    }
+    public function test_claim_without_delivery_confirms_profile_and_prevents_replay(): void {
+        [$team,$player]=$this->roster();
+        config(['player_claim.verify_contact'=>false]);
+        $this->mock(PlayerClaimCodeDelivery::class,fn($mock)=>$mock->shouldNotReceive('send'));
+        $this->postJson('/api/player/join',['contact'=>'nobody@example.com','team_code'=>'ABC123'])->assertUnprocessable();
+        $result=$this->postJson('/api/player/join',['contact'=>$player->phone,'team_code'=>'ABC123'])
+            ->assertOk()->assertJsonPath('data.next_action','confirm_profile')->assertJsonMissingPath('data.token')->json('data');
+        $payload=['challenge_id'=>$result['challenge_id'],'selection_token'=>$result['selection_token'],'player_id'=>$player->id];
+        $this->postJson('/api/player/claim/confirm-profile',[...$payload,'player_id'=>User::factory()->create()->id])->assertUnprocessable();
+        $response=$this->postJson('/api/player/claim/confirm-profile',$payload)->assertOk()->assertJsonPath('data.next_action','setup');
+        $token=PersonalAccessToken::findToken($response->json('data.token'));
+        $this->assertSame($player->id,$token->tokenable_id);
+        $this->assertSame(['profile-claim'],$token->abilities);
+        $this->postJson('/api/player/claim/confirm-profile',$payload)->assertUnprocessable();
+    }
     private function roster($phone='5558675309') {
         $team=Team::factory()->create(['join_code'=>'ABC123']);
         $player=User::factory()->create(['type'=>'player','phone'=>$phone,'password'=>null,'status'=>true]);
