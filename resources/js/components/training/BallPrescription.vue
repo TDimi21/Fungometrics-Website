@@ -1,12 +1,13 @@
 <script setup>
 import {computed,ref} from 'vue'
+import {createWeightPrescription} from '@/features/training/weightReps'
 import {ballCatalog,ballKits} from '@/features/training/referencePrescriptions'
 const props=defineProps({exercise:Object})
 const kit=ref('All')
 const rows=computed(()=>props.exercise.metadata.weight_prescriptions ||= [])
 const available=computed(()=>ballCatalog.filter(b=>!ballKits[kit.value] || ballKits[kit.value].includes(b.grams)))
 const volume=computed(()=>rows.value.reduce((n,r)=>n+Number(r.sets||0)*Number(r.reps||0),0))
-function toggle(ball){const i=rows.value.findIndex(r=>r.ball_id===ball.id);if(i>=0){rows.value.splice(i,1);return}rows.value.push({ball_id:ball.id,label:ball.color,color:ball.hex,weight:ball.id==='baseball'?5:ball.grams,unit:ball.id==='baseball'?'oz':'g',sets:1,reps:5,target_mph:null})}
+function toggle(ball){const i=rows.value.findIndex(r=>r.ball_id===ball.id);if(i>=0){rows.value.splice(i,1);return}rows.value.push(createWeightPrescription(ball))}
 </script>
 <template>
  <div class="ball-prescription">

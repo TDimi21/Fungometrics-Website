@@ -56,3 +56,42 @@ html[data-ui-theme='light'] {
 @media(max-width:660px){.training-workspace{padding:12px}.training-hero{padding:20px 16px;border-radius:15px;margin:10px 0 14px}.training-name h1{font-size:27px}.training-hero .training-actions button{flex:1;padding:9px 7px;font-size:12px}.training-stats{font-size:11px;gap:10px}.training-sections nav{grid-template-columns:repeat(2,minmax(0,1fr))}.training-sections nav button{font-size:12px;padding:6px}.training-number{min-width:25px;height:25px}.training-section-header{padding:18px 14px 9px}.training-section-header h2{font-size:21px}.training-section-note{padding:0 14px}.training-section-header .training-blue{font-size:12px;padding:8px}.training-drill-row{grid-template-columns:18px minmax(0,1fr) auto;gap:5px}.training-drill-title{grid-column:2}.training-prescription{grid-row:2;grid-column:2/4}.training-row-actions{grid-column:3;grid-row:1}.training-dialog-position{padding:6px;align-items:flex-end}.training-sheet{max-height:95dvh;border-radius:19px 19px 8px 8px}.training-sheet>header,.training-sheet>footer,.training-sheet-body{padding:15px}.training-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.training-dialog input,.training-dialog textarea,.training-dialog select{font-size:16px!important}.ball-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ball-grid .ball-tile{flex-direction:column;text-align:center;padding:9px 5px}.training-breadcrumb{font-size:11px;gap:8px}.training-picker-results article{gap:5px}.training-picker-results .training-video{font-size:11px;padding:8px}.training-picker-results article>button{padding:10px}}
 
 .training-workspace .training-glass:hover{background:#ffffff1f}.training-dialog .script-builder button{background:#282f44;color:white}.training-dialog .script-builder h2{color:white}
+
+/* Two choices across, with prescriptions adjustable directly in the builder. */
+.training-picker-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.training-picker-results article{min-width:0;display:flex;flex-direction:column;align-items:stretch;margin:0}
+.training-picker-results article>button{width:100%;height:100%;min-width:0;align-items:flex-start}
+.training-picker-results article>button>span:last-child{min-width:0}
+.training-picker-results .training-video{align-self:flex-start}
+.training-drill-dose{min-width:0;display:flex;flex-direction:column;gap:6px}
+.training-rep-control{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.training-workspace .training-rep-control button{min-width:40px;min-height:44px;padding:6px;font-size:20px}
+.training-rep-control span{font-size:13px;font-weight:700;text-align:center}
+@media(max-width:660px){.training-drill-dose{grid-row:2;grid-column:2/4}.training-rep-control{justify-content:flex-start;gap:14px}}
+@media(max-width:480px){.training-picker-results{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep consecutive selected drills visually distinct as the list changes. */
+.training-workspace{--training-row-alternate:#15253a}
+html[data-ui-theme='light'] .training-workspace{--training-row-alternate:#eef3f9}
+.training-workspace .training-drill-row{background:var(--app-surface,#0a1020)}
+.training-workspace .training-drill-row:nth-of-type(even){background:var(--training-row-alternate)}
+.training-workspace .training-drill-row:hover,.training-workspace .training-drill-row:focus-within{box-shadow:inset 3px 0 var(--training-link)}
+
+.plyo-weight-control{display:flex;flex-direction:column;gap:8px;min-width:0}
+.training-workspace .training-weight-select{width:100%;font-size:12px;padding:8px}
+.plyo-selected-weight{padding:8px;border:1px solid var(--training-line);border-radius:10px;background:var(--app-surface-soft,#111827);min-width:0}
+.plyo-weight-heading{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.plyo-weight-heading strong{flex:1;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.plyo-weight-heading small{display:block;font-size:10px;color:var(--app-text-soft,#b9bec7)}
+.plyo-weight-heading .ball-orb{width:18px;height:18px}
+.training-workspace .plyo-weight-heading button{padding:3px;min-height:32px;min-width:26px;border:0;background:none}
+.plyo-selected-weight .training-rep-control{gap:3px}
+.training-workspace .plyo-selected-weight .training-rep-control button{min-width:32px}
+
+.training-drill-row-weighted{grid-template-columns:24px minmax(0,1fr) auto}
+.training-drill-row-weighted .training-drill-title{grid-column:2;grid-row:1}
+.training-drill-row-weighted .training-row-actions{grid-column:3;grid-row:1}
+.training-drill-row-weighted .training-drill-dose{grid-column:2/4;grid-row:2}
+.training-drill-row-weighted .plyo-weight-control{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.training-workspace .training-drill-row-weighted .training-weight-select{width:auto;flex:0 0 auto;min-height:44px;padding:10px 14px}
+.training-drill-row-weighted .plyo-selected-weight{flex:0 1 170px;width:170px;max-width:100%}
