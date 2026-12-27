@@ -110,7 +110,7 @@ class AccountDeletionService
             $this->deleteReferencedPhotos($user->id);
             if (Schema::hasTable('player_videos')) {
                 foreach (\App\Models\PlayerVideo::where('player_id', $user->id)->get() as $video) {
-                    Storage::disk('player_videos')->delete($video->path);
+                    Storage::disk('player_videos')->delete([$video->path, 'thumbnails/'.$video->id.'.jpg']);
                     $video->delete();
                 }
                 $this->deleteWhere('player_video_shares', 'coach_id', $user->id);

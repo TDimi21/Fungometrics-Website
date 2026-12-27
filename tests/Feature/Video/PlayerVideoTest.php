@@ -68,6 +68,43 @@ class PlayerVideoTest extends TestCase
         $this->login($coach); $this->getJson("/api/player-videos/$id/content")->assertNotFound();
         $this->login($other); $this->getJson("/api/player-videos/$id/content")->assertForbidden();
     }
+    public function test_player_can_upload_directly_to_coach_or_team_across_library_views(): void
+    {
+        Storage::fake('player_videos');
+        $player = $this->actor('player'); $coach = $this->actor('coach'); $other = $this->actor('coach');
+        $team = Team::factory()->create();
+        foreach ([$player, $coach, $other] as $user) $this->grantTeamAccess($user, $team);
+        $this->login($player);
+        $id = $this->upload($player, ['share_team_id' => $team->id, 'share_coach_id' => $coach->id])
+            ->assertCreated()->assertJsonPath('data.shares.0.coach_id', $coach->id)->json('data.id');
+        $this->login($coach);
+        // Web all-player gallery and native player-filtered gallery read the same clip.
+        $this->getJson('/api/player-videos')->assertJsonPath('data.0.id', $id);
+        $this->getJson('/api/player-videos?player_id='.$player->id)->assertJsonPath('data.0.id', $id);
+        $this->getJson("/api/player-videos/$id/content")->assertOk();
+        $this->login($other);
+        $this->getJson('/api/player-videos')->assertJsonCount(0, 'data');
+        $this->getJson("/api/player-videos/$id/content")->assertNotFound();
+        $this->login($player);
+        $teamId = $this->upload($player, ['share_team_id' => $team->id])->assertCreated()->json('data.id');
+        foreach ([$coach, $other] as $viewer) {
+            $this->login($viewer);
+            $this->getJson("/api/player-videos/$teamId/content")->assertOk();
+        }
+    }
+    public function test_invalid_upload_recipient_does_not_save_a_clip(): void
+    {
+        Storage::fake('player_videos');
+        $player = $this->actor('player'); $coach = $this->actor('coach');
+        $team = Team::factory()->create(); $outside = Team::factory()->create();
+        $this->grantTeamAccess($player, $team); $this->grantTeamAccess($coach, $outside);
+        $this->login($player);
+        $this->upload($player, ['share_team_id' => $outside->id])->assertForbidden();
+        $this->upload($player, ['share_team_id' => $team->id, 'share_coach_id' => $coach->id])->assertForbidden();
+        $this->upload($player, ['share_coach_id' => $coach->id])->assertUnprocessable();
+        $this->assertDatabaseCount('player_videos', 0);
+        $this->assertCount(0, Storage::disk('player_videos')->allFiles());
+    }
     public function test_upload_validation_and_context(): void
     {
         Storage::fake('player_videos'); $player = $this->actor('player'); $this->login($player);
@@ -103,9 +140,11 @@ class PlayerVideoTest extends TestCase
         $video->update(['bytes' => 2 * 1024 * 1024 * 1024]);
         $this->upload($player)->assertUnprocessable();
         $this->assertCount(1, Storage::disk('player_videos')->allFiles());
+        Storage::disk('player_videos')->put('thumbnails/'.$id.'.jpg', 'cached preview');
         $auth = $this->postJson('/api/me/account-deletion/authorize', ['password' => 'CorrectPassword1!'])->assertOk();
         $this->deleteJson('/api/me/account', ['confirmation' => 'DELETE', 'confirmation_token' => $auth->json('data.confirmation_token')])->assertOk();
         Storage::disk('player_videos')->assertMissing($path);
+        Storage::disk('player_videos')->assertMissing('thumbnails/'.$id.'.jpg');
         $this->assertDatabaseMissing('player_videos', ['id' => $id]);
     }
 
@@ -116,7 +155,7 @@ class PlayerVideoTest extends TestCase
         $this->instance(\App\Services\Video\VideoDuration::class, new class extends \App\Services\Video\VideoDuration {
             public function validate(UploadedFile $file): float
             {
-                return $this->validateMetadata(['format' => ['duration' => 15], 'streams' => [['codec_type' => 'video']]]);
+                return $this->validateMetadata(['format' => ['duration' => 15.001], 'streams' => [['codec_type' => 'video']]]);
             }
         });
         $this->upload($player)->assertUnprocessable()->assertJsonValidationErrors('video');
@@ -131,6 +170,70 @@ class PlayerVideoTest extends TestCase
         $this->instance(\App\Services\Video\VideoDuration::class, new \App\Services\Video\VideoDuration);
         $this->upload($player)->assertStatus(503);
         $this->assertDatabaseCount('player_videos', 0);
+    }
+
+    public function test_all_players_gallery_only_returns_authorized_videos(): void
+    {
+        Storage::fake('player_videos');
+        $first = $this->actor('player'); $second = $this->actor('player');
+        $coach = $this->actor('coach'); $otherCoach = $this->actor('coach');
+        $team = Team::factory()->create();
+        foreach ([$first, $second, $coach, $otherCoach] as $actor) $this->grantTeamAccess($actor, $team);
+        $this->login($first);
+        $shared = $this->upload($first)->assertCreated()->json('data.id');
+        $this->upload($first)->assertCreated(); // A private clip must never enter the coach gallery.
+        $this->postJson("/api/player-videos/$shared/shares", ['team_id'=>$team->id, 'coach_id'=>$coach->id])->assertOk();
+        $this->login($coach);
+        $uploaded = $this->upload($second, ['team_id'=>$team->id])->assertCreated()->json('data.id');
+        $response = $this->getJson('/api/player-videos')->assertOk()->assertJsonCount(2, 'data');
+        $this->assertEqualsCanonicalizing([$shared, $uploaded], array_column($response->json('data'), 'id'));
+        $this->getJson('/api/player-videos?player_id='.$second->id)->assertJsonCount(1, 'data');
+        $this->login($otherCoach); $this->getJson('/api/player-videos')->assertJsonCount(0, 'data');
+        $this->login($second); $this->getJson('/api/player-videos')->assertJsonCount(1, 'data');
+        $this->login($coach);
+        PlayerTeam::where('user_id', $first->id)->delete();
+        $this->getJson('/api/player-videos')->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $uploaded);
+        CoachTeam::where('coach_id', $coach->id)->delete();
+        $this->getJson('/api/player-videos')->assertJsonCount(0, 'data');
+    }
+
+    public function test_thumbnails_require_current_access_even_when_cached(): void
+    {
+        Storage::fake('player_videos');
+        $player = $this->actor('player'); $coach = $this->actor('coach'); $team = Team::factory()->create();
+        $this->grantTeamAccess($player, $team); $this->grantTeamAccess($coach, $team);
+        $this->login($player); $id = $this->upload($player)->assertCreated()->json('data.id');
+        $poster = 'thumbnails/'.$id.'.jpg';
+        Storage::disk('player_videos')->put($poster, 'private thumbnail');
+        $share = $this->postJson("/api/player-videos/$id/shares", ['team_id'=>$team->id])->assertOk()->json('data.shares.0.id');
+        $this->login($coach);
+        $this->get("/api/player-videos/$id/thumbnail")->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+        $this->login($player); $this->deleteJson("/api/player-videos/$id/shares/$share")->assertNoContent();
+        $this->login($coach); $this->getJson("/api/player-videos/$id/thumbnail")->assertNotFound();
+        $this->login($player); $this->deleteJson("/api/player-videos/$id")->assertNoContent();
+        Storage::disk('player_videos')->assertMissing($poster);
+    }
+
+    public function test_real_clip_upload_generates_a_private_thumbnail(): void
+    {
+        $probe = new \Symfony\Component\Process\Process([config('player_videos.ffmpeg_binary'), '-version']);
+        try { $probe->run(); } catch (\Throwable $e) { $this->markTestSkipped('FFmpeg is not installed.'); }
+        if (!$probe->isSuccessful()) $this->markTestSkipped('FFmpeg is not installed.');
+        Storage::fake('player_videos');
+        $file = tempnam(sys_get_temp_dir(), 'fmtrx-video-').'.mp4';
+        try {
+            $process = new \Symfony\Component\Process\Process([config('player_videos.ffmpeg_binary'), '-v', 'error', '-f', 'lavfi', '-i', 'color=c=blue:s=320x180:d=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-an', '-y', $file]);
+            $process->setTimeout(20); $process->mustRun();
+            $this->instance(\App\Services\Video\VideoDuration::class, new \App\Services\Video\VideoDuration);
+            $player = $this->actor('player'); $this->login($player);
+            $id = $this->upload($player, ['video'=>new UploadedFile($file, 'preview.mp4', 'video/mp4', null, true)])->assertCreated()->json('data.id');
+            $this->get("/api/player-videos/$id/thumbnail")->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+            $path = Storage::disk('player_videos')->path('thumbnails/'.$id.'.jpg');
+            $this->assertSame(640, getimagesize($path)[0]);
+            $this->get("/api/player-videos/$id/thumbnail")->assertOk();
+        } finally {
+            @unlink($file); @unlink(substr($file, 0, -4));
+        }
     }
 
 }

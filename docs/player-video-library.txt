@@ -11,7 +11,7 @@ cannot be revoked. Deleting a player account removes its private video files.
 Web entry: Video Library sidebar / player dashboard link, /player-videos.
 App entry: More > Video Library. Coaches choose an active roster player and team.
 
-Clip duration: strictly shorter than 15 seconds. Exactly 15 seconds is rejected.
+Clip duration: 15 seconds maximum. Exactly 15 seconds is accepted; longer clips are rejected.
 App and web check metadata before upload; the API independently checks the actual
 file using ffprobe before storage. Unreadable/unknown durations are rejected.
 Existing stored clips are not automatically trimmed or deleted by this change.
@@ -41,3 +41,20 @@ Before release:
 
 Timestamped comments, drawing, automated mechanics analysis, background upload,
 and managed video transcoding are not included in this release.
+
+Web gallery update:
+- Video Library opens an All players gallery, with optional player filtering and
+  paginated thumbnail cards. Only currently authorized videos are returned.
+- Add Player Video opens a separate upload modal; playback opens another modal.
+  Successful uploads refresh the gallery; failed uploads retain the selected file.
+- Thumbnail requests check the same current access as playback, including cached
+  images. Posters are generated lazily, stored privately under thumbnails/, and
+  removed with their video or player account. Thumbnail failure does not block playback.
+- FFmpeg must be available to PHP for thumbnail generation. FFMPEG_BINARY can
+  specify its executable path; FFPROBE_BINARY still controls upload validation.
+- Local preview: run ./scripts/serve-local.sh and npm run dev. The local PHP server
+  binds only to 127.0.0.1:8000 with 100M upload / 110M POST limits.
+
+Upload quality: originals are stored without compression or resizing. Mobile selects the current asset representation without MP4 conversion. 1080p and 4K are supported within the 100 MB upload limit; HEVC/HDR playback requires compatible devices.
+
+Cross-platform uploads: web and native use POST /api/player-videos. Player uploads may include share_team_id and optional share_coach_id to share with a current team or coach in the same transaction. Omit both to keep private. Invalid recipients are rejected before storing the clip. Coach uploads use player_id and team_id and automatically grant the uploading coach access; the player owns the clip. Both gallery endpoints and authenticated playback read the same stored record. Refresh the library after uploads from another device. Localhost and production remain separate environments; both clients must use the same backend to share uploads.

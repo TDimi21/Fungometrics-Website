@@ -23,7 +23,7 @@ class VideoDuration
         if (in_array($process->getExitCode(), [126, 127], true)) {
             abort(503, 'Video length verification is unavailable. Please contact support.');
         }
-        if (!$process->isSuccessful()) $this->invalid('Could not read this video. Upload a valid clip shorter than 15 seconds.');
+        if (!$process->isSuccessful()) $this->invalid('Could not read this video. Upload a valid clip 15 seconds or less.');
         return $this->validateMetadata(json_decode($process->getOutput(), true) ?? []);
     }
 
@@ -32,7 +32,7 @@ class VideoDuration
         $videoStreams = array_filter($metadata['streams'] ?? [], fn ($s) => ($s['codec_type'] ?? '') === 'video');
         $duration = $metadata['format']['duration'] ?? null;
         if (!$videoStreams || !is_numeric($duration) || !is_finite((float) $duration) || (float) $duration <= 0) {
-            $this->invalid('Could not verify the video length. Choose another clip shorter than 15 seconds.');
+            $this->invalid('Could not verify the video length. Choose another clip 15 seconds or less.');
         }
         // A longer stream must not bypass the limit via shorter container metadata.
         $durations = [(float) $duration];
@@ -40,7 +40,7 @@ class VideoDuration
             if (is_numeric($stream['duration'] ?? null)) $durations[] = (float) $stream['duration'];
         }
         $seconds = max($durations);
-        if (!is_finite($seconds) || $seconds >= 15) $this->invalid('Clips must be shorter than 15 seconds. Trim your video and upload it again.');
+        if (!is_finite($seconds) || $seconds > 15) $this->invalid('Clips must be 15 seconds or less. Trim your video and upload it again.');
         return $seconds;
     }
 

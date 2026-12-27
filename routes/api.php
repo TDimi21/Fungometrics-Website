@@ -700,6 +700,7 @@ Route::middleware(['auth:sanctum', 'ability:player,coach'])->prefix('player-vide
     Route::get('/', [$controller, 'index']);
     Route::post('/', [$controller, 'store'])->middleware('throttle:10,1');
     Route::get('{video}/content', [$controller, 'content']);
+    Route::get('{video}/thumbnail', [$controller, 'thumbnail']);
     Route::post('{video}/shares', [$controller, 'share']);
     Route::delete('{video}/shares/{share}', [$controller, 'revoke']);
     Route::delete('{video}', [$controller, 'destroy']);

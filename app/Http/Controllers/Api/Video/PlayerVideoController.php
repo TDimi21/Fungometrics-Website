@@ -33,7 +33,9 @@ final class PlayerVideoController extends Controller
     private function item(PlayerVideo $video, User $viewer): array
     {
         $own = $viewer->id === $video->player_id;
+        $video->loadMissing('player.profile');
         return ['id' => $video->id, 'player_id' => $video->player_id, 'title' => $video->title,
+            'player_name' => trim(($video->player?->profile?->first_name ?? '').' '.($video->player?->profile?->last_name ?? '')) ?: 'Player',
             'category' => $video->category, 'notes' => $video->notes, 'bytes' => $video->bytes,
             'created_at' => $video->created_at, 'uploaded_by_you' => $viewer->id === $video->uploaded_by,
             'can_manage_sharing' => $own, 'can_delete' => $own || $viewer->id === $video->uploaded_by,
@@ -45,19 +47,26 @@ final class PlayerVideoController extends Controller
 
     public function index(Request $request)
     {
-        $data = $request->validate(['player_id' => 'required|uuid']);
-        $page = $this->access->videos($request->user(), $data['player_id'])->latest()->orderBy('id')->paginate(20);
+        $data = $request->validate(['player_id' => 'nullable|uuid']);
+        $query = !empty($data['player_id']) ? $this->access->videos($request->user(), $data['player_id']) : $this->access->library($request->user());
+        $page = $query->with('player.profile')->latest()->orderBy('id')->paginate(20);
         return response()->json(['data' => $page->getCollection()->map(fn ($v) => $this->item($v, $request->user())), 'next_page' => $page->hasMorePages() ? $page->currentPage() + 1 : null]);
     }
 
     public function store(Request $request)
     {
         $data = $request->validate(['player_id' => 'required|uuid', 'team_id' => 'nullable|uuid',
+            'share_team_id' => 'nullable|uuid|required_with:share_coach_id', 'share_coach_id' => 'nullable|uuid',
             'title' => 'required|string|max:120', 'category' => 'required|in:pitching,hitting,fielding,other',
             'notes' => 'nullable|string|max:2000', 'video' => 'required|file|mimetypes:video/mp4,video/quicktime,video/webm|max:102400']);
         $actor = $request->user();
         $own = $actor->type === 'player' && $actor->id === $data['player_id'];
         abort_unless($own || $this->access->roster($actor, $data['player_id'], $data['team_id'] ?? ''), 403);
+        if (!empty($data['share_team_id'])) {
+            abort_unless($own && $this->access->playerTeams($actor->id)->contains($data['share_team_id']), 403);
+            if (!empty($data['share_coach_id'])) abort_unless(CoachTeam::where('team_id', $data['share_team_id'])
+                ->where('coach_id', $data['share_coach_id'])->whereHas('team')->exists(), 403);
+        }
         app(\App\Services\Video\VideoDuration::class)->validate($request->file('video'));
         $path = null;
         try {
@@ -73,6 +82,7 @@ final class PlayerVideoController extends Controller
                 $video = PlayerVideo::create(['player_id' => $data['player_id'], 'uploaded_by' => $actor->id,
                     'title' => $data['title'], 'category' => $data['category'], 'notes' => $data['notes'] ?? null,
                     'path' => $path, 'mime' => $file->getMimeType(), 'bytes' => $file->getSize()]);
+                if ($own && !empty($data['share_team_id'])) $video->shares()->create(['team_id' => $data['share_team_id'], 'coach_id' => $data['share_coach_id'] ?? null]);
                 if (!$own) $video->shares()->create(['team_id' => $data['team_id'], 'coach_id' => $actor->id]);
                 return $video;
             });
@@ -89,6 +99,14 @@ final class PlayerVideoController extends Controller
         $disk = Storage::disk('player_videos');
         abort_unless($disk->exists($video->path), 404);
         return response()->file($disk->path($video->path), ['Content-Type' => $video->mime,
+            'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    public function thumbnail(Request $request, PlayerVideo $video)
+    {
+        $this->access->view($request->user(), $video);
+        $path = app(\App\Services\Video\VideoThumbnail::class)->path($video);
+        return response()->file($path, ['Content-Type' => 'image/jpeg',
             'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
     }
 
@@ -118,6 +136,7 @@ final class PlayerVideoController extends Controller
         abort_unless(in_array($request->user()->id, [$video->player_id, $video->uploaded_by]), 403);
         // Keep the record available for retry if the filesystem cannot delete it.
         abort_unless(Storage::disk('player_videos')->delete($video->path), 503, 'Video could not be deleted. Please retry.');
+        Storage::disk('player_videos')->delete('thumbnails/'.$video->id.'.jpg');
         $video->delete();
         return response()->noContent();
     }
