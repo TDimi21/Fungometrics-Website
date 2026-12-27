@@ -374,7 +374,7 @@ watch(
 
 <template>
   <Loader v-show="!isLoading.status" />
-  <div class="layout-shell flex overflow-hidden bg-[var(--app-bg)] min-h-screen" :class="uiTheme === 'light' ? 'theme-light' : 'theme-dark'">
+  <div class="layout-shell flex overflow-hidden bg-[#060b14] min-h-screen" :class="uiTheme === 'light' ? 'theme-light' : 'theme-dark'">
 
     <!-- Left Sidebar -->
     <aside
@@ -1309,7 +1309,7 @@ watch(
 }
 
 .layout-shell.theme-light {
-  background: var(--app-bg) !important;
+  background: #eef2f7 !important;
 }
 
 .layout-shell.theme-light aside {
@@ -1318,7 +1318,7 @@ watch(
 }
 
 .layout-shell.theme-light main {
-  background: var(--app-bg) !important;
+  background: #eef2f7 !important;
 }
 
 .layout-shell.theme-light .sidebar-action {
@@ -1332,7 +1332,7 @@ watch(
 }
 
 .layout-shell.theme-dark .app-main-shell {
-  background-color: var(--app-bg) !important;
+  background-color: rgba(0, 32, 96, 0.6) !important;
 }
 
 .top-brand-nav {
