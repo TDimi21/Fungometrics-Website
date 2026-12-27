@@ -10,5 +10,5 @@ function review(plan, player) {reviewPlan.value=plan;reviewPlayer.value=player}
 </script>
 <template>
  <CoachWorkoutPlayers v-if="reviewPlan" :plan="reviewPlan" :initial-player-id="reviewPlayer" @back="reviewPlan=null" />
- <TodayTraining v-else :date="date" @date="date=$event" @review="review" @calendar="router.push(plannerLink(date,'calendar'))" @library="router.push('/workout-library')" @advanced="router.push(plannerLink(date,'build'))" @edit="router.push(plannerLink(date,'edit',$event.id))" />
+ <TodayTraining v-else column-layout :date="date" @date="date=$event" @review="review" @calendar="router.push(plannerLink(date,'calendar'))" @library="router.push('/workout-library')" @advanced="router.push(plannerLink(date,'build'))" @edit="router.push(plannerLink(date,'edit',$event.id))" />
 </template>

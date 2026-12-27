@@ -29,6 +29,21 @@ export function assignmentSummary(rows) {
   rows.forEach(row => counts[assignmentStatus(row)]++);
   return counts;
 }
+// Group only matching assignments so a player with several tasks appears once.
+export function assignmentPlayersByStatus(rows, status) {
+  if (!['assigned', 'completed', 'submitted_incomplete', 'in_progress', 'not_started'].includes(status)) return [];
+  const players = new Map();
+  for (const row of rows) {
+    if (status !== 'assigned' && assignmentStatus(row) !== status) continue;
+    const playerId = row.assignment?.user_id;
+    if (playerId == null) continue;
+    const key = String(playerId);
+    if (!players.has(key)) players.set(key, {playerId: key, assignments: []});
+    players.get(key).assignments.push(row);
+  }
+  return [...players.values()];
+}
+
 export function groupAssignments(rows) {
   const groups = new Map();
   rows.forEach(row => {
