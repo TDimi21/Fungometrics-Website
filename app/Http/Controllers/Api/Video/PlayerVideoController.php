@@ -47,8 +47,9 @@ final class PlayerVideoController extends Controller
 
     public function index(Request $request)
     {
-        $data = $request->validate(['player_id' => 'nullable|uuid']);
+        $data = $request->validate(['player_id' => 'nullable|uuid', 'category' => 'nullable|in:pitching,hitting,fielding,other']);
         $query = !empty($data['player_id']) ? $this->access->videos($request->user(), $data['player_id']) : $this->access->library($request->user());
+        if (!empty($data['category'])) $query->where('category', $data['category']);
         $page = $query->with('player.profile')->latest()->orderBy('id')->paginate(20);
         return response()->json(['data' => $page->getCollection()->map(fn ($v) => $this->item($v, $request->user())), 'next_page' => $page->hasMorePages() ? $page->currentPage() + 1 : null]);
     }

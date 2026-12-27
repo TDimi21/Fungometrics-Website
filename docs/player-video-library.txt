@@ -34,7 +34,7 @@ Before release:
   for playback, releases object URLs on close, and never exposes a public file URL.
 - Verify on real iPhone/Android and target browsers with MP4 H.264, MOV and WebM.
   There is no transcoding in this version: codec compatibility depends on device.
-  iPhone picker requests MP4 conversion. Failed uploads retain the form for retry.
+  iPhone picker preserves the current original representation. Failed uploads retain the form for retry.
   Uploads are foreground-only, not resumable; keep the app open while uploading.
 - Check upload, play/seek, share one clip, revoke, coach/team removal, delete,
   logout, oversized files, server outage, and full-library messages in staging.
@@ -58,3 +58,11 @@ Web gallery update:
 Upload quality: originals are stored without compression or resizing. Mobile selects the current asset representation without MP4 conversion. 1080p and 4K are supported within the 100 MB upload limit; HEVC/HDR playback requires compatible devices.
 
 Cross-platform uploads: web and native use POST /api/player-videos. Player uploads may include share_team_id and optional share_coach_id to share with a current team or coach in the same transaction. Omit both to keep private. Invalid recipients are rejected before storing the clip. Coach uploads use player_id and team_id and automatically grant the uploading coach access; the player owns the clip. Both gallery endpoints and authenticated playback read the same stored record. Refresh the library after uploads from another device. Localhost and production remain separate environments; both clients must use the same backend to share uploads.
+
+413 / Request Entity Too Large
+The application supports 100 MB clips. The reverse proxy and PHP must allow the request first.
+- Repository Docker Nginx: client_max_body_size 110M (previously 16M).
+- Docker PHP: uploads.ini sets upload_max_filesize 100M, post_max_size 110M, and 300-second input/execution limits. Rebuild/restart containers to apply.
+- PHP-FPM: public/.user.ini carries these PHP limits. Host-level php_admin_value settings may override it; FPM may cache user INI files for up to five minutes.
+- Plesk app.fmtrx.com: set upload_max_filesize=100M, post_max_size=110M, max_input_time=300 and max_execution_time=300 in PHP Settings. In Apache & nginx Settings, set Maximum allowed HTTP request body size to 110 MB (or the existing client_max_body_size directive to 110M). Validate and apply the site settings. Do not add a second conflicting directive.
+- Git deployments alone do not update Plesk's generated Nginx configuration. Confirm effective host settings and retest an upload above 16 MB before claiming the live issue is resolved.

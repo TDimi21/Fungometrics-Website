@@ -105,6 +105,27 @@ class PlayerVideoTest extends TestCase
         $this->assertDatabaseCount('player_videos', 0);
         $this->assertCount(0, Storage::disk('player_videos')->allFiles());
     }
+    public function test_development_video_categories_filter_before_pagination_and_respect_access(): void
+    {
+        Storage::fake('player_videos');
+        $player = $this->actor('player'); $coach = $this->actor('coach');
+        $team = Team::factory()->create();
+        $this->grantTeamAccess($player, $team); $this->grantTeamAccess($coach, $team);
+        $this->login($player);
+        $pitching = $this->upload($player, ['category' => 'pitching', 'share_team_id' => $team->id])->assertCreated()->json('data.id');
+        $hitting = $this->upload($player, ['category' => 'hitting', 'share_team_id' => $team->id])->assertCreated()->json('data.id');
+        $this->upload($player, ['category' => 'pitching'])->assertCreated();
+        // More than a page of other-category clips must not hide the pitching clip.
+        $source = PlayerVideo::findOrFail($hitting);
+        for ($i = 0; $i < 21; $i++) $source->replicate()->save();
+        $this->getJson('/api/player-videos?player_id='.$player->id.'&category=pitching')->assertJsonCount(2, 'data');
+        $this->login($coach);
+        foreach (['pitching' => $pitching, 'hitting' => $hitting] as $category => $id) {
+            $this->getJson('/api/player-videos?player_id='.$player->id.'&category='.$category)
+                ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $id);
+        }
+        $this->getJson('/api/player-videos?category=invalid')->assertUnprocessable();
+    }
     public function test_upload_validation_and_context(): void
     {
         Storage::fake('player_videos'); $player = $this->actor('player'); $this->login($player);

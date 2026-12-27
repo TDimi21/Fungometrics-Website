@@ -21,6 +21,8 @@ RUN docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql && \
    docker-php-ext-install bcmath pdo pgsql pdo_mysql pdo_pgsql zip && \
     docker-php-ext-enable redis xdebug
 
+COPY docker/php/config/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
+
 WORKDIR /var/www/vhost/
 
 COPY --chown=www-data:www-data --from=vendor /app/vendor/ ./vendor

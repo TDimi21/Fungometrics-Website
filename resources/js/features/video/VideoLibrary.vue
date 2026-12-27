@@ -20,7 +20,7 @@ const targets=computed(()=>[
  ...(context.value?.teams || []).map(t=>({key:`team:${t.id}`,label:`Team: ${t.name} (all current coaches)`,team_id:t.id})),
  ...(context.value?.coaches || []).map(c=>({key:`coach:${c.team_id}:${c.id}`,label:`Coach: ${c.name} — ${context.value?.teams.find(t=>t.id===c.team_id)?.name || ''}`,team_id:c.team_id,coach_id:c.id})),
 ])
-const message=e=>Object.values(e?.response?.data?.errors || {}).flat().join(' ') || e?.response?.data?.message || e?.message || 'Request failed. Please retry.'
+const message=e=>e?.response?.status===413?'The server rejected this upload because of its upload-size limit. Videos up to 100 MB are supported once the server limit is updated. Your selected video has been kept; please retry after the server is updated.':Object.values(e?.response?.data?.errors || {}).flat().join(' ') || e?.response?.data?.message || e?.message || 'Request failed. Please retry.'
 const authHeaders=()=>{const token=getAuthToken();return token?{Authorization:`Bearer ${token}`}:{}}
 function closeVideo(){mediaGeneration++;mediaController?.abort();playing.value=null;playbackError.value='';if(mediaUrl.value)URL.revokeObjectURL(mediaUrl.value);mediaUrl.value=''}
 async function initialize(){

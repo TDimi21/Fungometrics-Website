@@ -10,6 +10,7 @@ import { useUserStore } from '@/store/user'
 import { canManageSubscriptions } from '@/utils/administration.js'
 import { resolvePlayerId, resolveTeamId } from '@/utils/identity.js'
 import { buildPlayerDevelopmentDashboard } from '../lib/playerDevelopmentDashboardAdapter.js'
+import PlayerDevelopmentVideo from '../components/PlayerDevelopmentVideo.vue'
 import PlayerIdentityCard from '../components/PlayerIdentityCard.vue'
 import PlayerCurrentBaselineCard from '../components/PlayerCurrentBaselineCard.vue'
 import PlayerGoalGapCard from '../components/PlayerGoalGapCard.vue'
@@ -240,12 +241,17 @@ watch(
       <section v-else-if="state === 'empty' && !live" class="state-card" data-testid="empty-data-state"><h1>Needs Data</h1><p>{{ selectedPlayerName || 'This player' }} needs a completed session or assessment before the development dashboard can be shown.</p></section>
 
       <template v-else-if="live">
+        <details class="data-notifications no-print">
+          <summary><span aria-hidden="true">ⓘ</span> Data notices <span class="notice-count">{{ 1 + (live.source?.exit_velocity_scope ? 1 : 0) + (state === 'partial' ? 1 : 0) }}</span></summary>
+          <div class="data-notification-content">
         <p class="partial-notice" role="note"><b>{{ live.source?.team_id ? 'Team data: ' + (live.player?.team_name || live.source.team_id) : 'All my data' }}</b><span>Session history: last {{ dataWindow }} days. Profile measurements remain personal. {{ live.source?.team_id ? 'Combined-history intelligence rankings are not included in this team view.' : 'Includes your personal and connected team session history.' }}</span></p>
         <p class="partial-notice" role="note" v-if="live.source?.exit_velocity_scope">
           Development exit velocity: batting practice over {{ live.source.exit_velocity_scope.batting_days }} days, plus Exit Velocity sessions and assessments over {{ live.source.exit_velocity_scope.exit_velocity_days }} days.
           Cage and Live AB are excluded. BP and Cage dashboard totals use their own session histories, so their maximums may differ.
         </p>
         <div v-if="state === 'partial'" class="partial-notice no-print" data-testid="partial-data-state"><b>Partial data</b><span>Available panels are shown. Missing measurements remain marked Needs Data.</span></div>
+          </div>
+        </details>
 
         <nav class="view-tabs no-print" aria-label="Player development view" data-testid="development-view-tabs">
           <button type="button" :class="{ active: activeView === 'overview' }" @click="setActiveView('overview')">Overview</button>
@@ -253,8 +259,12 @@ watch(
         </nav>
 
         <div v-if="activeView === 'overview'" class="dashboard-grid">
+          <PlayerIdentityCard class="player-overview-card" :player="dashboard.player" :metrics="dashboard.quickMetrics" />
+          <section class="player-video-row no-print" aria-label="Player videos">
+            <PlayerDevelopmentVideo :key="`${playerId}-pitching`" :player-id="playerId" category="pitching" />
+            <PlayerDevelopmentVideo :key="`${playerId}-hitting`" :player-id="playerId" category="hitting" />
+          </section>
           <aside class="left-column">
-            <PlayerIdentityCard :player="dashboard.player" :metrics="dashboard.quickMetrics" />
             <PlayerCurrentBaselineCard :rows="dashboard.baseline" :assessment-route="assessmentRoute" />
             <PlayerGoalGapCard :goals="dashboard.goals" />
             <PlayerPriorityList :priorities="dashboard.priorities" />
@@ -412,6 +422,16 @@ watch(
   align-items: start;
 }
 
+.player-overview-card { min-width: 0; }
+.player-video-row {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  align-items: start;
+}
+
 .left-column,
 .center-column,
 .right-column {
@@ -425,6 +445,39 @@ watch(
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+
+.data-notifications {
+  max-width: 1780px;
+  margin: 0 auto 9px;
+  font-size: 12px;
+}
+.data-notifications summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #345365;
+  border-radius: 8px;
+  background: #0b202d;
+  color: #c4d7e1;
+  cursor: pointer;
+  list-style: none;
+}
+.data-notifications summary::-webkit-details-marker { display: none; }
+.data-notifications summary::after { content: '▾'; }
+.data-notifications[open] summary::after { content: '▴'; }
+.data-notifications summary:hover { background: #173344; }
+.data-notifications summary:focus-visible { outline: 2px solid #58bde7; outline-offset: 3px; }
+.notice-count {
+  border-radius: 20px;
+  padding: 2px 6px;
+  background: #314452;
+  color: #fff;
+  font-size: 10px;
+}
+.data-notification-content { margin-top: 8px; }
 
 .partial-notice {
   display: flex;
@@ -587,9 +640,6 @@ watch(
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .left-column > *:first-child {
-    grid-column: 1 / -1;
-  }
 
   .right-column {
     grid-column: 1 / -1;
@@ -622,8 +672,9 @@ watch(
     grid-template-columns: 1fr;
   }
 
-  .left-column > *:first-child {
+  .player-video-row {
     grid-column: 1;
+    grid-template-columns: 1fr;
   }
 
   .support-grid {
