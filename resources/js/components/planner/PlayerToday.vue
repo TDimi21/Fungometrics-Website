@@ -294,7 +294,7 @@ async function adjust(plan, behavior) {
       @change="markPending(plan)"
     >
       <small>{{ plan.source.name || "Assigned training" }}</small>
-      <h2>{{ plan.name }}</h2><small v-if="plan.settings?.due_time">Due {{plan.settings.due_time}}</small>
+      <small v-if="plan.settings?.training_category">{{plan.settings.training_category.replaceAll('_', ' ')}}</small><h2>{{ plan.name }}</h2><small v-if="plan.settings?.due_time">Due {{plan.settings.due_time}}</small>
       <section class="today-block" v-if="plan.progress.completed_at" aria-label="Submitted workout">
         <h3>{{ plan.progress.feedback_summary?.fully_completed ? 'Fully completed' : 'Submitted with unfinished drills' }}</h3>
         <p v-if="plan.progress.feedback_summary">{{ plan.progress.feedback_summary.completed_drills }}/{{ plan.progress.feedback_summary.counted_drills }} counted drills completed · Readiness: {{ plan.progress.feedback_summary.checks.readiness.status }} · Reflection: {{ plan.progress.feedback_summary.checks.reflection.status }}</p>
@@ -311,8 +311,8 @@ async function adjust(plan, behavior) {
         Coach updated this workout · {{ plan.update_status.update_message }}
       </p>
       <section
-        v-for="block in plan.blocks"
-        :key="block.type"
+        v-for="(block, blockIndex) in plan.blocks"
+        :key="block.id || blockIndex"
         class="today-block"
       >
         <h3>{{ block.title }}</h3>
@@ -335,7 +335,7 @@ async function adjust(plan, behavior) {
           <p v-if="item.read_only">Coach-controlled game. View your results in session history.</p>
           <div v-if="expanded[item.id] && !item.read_only" class="today-actual">
             <p>{{ item.prescription_text || item.coachCue }}</p>
-            <p>{{ item.note }}</p>
+            <p>{{ item.note }}</p><a v-if="/^https?:\/\//i.test(item.metadata?.video_url || '')" :href="item.metadata.video_url" target="_blank" rel="noopener noreferrer">Watch instruction video ↗</a><p v-if="item.metadata?.load">Load: {{item.metadata.load}}</p><p v-if="item.metadata?.rest_seconds != null">Rest: {{item.metadata.rest_seconds}} sec</p><p v-if="item.metadata?.group">Circuit / superset: {{item.metadata.group}}</p>
             <SkillResults :bucket="block.type" :actual="actual(plan,item)" :sessions="sessions[plan.id] || []" @load-sessions="available(plan)" @change="plan.progress.items[item.id] = {...actual(plan,item),...$event}; markPending(plan)" />
             <details v-if="item.merged_prescriptions?.length">
               <summary>Combined prescriptions · record one session</summary>

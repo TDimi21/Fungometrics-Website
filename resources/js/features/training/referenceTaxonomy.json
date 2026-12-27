@@ -1,0 +1,1104 @@
+{
+  "drills": {
+    "Over-the-Head Forearm Extensions": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Side Extensions": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Forward Flies": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Reverse Flies": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Internal Rotation": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "External Rotation": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Elevated Internal Rotation": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Elevated External Rotation": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Reverse Throwing Motion": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Forward Throwing Motion": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Grip Strength": {
+      "reference_sections": [
+        "FungoMetrics J-Bands"
+      ]
+    },
+    "Neck CARs / Scap CARs": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Standing Trunk Rotations": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Standing Hip Circles": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "90/90 Hip Switches": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "90/90 Ankle Raises": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "90/90 Laydowns": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Hip CARs": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "World’s Greatest Stretch": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Deep Squat Pry": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Hydrants": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Heel Raises": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Lean Back – Standing": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Lean Back – On Knees": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Frog Stretch to Hip Lean": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Frog Stretch Lean Back": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "T-Spine Open on Wall": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "T-Spine Wall Rotation": {
+      "reference_sections": [
+        "Stretch & Hip Mobility"
+      ]
+    },
+    "Easy Jog / Shuffle": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Walking Knee Hugs": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Walking Quad Pull to Lunge": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Open / Close the Gate": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Walking Spiderman Lunges + Rotation": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Leg Swings: Forward / Back": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Leg Swings: Side to Side": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "High Knees / Butt Kicks": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Lateral Shuffles / Carioca": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Skipping for Height / Distance": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Build-Up Runs": {
+      "reference_sections": [
+        "Blood Flow"
+      ]
+    },
+    "Palm Down ER Circles": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Palm Up ER Circles": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Green Ball ER Raises": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Alternating Green Ball ER Raises": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Green Ball Swimmers": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "ER Up Green Ball Rotations": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Green Ball Wall Taps: I/Y/T/ER": {
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Reverse Pivots": {
+      "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "related": true,
+      "video_title": "PRP Baseball · Wrist Weight Series (Pivot Picks)",
+      "reference_sections": [
+        "Arm Prep / Arm Care",
+        "PlyoCare Throwing Drills",
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Cuban Press": {
+      "video_url": "https://www.youtube.com/watch?v=fFxpHv2LxEo",
+      "tread_url": "https://www.youtube.com/watch?v=fFxpHv2LxEo",
+      "related": true,
+      "video_title": "Driveline Baseball · Modified Cuban Press",
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Two-Arm Throws": {
+      "video_url": "https://www.youtube.com/watch?v=XFxAM5_W4HY",
+      "tread_url": "https://www.youtube.com/watch?v=XFxAM5_W4HY",
+      "related": false,
+      "video_title": "Silverback Sports · Wrist Weights Two Arm Throws",
+      "reference_sections": [
+        "Arm Prep / Arm Care"
+      ]
+    },
+    "Hip Throws": {
+      "video_url": "https://www.youtube.com/watch?v=hRrSypuiwHM",
+      "tread_url": "https://www.youtube.com/watch?v=hRrSypuiwHM",
+      "related": false,
+      "medicine_ball": {
+        "sets": 2,
+        "reps": 5,
+        "upper": null,
+        "each": true,
+        "load": null,
+        "unit": "lb",
+        "rest_seconds": null,
+        "intensity": null,
+        "readiness": null,
+        "objective": "",
+        "target_mph": null,
+        "recorded_mph": null,
+        "volume_min": 20,
+        "volume_max": 20
+      },
+      "reference_sections": [
+        "Medicine Ball Power"
+      ]
+    },
+    "Two-Hand Slams": {
+      "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+      "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+      "related": false,
+      "medicine_ball": {
+        "sets": 2,
+        "reps": 5,
+        "upper": null,
+        "each": false,
+        "load": null,
+        "unit": "lb",
+        "rest_seconds": null,
+        "intensity": null,
+        "readiness": null,
+        "objective": "",
+        "target_mph": null,
+        "recorded_mph": null,
+        "volume_min": 10,
+        "volume_max": 10
+      },
+      "reference_sections": [
+        "Medicine Ball Power"
+      ]
+    },
+    "Two-Hand Slams: Split Stance": {
+      "video_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+      "tread_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+      "related": false,
+      "reference_sections": [
+        "Medicine Ball Power"
+      ]
+    },
+    "Two-Hand Slams: Feet Together": {
+      "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+      "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+      "related": true,
+      "reference_sections": [
+        "Medicine Ball Power"
+      ]
+    },
+    "Run and Guns": {
+      "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+      "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+      "related": true,
+      "reference_sections": [
+        "Medicine Ball Power"
+      ],
+      "tread_group": "Full-body integration & athletic throwing"
+    },
+    "Throws from Knees": {
+      "video_url": "https://www.youtube.com/watch?v=RJxksAOKsSQ",
+      "tread_url": "https://www.youtube.com/watch?v=RJxksAOKsSQ",
+      "related": false,
+      "reference_sections": [
+        "Medicine Ball Power"
+      ]
+    },
+    "Reverse Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+      "video_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+      "related": false,
+      "tread_group": "Arm preparation & deceleration",
+      "reference_sections": [
+        "PlyoCare Throwing Drills"
+      ]
+    },
+    "Lasso Drill": {
+      "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw",
+      "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw",
+      "related": false,
+      "reference_sections": [
+        "PlyoCare Throwing Drills",
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Rocker Throws": {
+      "video_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+      "tread_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+      "related": false,
+      "reference_sections": [
+        "PlyoCare Throwing Drills",
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Figure 8s": {
+      "video_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+      "tread_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+      "related": false,
+      "reference_sections": [
+        "PlyoCare Throwing Drills"
+      ]
+    },
+    "Janitor Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+      "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+      "related": false,
+      "tread_group": "Lower-half development",
+      "reference_sections": [
+        "PlyoCare Throwing Drills"
+      ]
+    },
+    "Easy Catch": {
+      "reference_sections": [
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Play Catch": {
+      "reference_sections": [
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Stretch It Out": {
+      "reference_sections": [
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Full Stretch": {
+      "reference_sections": [
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Pull-Downs": {
+      "reference_sections": [
+        "FungoMetrics Long Toss"
+      ]
+    },
+    "Changeups": {
+      "reference_sections": [
+        "FungoMetrics Long Toss",
+        "Flat Ground"
+      ]
+    },
+    "Fastballs": {
+      "reference_sections": [
+        "Flat Ground"
+      ]
+    },
+    "Curveballs": {
+      "reference_sections": [
+        "Flat Ground"
+      ]
+    },
+    "Fastballs Up": {
+      "reference_sections": [
+        "Flat Ground"
+      ]
+    },
+    "PlyoCare Rebounders": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "Band Pull-Aparts": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "Waiter Walks": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "FungoMetrics J-Bands": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "Shoulder Tube": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "Running": {
+      "reference_sections": [
+        "Recovery"
+      ]
+    },
+    "Rotational Scoop Toss": {
+      "tier": 1,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Separation"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=KN-ilhAvEes",
+      "tread_url": "https://www.youtube.com/watch?v=KN-ilhAvEes"
+    },
+    "Rotational Shot Put": {
+      "tier": 1,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=EXV9UhUMTiY",
+      "tread_url": "https://www.youtube.com/watch?v=EXV9UhUMTiY"
+    },
+    "Overhead Slam": {
+      "tier": 1,
+      "family": "Slams",
+      "goals": [
+        "Linear Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+      "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo"
+    },
+    "Rotational Slam": {
+      "tier": 1,
+      "family": "Slams",
+      "goals": [
+        "Rotational Power",
+        "Lead-Leg Block"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=uHPRNHZ_Fx8",
+      "tread_url": "https://www.youtube.com/watch?v=uHPRNHZ_Fx8"
+    },
+    "Chest Pass / Push Throw": {
+      "tier": 1,
+      "family": "Push & partner",
+      "goals": [
+        "Linear Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=upEOUUXso2Q",
+      "tread_url": "https://www.youtube.com/watch?v=upEOUUXso2Q"
+    },
+    "Figure 8 Shot Put": {
+      "tier": 1,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power",
+        "Hip Loading"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=2pMu-th5KPs",
+      "tread_url": "https://www.youtube.com/watch?v=2pMu-th5KPs"
+    },
+    "Step-Back Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Hip Loading"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=BUHiUvvQ-OE",
+      "tread_url": "https://www.youtube.com/watch?v=BUHiUvvQ-OE"
+    },
+    "Step-Back Shot Put": {
+      "tier": 2,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power",
+        "Hip Loading"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=c6txBU8V-YI",
+      "tread_url": "https://www.youtube.com/watch?v=c6txBU8V-YI"
+    },
+    "Shuffle Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=HkxsGq9zAW4",
+      "tread_url": "https://www.youtube.com/watch?v=HkxsGq9zAW4"
+    },
+    "Shuffle Shot Put": {
+      "tier": 2,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=WkRzUqopxmE",
+      "tread_url": "https://www.youtube.com/watch?v=WkRzUqopxmE"
+    },
+    "Cross-Behind Shot Put": {
+      "tier": 2,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power",
+        "Hip Loading"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=IydfO9X3TOU",
+      "tread_url": "https://www.youtube.com/watch?v=IydfO9X3TOU"
+    },
+    "Split-Stance Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Lead-Leg Block"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=d6qVBqZ9Msg",
+      "tread_url": "https://www.youtube.com/watch?v=d6qVBqZ9Msg"
+    },
+    "Half-Kneeling Shot Put": {
+      "tier": 2,
+      "family": "Shot puts",
+      "goals": [
+        "Rotational Power",
+        "Separation"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=t1nELbCBVwE",
+      "tread_url": "https://www.youtube.com/watch?v=t1nELbCBVwE"
+    },
+    "Catch-and-Release Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Reactive Power"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=3oZ5WyNburc",
+      "tread_url": "https://www.youtube.com/watch?v=3oZ5WyNburc"
+    },
+    "Countermovement Shot Put": {
+      "tier": 2,
+      "family": "Shot puts",
+      "goals": [
+        "Reactive Power"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=SWXtlcsslB4",
+      "tread_url": "https://www.youtube.com/watch?v=SWXtlcsslB4"
+    },
+    "Hitting-Stance Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Separation"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=SnxpIwvdzMo",
+      "tread_url": "https://www.youtube.com/watch?v=SnxpIwvdzMo"
+    },
+    "Stride-and-Throw Scoop Toss": {
+      "tier": 2,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Lead-Leg Block"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=T4viEv2N7AM",
+      "tread_url": "https://www.youtube.com/watch?v=T4viEv2N7AM"
+    },
+    "Single-Leg Slam": {
+      "tier": 3,
+      "family": "Slams",
+      "goals": [
+        "Lead-Leg Block"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=3iT8suL0T8Y",
+      "tread_url": "https://www.youtube.com/watch?v=3iT8suL0T8Y"
+    },
+    "Split-Stance Overhead Slam": {
+      "tier": 3,
+      "family": "Slams",
+      "goals": [
+        "Linear Power",
+        "Lead-Leg Block"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+      "tread_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4"
+    },
+    "Diagonal Slam": {
+      "tier": 3,
+      "family": "Slams",
+      "goals": [
+        "Rotational Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=4iMlkzHSuC8",
+      "tread_url": "https://www.youtube.com/watch?v=4iMlkzHSuC8"
+    },
+    "Diagonal Flick Throw": {
+      "tier": 3,
+      "family": "Rotational throws",
+      "goals": [
+        "Rotational Power",
+        "Lead-Leg Block"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=l0yoDuqnQKA",
+      "tread_url": "https://www.youtube.com/watch?v=l0yoDuqnQKA"
+    },
+    "Forward Overhead Throw": {
+      "tier": 3,
+      "family": "Push & partner",
+      "goals": [
+        "Linear Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=-yBsH0pAo1g",
+      "tread_url": "https://www.youtube.com/watch?v=-yBsH0pAo1g"
+    },
+    "Reverse Overhead Throw": {
+      "tier": 3,
+      "family": "Vertical power",
+      "goals": [
+        "Vertical Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=uFqrSFTM8d4",
+      "tread_url": "https://www.youtube.com/watch?v=uFqrSFTM8d4"
+    },
+    "Vertical Medicine Ball Toss": {
+      "tier": 3,
+      "family": "Vertical power",
+      "goals": [
+        "Vertical Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=DkXOcubFzgg",
+      "tread_url": "https://www.youtube.com/watch?v=DkXOcubFzgg"
+    },
+    "Squat-to-Throw": {
+      "tier": 3,
+      "family": "Vertical power",
+      "goals": [
+        "Vertical Power"
+      ],
+      "related": false,
+      "video_url": "https://www.youtube.com/watch?v=FPTqHRY5-ME",
+      "tread_url": "https://www.youtube.com/watch?v=FPTqHRY5-ME"
+    },
+    "Partner Reactive Throws": {
+      "tier": 3,
+      "family": "Push & partner",
+      "goals": [
+        "Reactive Power"
+      ],
+      "related": true,
+      "video_url": "https://www.youtube.com/watch?v=dGY2z6Ys8B8",
+      "tread_url": "https://www.youtube.com/watch?v=dGY2z6Ys8B8"
+    },
+    "Kneeling Abbreviated Arm Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=q-jECb3k2gA",
+      "video_url": "https://www.youtube.com/watch?v=q-jECb3k2gA",
+      "related": false,
+      "tread_group": "Arm preparation & deceleration"
+    },
+    "Split-Stance Abbreviated Arm Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=PY3mChHH0yk",
+      "video_url": "https://www.youtube.com/watch?v=PY3mChHH0yk",
+      "related": true,
+      "tread_group": "Arm preparation & deceleration"
+    },
+    "Pivot Pickoffs": {
+      "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Abbreviated Pivot Pickoffs": {
+      "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "related": true,
+      "tread_group": "Arm path & timing"
+    },
+    "Hop-Back Pivot Pickoffs": {
+      "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+      "related": true,
+      "tread_group": "Arm path & timing"
+    },
+    "Ten-Toes Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Abbreviated Ten-Toes": {
+      "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "related": true,
+      "tread_group": "Arm path & timing"
+    },
+    "Full Hip Turn Ten-Toes": {
+      "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+      "related": true,
+      "tread_group": "Arm path & timing"
+    },
+    "Lasso – Level 1": {
+      "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=150s",
+      "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=150s",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Lasso – Level 2": {
+      "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=396s",
+      "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=396s",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Lasso – Level 3": {
+      "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=562s",
+      "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=562s",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Figure 8": {
+      "tread_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+      "video_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Figure 8 Rhythm Rocker": {
+      "tread_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+      "video_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+      "related": true,
+      "tread_group": "Arm path & timing"
+    },
+    "Arm Action Freestyle": {
+      "tread_url": "https://www.youtube.com/watch?v=0bMk0-Qb3aY",
+      "video_url": "https://www.youtube.com/watch?v=0bMk0-Qb3aY",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Hover Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=LZ23xI_s1Ww",
+      "video_url": "https://www.youtube.com/watch?v=LZ23xI_s1Ww",
+      "related": false,
+      "tread_group": "Arm path & timing"
+    },
+    "Traditional Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=208s",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=208s",
+      "related": false,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "High-Cock Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=138s",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=138s",
+      "related": false,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "Flip-Up Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=190s",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=190s",
+      "related": false,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "Stationary Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=239s",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=239s",
+      "related": false,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "Step-Back Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=393s",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=393s",
+      "related": false,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "Self-Toss Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc",
+      "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc",
+      "related": true,
+      "tread_group": "Hip-shoulder separation"
+    },
+    "Rhythm Rockers": {
+      "tread_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+      "video_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Dynamic Rockers": {
+      "tread_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+      "video_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+      "related": true,
+      "tread_group": "Lower-half development"
+    },
+    "KBO Rockers": {
+      "tread_url": "https://www.youtube.com/watch?v=7mQSKCy3Z8o",
+      "video_url": "https://www.youtube.com/watch?v=7mQSKCy3Z8o",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Step-Backs": {
+      "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Step-Back Slide Steps": {
+      "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "related": true,
+      "tread_group": "Lower-half development"
+    },
+    "Rotational Step-Backs": {
+      "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Bauer Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=nyffXaWT24M",
+      "video_url": "https://www.youtube.com/watch?v=nyffXaWT24M",
+      "related": true,
+      "tread_group": "Lower-half development"
+    },
+    "Kikuchi Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=TZHjxXVn3MQ",
+      "video_url": "https://www.youtube.com/watch?v=TZHjxXVn3MQ",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Darvish Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=P0zuMPDELLc",
+      "video_url": "https://www.youtube.com/watch?v=P0zuMPDELLc",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Hook 'Em Drill": {
+      "tread_url": "https://www.youtube.com/watch?v=w7Lp6NpKBpg",
+      "video_url": "https://www.youtube.com/watch?v=w7Lp6NpKBpg",
+      "related": false,
+      "tread_group": "Lower-half development"
+    },
+    "Slam Board Roll-Ins": {
+      "tread_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+      "video_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+      "related": false,
+      "tread_group": "Lead-leg block"
+    },
+    "Hurdle Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+      "video_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+      "related": true,
+      "tread_group": "Lead-leg block"
+    },
+    "Constrained Lasso Throws": {
+      "tread_url": "https://www.youtube.com/watch?v=RUPKpOoe9ms",
+      "video_url": "https://www.youtube.com/watch?v=RUPKpOoe9ms",
+      "related": false,
+      "tread_group": "Lead-leg block"
+    },
+    "Drop-Step Throws / Turn and Burns": {
+      "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+      "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+      "related": false,
+      "tread_group": "Lead-leg block"
+    },
+    "Walking Wind-Ups": {
+      "tread_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+      "video_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+      "related": false,
+      "tread_group": "Full-body integration & athletic throwing"
+    },
+    "Overhead Hands Walking Wind-Ups": {
+      "tread_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+      "video_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+      "related": true,
+      "tread_group": "Full-body integration & athletic throwing"
+    },
+    "One-Step Crow Hops": {
+      "tread_url": "https://www.youtube.com/watch?v=P0XrQSlnu1A",
+      "video_url": "https://www.youtube.com/watch?v=P0XrQSlnu1A",
+      "related": true,
+      "tread_group": "Full-body integration & athletic throwing"
+    },
+    "Full Stretch Delivery": {
+      "tread_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+      "video_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+      "related": true,
+      "tread_group": "Full-body integration & athletic throwing"
+    },
+    "Full Wind-Up Delivery": {
+      "tread_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+      "video_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+      "related": true,
+      "tread_group": "Full-body integration & athletic throwing"
+    }
+  },
+  "balls": [
+    {
+      "id": "gray",
+      "color": "Gray",
+      "grams": 100,
+      "ounces": "3.53",
+      "hex": "#89939f",
+      "category": "Extreme underload"
+    },
+    {
+      "id": "dark-green",
+      "color": "Dark Green",
+      "grams": 125,
+      "ounces": "4.41",
+      "hex": "#005444",
+      "category": "Underload"
+    },
+    {
+      "id": "yellow",
+      "color": "Yellow",
+      "grams": 150,
+      "ounces": "5.29",
+      "hex": "#f6cd21",
+      "category": "Near baseball weight"
+    },
+    {
+      "id": "red",
+      "color": "Red",
+      "grams": 225,
+      "ounces": "7.94",
+      "hex": "#df302d",
+      "category": "Light overload"
+    },
+    {
+      "id": "purple",
+      "color": "Purple",
+      "grams": 275,
+      "ounces": "9.70",
+      "hex": "#8b4cbe",
+      "category": "Light overload"
+    },
+    {
+      "id": "orange",
+      "color": "Orange",
+      "grams": 350,
+      "ounces": "12.35",
+      "hex": "#ff791b",
+      "category": "Overload"
+    },
+    {
+      "id": "blue",
+      "color": "Blue",
+      "grams": 450,
+      "ounces": "15.87",
+      "hex": "#2662d8",
+      "category": "Overload"
+    },
+    {
+      "id": "maroon",
+      "color": "Maroon",
+      "grams": 700,
+      "ounces": "24.69",
+      "hex": "#821c3b",
+      "category": "Moderate overload"
+    },
+    {
+      "id": "green",
+      "color": "Green",
+      "grams": 1000,
+      "ounces": "35.27",
+      "hex": "#37b34b",
+      "category": "Heavy overload"
+    },
+    {
+      "id": "pink",
+      "color": "Pink",
+      "grams": 1500,
+      "ounces": "52.91",
+      "hex": "#fa78aa",
+      "category": "Heavy overload"
+    },
+    {
+      "id": "black",
+      "color": "Black",
+      "grams": 2000,
+      "ounces": "70.55",
+      "hex": "#202632",
+      "category": "Legacy"
+    },
+    {
+      "id": "baseball",
+      "color": "Baseball",
+      "grams": "142–149",
+      "ounces": "5–5.25",
+      "hex": "#fff",
+      "category": "Regulation"
+    }
+  ],
+  "kits": {
+    "All": null,
+    "Youth": [
+      125,
+      225,
+      350,
+      450
+    ],
+    "Starter": [
+      100,
+      150,
+      225,
+      350,
+      450,
+      1000
+    ],
+    "Advanced": [
+      100,
+      125,
+      150,
+      225,
+      275,
+      350,
+      450,
+      700,
+      1000,
+      1500
+    ]
+  }
+}

@@ -25,7 +25,8 @@ class GetDrillLibrary extends Controller
             $q       = trim((string) $request->query('q', ''));
             $bucket  = trim((string) $request->query('bucket', ''));
             $group   = trim((string) $request->query('category_group', ''));
-            $limit   = min((int) $request->query('limit', 100), 200);
+            $limit   = max(1, min((int) $request->query('limit', 100), 200));
+            $offset = max(0, (int) $request->query('offset', 0));
 
             $drills = PlannerCustomDrill::query()
                 ->where('visibility', 'public')
@@ -33,14 +34,17 @@ class GetDrillLibrary extends Controller
                 ->when($group !== '', fn ($query) => $query->where('category_group', $group))
                 ->when($q !== '', fn ($query) => $query->where('name', 'like', "%{$q}%"))
                 ->orderByDesc('updated_at')
-                ->limit($limit)
+                ->orderBy('id')
+                ->skip($offset)
+                ->limit($limit + 1)
                 ->get();
 
             return response()->json([
                 'code'    => '099',
                 'message' => 'drill library',
                 'status'  => 'success',
-                'data'    => $drills->map->toDrillArray()->values(),
+                'data'    => $drills->take($limit)->map->toDrillArray()->values(),
+                'meta'    => ['has_more' => $drills->count() > $limit],
             ], HttpCodes::HTTP_OK);
         } catch (Exception $e) {
             Log::error('GetDrillLibrary: ' . $e->getMessage());

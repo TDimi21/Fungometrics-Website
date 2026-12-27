@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/vue'
 import CageGameFieldSetup from '@/components/practice/CageGameFieldSetup.vue'
@@ -38,7 +38,20 @@ const loading = ref(false), saving = ref(false), error = ref('')
 const selected = computed(() => selectedIds.value.map(id => roster.value.find(p => p.id === id)).filter(Boolean))
 const playerName = player => player.name?.full || [player.name?.first, player.name?.last].filter(Boolean).join(' ') || 'Player'
 const visiblePlayers = computed(() => roster.value.filter(p => `${playerName(p)} ${p.shirt_number || ''}`.toLowerCase().includes(search.value.trim().toLowerCase())))
-const canCreate = computed(() => Boolean(['bullpen', 'batting', 'cage'].includes(slug) && (!isCage || validDimensions.value) && (!gameMode.value || (isCage && !scriptMode.value && validGameField(gameField.value))) && (!scriptMode.value || validScript(scriptPlan.value, scriptType)) && (selfCage || teamId.value) && selected.value.length && !loading.value && !saving.value && !creationUncertain.value))
+const workoutLoading=ref(false)
+onMounted(async()=>{
+  if(!route.query?.workout_template)return
+  workoutLoading.value=true
+  try{
+    if(!isBullpen)throw new Error('This saved workout requires the bullpen scorer.')
+    const template=(await axiosGet(`coach/workout-templates/${encodeURIComponent(String(route.query.workout_template))}`)).data.data
+    const exercise=template.sections.flatMap(s=>s.exercises).find(e=>e.id===route.query.workout_exercise)
+    if(exercise?.metadata?.session_variant!=='scripted_bullpen' || !validScript(exercise.metadata.script_plan,'P'))throw new Error('This workout has no valid scripted bullpen sequence.')
+    scriptMode.value=true;scriptPlan.value=JSON.parse(JSON.stringify(exercise.metadata.script_plan));note.value=`${template.name} · ${exercise.exercise_name}`
+  }catch(e){error.value=e.response?.data?.message || e.message;creationUncertain.value=true}
+  finally{workoutLoading.value=false}
+})
+const canCreate = computed(() => Boolean(['bullpen', 'batting', 'cage'].includes(slug) && (!isCage || validDimensions.value) && (!gameMode.value || (isCage && !scriptMode.value && validGameField(gameField.value))) && (!scriptMode.value || validScript(scriptPlan.value, scriptType)) && (selfCage || teamId.value) && selected.value.length && !loading.value && !workoutLoading.value && !saving.value && !creationUncertain.value))
 let rosterRequest = 0
 async function loadRoster() {
   const request = ++rosterRequest

@@ -41,7 +41,8 @@ const prescription = item => item.prescription_text || [
               <p v-if="prescription(item)">{{ prescription(item) }}</p>
               <p v-for="(set, k) in item.setList || []" :key="k">Set {{ k + 1 }}: {{ setSummary(set) }}</p>
               <p v-if="item.plannedMinutes != null">{{ item.plannedMinutes }} min including rest</p>
-              <p v-if="item.equipment">Equipment: {{ item.equipment }}</p>
+<p v-if="item.metadata?.load">Load: {{item.metadata.load}}</p><p v-if="item.metadata?.rest_seconds != null">Rest: {{item.metadata.rest_seconds}} sec</p><p v-if="item.metadata?.group">Group: {{item.metadata.group}}</p>
+              <a v-if="/^https?:\/\//i.test(item.metadata?.video_url || '')" :href="item.metadata.video_url" target="_blank" rel="noopener noreferrer">Watch instruction video ↗</a><p v-if="item.equipment">Equipment: {{ item.equipment }}</p>
               <p v-if="item.ball_weights?.length">Ball weights: {{ item.ball_weights.join(', ') }}</p>
               <p v-for="(instruction, k) in [...new Set([item.note, item.instructions, item.coachCue].filter(Boolean))]" :key="k">{{ instruction }}</p>
               <p v-if="item.is_optional || item.required === false">Optional exercise</p>

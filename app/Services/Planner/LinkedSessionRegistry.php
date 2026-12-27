@@ -27,7 +27,7 @@ final class LinkedSessionRegistry
     }
     public function item(array $item, string $bucket): array
     {
-        if (PlayerAssignmentRules::isLiveAB($item)) return array_merge($item, ['execution_type' => 'READ_ONLY', 'linked_session' => null, 'read_only' => true]);
+        if (PlayerAssignmentRules::isCoachControlled($item)) return array_merge($item, ['execution_type' => 'READ_ONLY', 'linked_session' => null, 'read_only' => true]);
         $metadata = $item['metadata'] ?? [];
         $type = $metadata['session_type'] ?? null;
         $definition = $this->all()[$type] ?? null;

@@ -85,6 +85,7 @@ const addThrow = () => {
         item.intensity_max ?? "—"
       }}%
     </p>
+<p v-if="item.metadata?.load">Load: {{item.metadata.load}}</p><p v-if="item.metadata?.rest_seconds != null">Rest: {{item.metadata.rest_seconds}} sec</p><p v-if="item.metadata?.group">Group: {{item.metadata.group}}</p>
     <p v-if="item.equipment">Equipment: {{ item.equipment }}</p>
     <p v-if="item.ball_weights?.length">
       Ball weights: {{ item.ball_weights.join(", ") }}

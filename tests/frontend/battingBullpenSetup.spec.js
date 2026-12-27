@@ -9,7 +9,7 @@ import * as Vue from 'vue'
 const source = compileScript(parse(readFileSync('resources/js/pages/training/CreateBattingBullpen.vue', 'utf8')).descriptor, { id: 'setup-test' }).content
 const script = source.replace(/^import .*from ['"].*['"];?\s*$/gm, '').replace('export default', 'return')
 const settle = async () => { await Vue.nextTick(); await new Promise(resolve => setTimeout(resolve, 0)) }
-async function mountSetup(slug, get, role = 'coach') {
+async function mountSetup(slug, get, role = 'coach', query = {}) {
   const teams = [{ id: 't1', name: 'Team One' }, { id: 't2', name: 'Team Two' }]
   const teamStore = { team: teams[0], teams, setTeam: vi.fn() }
   const playerStore = { setPlayers: vi.fn() }
@@ -17,7 +17,7 @@ async function mountSetup(slug, get, role = 'coach') {
   const api = { axiosGet: get || vi.fn(async path => ({ data: { data: path.endsWith('t1') ? [{ id: 'p1', name: { full: 'Alex' } }, { id: 'p2', name: { full: 'Sam' } }] : [{ id: 'p3', name: { full: 'Lee' } }] } })),
     axiosPost: vi.fn(async () => ({ data: { data: { id: 'session' } } })) }
   const router = { push: vi.fn(async () => {}) }
-  const mocks = { fieldPayload, validGameField, configFromLevel: gameConfig, CageGameFieldSetup:{}, CageGameReview:{}, validScript, nextBattingStep, cageStep, roundLabel, roundGoal, targetStyle, ScriptPlanBuilder: {}, computed: Vue.computed, ref: Vue.ref, watch: Vue.watch, useRoute: () => ({ params: { slug } }), useRouter: () => router,
+  const mocks = { fieldPayload, validGameField, configFromLevel: gameConfig, CageGameFieldSetup:{}, CageGameReview:{}, validScript, nextBattingStep, cageStep, roundLabel, roundGoal, targetStyle, ScriptPlanBuilder: {}, computed: Vue.computed, ref: Vue.ref, watch: Vue.watch, onMounted:Vue.onMounted, useRoute: () => ({ params: { slug }, query }), useRouter: () => router,
     useUserStore: () => ({ userData: { type: role, id: 'self', first_name: 'Alex' } }), useTeamStore: () => teamStore, usePlayerStore: () => playerStore, useTrainingStore: () => trainingStore, useAxiosAuth: () => api,
     Dialog: {}, DialogPanel: {}, DialogTitle: {}, Layout: {} }
   const component = new Function(...Object.keys(mocks), script)(...Object.values(mocks))
@@ -112,4 +112,19 @@ it('creates cage game mode with a saved field and without scripted rounds',async
  s.gameField.value.fences.center=400;await s.createPractice()
  expect(api.axiosPost).toHaveBeenCalledWith('training',expect.objectContaining({type:'C',game_field:expect.objectContaining({fences:expect.objectContaining({center:400})})}))
  expect(api.axiosPost.mock.calls[0][1].script_plan).toBeUndefined();app.unmount()
+})
+
+it('loads the saved coach pitch sequence and creates through the existing scorer',async()=>{
+ const sequence=[{pitchType:'FB',intendedCoord:1800},{pitchType:'CH',intendedCoord:1810}]
+ const get=vi.fn(async path=>({data:{data:path.startsWith('coach/workout-templates/')?{name:'Arm Path',sections:[{exercises:[{id:'exercise',exercise_name:'Scripted Bullpen',metadata:{session_variant:'scripted_bullpen',script_plan:sequence}}]}]}:[{id:'p1'}]}}))
+ const {state:s,api,app}=await mountSetup('bullpen',get,'coach',{workout_template:'saved',workout_exercise:'exercise'})
+ expect(s.scriptMode.value).toBe(true);expect(s.scriptPlan.value).toEqual(sequence)
+ s.openPicker();s.togglePlayer('p1');s.applyPlayers();await s.createPractice()
+ expect(api.axiosPost).toHaveBeenCalledWith('training',expect.objectContaining({type:'P',scripted:true,script_plan:sequence,team:'t1'}));app.unmount()
+})
+it('blocks starting when the requested saved pitch sequence cannot be loaded',async()=>{
+ const get=vi.fn(async path=>{if(path.startsWith('coach/workout-templates/'))throw Error('Not available');return {data:{data:[{id:'p1'}]}}})
+ const {state:s,api,app}=await mountSetup('bullpen',get,'coach',{workout_template:'missing',workout_exercise:'exercise'})
+ s.openPicker();s.togglePlayer('p1');s.applyPlayers();await s.createPractice()
+ expect(s.canCreate.value).toBe(false);expect(api.axiosPost).not.toHaveBeenCalled();app.unmount()
 })

@@ -1,0 +1,146 @@
++-------------------------------------+---------+----------------------------------+
+| Exercise                            | Status  | Existing IDs                     |
++-------------------------------------+---------+----------------------------------+
+| Over-the-Head Forearm Extensions    | missing |                                  |
+| Side Extensions                     | missing |                                  |
+| Forward Flies                       | missing |                                  |
+| Reverse Flies                       | missing |                                  |
+| Internal Rotation                   | missing |                                  |
+| External Rotation                   | missing |                                  |
+| Elevated Internal Rotation          | missing |                                  |
+| Elevated External Rotation          | missing |                                  |
+| Reverse Throwing Motion             | missing |                                  |
+| Forward Throwing Motion             | missing |                                  |
+| Grip Strength                       | missing |                                  |
+| Neck CARs / Scap CARs               | missing |                                  |
+| Standing Trunk Rotations            | missing |                                  |
+| Standing Hip Circles                | missing |                                  |
+| 90/90 Hip Switches                  | missing |                                  |
+| 90/90 Ankle Raises                  | missing |                                  |
+| 90/90 Laydowns                      | missing |                                  |
+| Hip CARs                            | missing |                                  |
+| World’s Greatest Stretch            | missing |                                  |
+| Deep Squat Pry                      | missing |                                  |
+| Hydrants                            | missing |                                  |
+| Heel Raises                         | missing |                                  |
+| Lean Back – Standing                | missing |                                  |
+| Lean Back – On Knees                | missing |                                  |
+| Frog Stretch to Hip Lean            | missing |                                  |
+| Frog Stretch Lean Back              | missing |                                  |
+| T-Spine Open on Wall                | missing |                                  |
+| T-Spine Wall Rotation               | missing |                                  |
+| Easy Jog / Shuffle                  | missing |                                  |
+| Walking Knee Hugs                   | missing |                                  |
+| Walking Quad Pull to Lunge          | missing |                                  |
+| Open / Close the Gate               | missing |                                  |
+| Walking Spiderman Lunges + Rotation | missing |                                  |
+| Leg Swings: Forward / Back          | missing |                                  |
+| Leg Swings: Side to Side            | missing |                                  |
+| High Knees / Butt Kicks             | missing |                                  |
+| Lateral Shuffles / Carioca          | missing |                                  |
+| Skipping for Height / Distance      | missing |                                  |
+| Build-Up Runs                       | missing |                                  |
+| Palm Down ER Circles                | missing |                                  |
+| Palm Up ER Circles                  | missing |                                  |
+| Green Ball ER Raises                | missing |                                  |
+| Alternating Green Ball ER Raises    | missing |                                  |
+| Green Ball Swimmers                 | missing |                                  |
+| ER Up Green Ball Rotations          | missing |                                  |
+| Green Ball Wall Taps: I/Y/T/ER      | missing |                                  |
+| Reverse Pivots                      | missing |                                  |
+| Cuban Press                         | missing |                                  |
+| Two-Arm Throws                      | missing |                                  |
+| Hip Throws                          | missing |                                  |
+| Two-Hand Slams                      | missing |                                  |
+| Two-Hand Slams: Split Stance        | missing |                                  |
+| Two-Hand Slams: Feet Together       | missing |                                  |
+| Run and Guns                        | missing |                                  |
+| Throws from Knees                   | missing |                                  |
+| Reverse Throws                      | missing |                                  |
+| Lasso Drill                         | missing |                                  |
+| Rocker Throws                       | missing |                                  |
+| Figure 8s                           | missing |                                  |
+| Janitor Throws                      | missing |                                  |
+| Easy Catch                          | missing |                                  |
+| Play Catch                          | missing |                                  |
+| Stretch It Out                      | missing |                                  |
+| Full Stretch                        | missing |                                  |
+| Pull-Downs                          | missing |                                  |
+| Changeups                           | missing |                                  |
+| Fastballs                           | missing |                                  |
+| Curveballs                          | missing |                                  |
+| Fastballs Up                        | missing |                                  |
+| PlyoCare Rebounders                 | matched | flamebangers-plyocare-rebounders |
+| Band Pull-Aparts                    | matched | flamebangers-band-pullaparts     |
+| Waiter Walks                        | matched | flamebangers-waiter-walks        |
+| FungoMetrics J-Bands                | missing |                                  |
+| Shoulder Tube                       | matched | flamebangers-shoulder-tube       |
+| Running                             | matched | flamebangers-running             |
+| Rotational Scoop Toss               | missing |                                  |
+| Rotational Shot Put                 | missing |                                  |
+| Overhead Slam                       | missing |                                  |
+| Rotational Slam                     | missing |                                  |
+| Chest Pass / Push Throw             | missing |                                  |
+| Figure 8 Shot Put                   | missing |                                  |
+| Step-Back Scoop Toss                | missing |                                  |
+| Step-Back Shot Put                  | missing |                                  |
+| Shuffle Scoop Toss                  | missing |                                  |
+| Shuffle Shot Put                    | missing |                                  |
+| Cross-Behind Shot Put               | missing |                                  |
+| Split-Stance Scoop Toss             | missing |                                  |
+| Half-Kneeling Shot Put              | missing |                                  |
+| Catch-and-Release Scoop Toss        | missing |                                  |
+| Countermovement Shot Put            | missing |                                  |
+| Hitting-Stance Scoop Toss           | missing |                                  |
+| Stride-and-Throw Scoop Toss         | missing |                                  |
+| Single-Leg Slam                     | missing |                                  |
+| Split-Stance Overhead Slam          | missing |                                  |
+| Diagonal Slam                       | missing |                                  |
+| Diagonal Flick Throw                | missing |                                  |
+| Forward Overhead Throw              | missing |                                  |
+| Reverse Overhead Throw              | missing |                                  |
+| Vertical Medicine Ball Toss         | missing |                                  |
+| Squat-to-Throw                      | missing |                                  |
+| Partner Reactive Throws             | missing |                                  |
+| Kneeling Abbreviated Arm Throws     | missing |                                  |
+| Split-Stance Abbreviated Arm Throws | missing |                                  |
+| Pivot Pickoffs                      | missing |                                  |
+| Abbreviated Pivot Pickoffs          | missing |                                  |
+| Hop-Back Pivot Pickoffs             | missing |                                  |
+| Ten-Toes Drill                      | missing |                                  |
+| Abbreviated Ten-Toes                | missing |                                  |
+| Full Hip Turn Ten-Toes              | missing |                                  |
+| Lasso – Level 1                     | missing |                                  |
+| Lasso – Level 2                     | missing |                                  |
+| Lasso – Level 3                     | missing |                                  |
+| Figure 8                            | missing |                                  |
+| Figure 8 Rhythm Rocker              | missing |                                  |
+| Arm Action Freestyle                | missing |                                  |
+| Hover Drill                         | missing |                                  |
+| Traditional Roll-Ins                | missing |                                  |
+| High-Cock Roll-Ins                  | missing |                                  |
+| Flip-Up Roll-Ins                    | missing |                                  |
+| Stationary Roll-Ins                 | missing |                                  |
+| Step-Back Roll-Ins                  | missing |                                  |
+| Self-Toss Roll-Ins                  | missing |                                  |
+| Rhythm Rockers                      | missing |                                  |
+| Dynamic Rockers                     | missing |                                  |
+| KBO Rockers                         | missing |                                  |
+| Step-Backs                          | missing |                                  |
+| Step-Back Slide Steps               | missing |                                  |
+| Rotational Step-Backs               | missing |                                  |
+| Bauer Drill                         | missing |                                  |
+| Kikuchi Drill                       | missing |                                  |
+| Darvish Drill                       | missing |                                  |
+| Hook 'Em Drill                      | missing |                                  |
+| Slam Board Roll-Ins                 | missing |                                  |
+| Hurdle Throws                       | missing |                                  |
+| Constrained Lasso Throws            | missing |                                  |
+| Drop-Step Throws / Turn and Burns   | missing |                                  |
+| Walking Wind-Ups                    | missing |                                  |
+| Overhead Hands Walking Wind-Ups     | missing |                                  |
+| One-Step Crow Hops                  | missing |                                  |
+| Full Stretch Delivery               | missing |                                  |
+| Full Wind-Up Delivery               | missing |                                  |
++-------------------------------------+---------+----------------------------------+
+Read-only comparison. No records changed.

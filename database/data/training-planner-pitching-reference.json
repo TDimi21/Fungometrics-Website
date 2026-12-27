@@ -1,0 +1,2004 @@
+{
+  "source": "FMTRX-Training-Planner.html",
+  "sha256": "695b4e3c5c9f63932ab9a290a899ed5fe650ad99f6cf0c08cb872deeafd6c97f",
+  "sections": [
+    {
+      "type": "pitcher_bands",
+      "title": "FungoMetrics J-Bands",
+      "time": "8 min",
+      "hint": "Anchor securely. Use light resistance, keep your trunk still and return slowly.",
+      "drills": [
+        {
+          "exercise_name": "Over-the-Head Forearm Extensions",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Side Extensions",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Forward Flies",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Reverse Flies",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Internal Rotation",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "External Rotation",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Elevated Internal Rotation",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Elevated External Rotation",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Reverse Throwing Motion",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Forward Throwing Motion",
+          "prescription_text": "5 controlled reps",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Grip Strength",
+          "prescription_text": "100 reps each hand",
+          "instructions": "",
+          "equipment": "Grip trainer",
+          "is_optional": false
+        }
+      ]
+    },
+    {
+      "type": "movement_prep",
+      "title": "Stretch & Hip Mobility",
+      "time": "15 min",
+      "hint": "Control your range. Prioritize hip rotation.",
+      "drills": [
+        {
+          "exercise_name": "Neck CARs / Scap CARs",
+          "prescription_text": "3 each direction for each movement",
+          "instructions": "CARs = controlled articular rotations.",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Standing Trunk Rotations",
+          "prescription_text": "10 total",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Standing Hip Circles",
+          "prescription_text": "5 each direction",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "90/90 Hip Switches",
+          "prescription_text": "10 total",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "90/90 Ankle Raises",
+          "prescription_text": "5 per side",
+          "instructions": "Keep the rear knee down.",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "90/90 Laydowns",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Hip CARs",
+          "prescription_text": "3 per leg",
+          "instructions": "Keep your trunk steady.",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "World’s Greatest Stretch",
+          "prescription_text": "4 per side",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Deep Squat Pry",
+          "prescription_text": "5 controlled rocks",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Hydrants",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Heel Raises",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Lean Back – Standing",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Lean Back – On Knees",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Frog Stretch to Hip Lean",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Frog Stretch Lean Back",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "T-Spine Open on Wall",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "T-Spine Wall Rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        }
+      ]
+    },
+    {
+      "type": "speed_agility",
+      "title": "Blood Flow",
+      "time": "8 min",
+      "hint": "Start easy, then go through the dynamic warm-up. Build speed gradually.",
+      "drills": [
+        {
+          "exercise_name": "Easy Jog / Shuffle",
+          "prescription_text": "2 min",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Walking Knee Hugs",
+          "prescription_text": "10 yd",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Walking Quad Pull to Lunge",
+          "prescription_text": "10 yd",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Open / Close the Gate",
+          "prescription_text": "5 each way per leg",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Walking Spiderman Lunges + Rotation",
+          "prescription_text": "5 per side",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Leg Swings: Forward / Back",
+          "prescription_text": "10 per leg",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Leg Swings: Side to Side",
+          "prescription_text": "10 per leg",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "High Knees / Butt Kicks",
+          "prescription_text": "2 × 10 yd each",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Lateral Shuffles / Carioca",
+          "prescription_text": "2 × 10 yd each",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Skipping for Height / Distance",
+          "prescription_text": "2 × 10 yd each",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Build-Up Runs",
+          "prescription_text": "2 × 15 yd",
+          "instructions": "Stay below full sprint.",
+          "equipment": "",
+          "is_optional": false
+        }
+      ]
+    },
+    {
+      "type": "arm_care",
+      "title": "Arm Prep / Arm Care",
+      "time": "10 min shared with 6",
+      "hint": "Activate the arm without tiring it. ER = external rotation. Spiral the arm and stay strong on the back leg.",
+      "drills": [
+        {
+          "exercise_name": "Palm Down ER Circles",
+          "prescription_text": "3/3",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Palm Up ER Circles",
+          "prescription_text": "3/3",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Green Ball ER Raises",
+          "prescription_text": "3",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Alternating Green Ball ER Raises",
+          "prescription_text": "3/3",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Green Ball Swimmers",
+          "prescription_text": "5",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "ER Up Green Ball Rotations",
+          "prescription_text": "5/5",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Green Ball Wall Taps: I/Y/T/ER",
+          "prescription_text": "5 each per side",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Reverse Pivots",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=xeRVdWnuMuM",
+            "tread_url": "https://www.youtube.com/watch?v=xeRVdWnuMuM",
+            "related": true,
+            "video_title": "PRP Baseball · Wrist Weight Series (Pivot Picks)"
+          }
+        },
+        {
+          "exercise_name": "Cuban Press",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=fFxpHv2LxEo",
+            "tread_url": "https://www.youtube.com/watch?v=fFxpHv2LxEo",
+            "related": true,
+            "video_title": "Driveline Baseball · Modified Cuban Press"
+          }
+        },
+        {
+          "exercise_name": "Two-Arm Throws",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=XFxAM5_W4HY",
+            "tread_url": "https://www.youtube.com/watch?v=XFxAM5_W4HY",
+            "related": false,
+            "video_title": "Silverback Sports · Wrist Weights Two Arm Throws"
+          }
+        }
+      ]
+    },
+    {
+      "type": "pitcher_med_ball",
+      "title": "Medicine Ball Power",
+      "time": "7 min",
+      "hint": "Use a light ball. Rotate from the ground up without arching your back. Keep the throwing area clear.",
+      "drills": [
+        {
+          "exercise_name": "Hip Throws",
+          "prescription_text": "2 × 5 each side",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=hRrSypuiwHM",
+            "tread_url": "https://www.youtube.com/watch?v=hRrSypuiwHM",
+            "related": false,
+            "medicine_ball": {
+              "sets": 2,
+              "reps": 5,
+              "upper": null,
+              "each": true,
+              "load": null,
+              "unit": "lb",
+              "rest_seconds": null,
+              "intensity": null,
+              "readiness": null,
+              "objective": "",
+              "target_mph": null,
+              "recorded_mph": null,
+              "volume_min": 20,
+              "volume_max": 20
+            }
+          },
+          "sets_max": 2,
+          "sets_min": 2,
+          "reps_min": 5,
+          "reps_max": 5,
+          "ball_weights": []
+        },
+        {
+          "exercise_name": "Two-Hand Slams",
+          "prescription_text": "2 × 5",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+            "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+            "related": false,
+            "medicine_ball": {
+              "sets": 2,
+              "reps": 5,
+              "upper": null,
+              "each": false,
+              "load": null,
+              "unit": "lb",
+              "rest_seconds": null,
+              "intensity": null,
+              "readiness": null,
+              "objective": "",
+              "target_mph": null,
+              "recorded_mph": null,
+              "volume_min": 10,
+              "volume_max": 10
+            }
+          },
+          "sets_max": 2,
+          "sets_min": 2,
+          "reps_min": 5,
+          "reps_max": 5,
+          "ball_weights": []
+        },
+        {
+          "exercise_name": "Two-Hand Slams: Split Stance",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+            "tread_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+            "related": false
+          }
+        },
+        {
+          "exercise_name": "Two-Hand Slams: Feet Together",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+            "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+            "related": true
+          }
+        },
+        {
+          "exercise_name": "Run and Guns",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=xQ5nmbOeOUA",
+            "tread_url": "https://www.youtube.com/watch?v=xQ5nmbOeOUA",
+            "related": true
+          }
+        },
+        {
+          "exercise_name": "Throws from Knees",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "Medicine ball",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=RJxksAOKsSQ",
+            "tread_url": "https://www.youtube.com/watch?v=RJxksAOKsSQ",
+            "related": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "pitcher_plyocare",
+      "title": "PlyoCare Throwing Drills",
+      "time": "Shared with 4",
+      "hint": "Work in order. Follow your coach’s reps, ball weights and effort. Drive the back knee toward the wall and get your hips under you.",
+      "drills": [
+        {
+          "exercise_name": "Reverse Throws",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "Use only the weights and volume your coach assigns.",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+            "video_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+            "related": false,
+            "tread_group": "Arm preparation & deceleration"
+          }
+        },
+        {
+          "exercise_name": "Reverse Pivots",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "related": true
+          }
+        },
+        {
+          "exercise_name": "Lasso Drill",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw",
+            "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw",
+            "related": false
+          }
+        },
+        {
+          "exercise_name": "Rocker Throws",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+            "tread_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+            "related": false
+          }
+        },
+        {
+          "exercise_name": "Figure 8s",
+          "prescription_text": "Standing and kneeling · reps as assigned",
+          "instructions": "",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "video_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+            "tread_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+            "related": false
+          }
+        },
+        {
+          "exercise_name": "Janitor Throws",
+          "prescription_text": "Reps as assigned by your coach",
+          "instructions": "",
+          "equipment": "PlyoCare balls",
+          "is_optional": false,
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+            "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        }
+      ]
+    },
+    {
+      "type": "throwing",
+      "title": "FungoMetrics Long Toss",
+      "time": "22 min",
+      "hint": "Start easy. Stretch out only as far as you feel good. Throw with arc going out and on a line coming in. Skip hard pull-downs on light days. Stop if you feel pain or your mechanics change.",
+      "drills": [
+        {
+          "exercise_name": "Easy Catch",
+          "prescription_text": "Get loose with your partner.",
+          "instructions": "",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Reverse Pivots",
+          "prescription_text": "45 ft",
+          "instructions": "",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Lasso Drill",
+          "prescription_text": "60 ft",
+          "instructions": "",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Rocker Throws",
+          "prescription_text": "70 ft",
+          "instructions": "",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Play Catch",
+          "prescription_text": "Work out to about 120 ft",
+          "instructions": "Let your arm work freely. Feel the torso turn and pull the arm through.",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Stretch It Out",
+          "prescription_text": "Build toward 250 ft only if comfortable",
+          "instructions": "Run backward, turn and launch on a high arc. Think over the lights.",
+          "equipment": "Baseball, glove",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Full Stretch",
+          "prescription_text": "1 smooth running throw at your comfortable distance",
+          "instructions": "",
+          "equipment": "Baseball, glove",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Pull-Downs",
+          "prescription_text": "Hard days only · up to 8 · 1 throw every 15–20 ft on the way in",
+          "instructions": "Work in quickly. Hand on top, on a line at head height. Skips are fine. Walk the rest of the way in as needed.",
+          "equipment": "Baseball, glove",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Changeups",
+          "prescription_text": "80 ft · 10 with intent",
+          "instructions": "Keep your normal arm action.",
+          "equipment": "Baseball, glove",
+          "is_optional": false
+        }
+      ]
+    },
+    {
+      "type": "pitcher_flat_ground",
+      "title": "Flat Ground",
+      "time": "12 min",
+      "hint": "45 ft at about 70% effort. Use a hat for home plate. Take turns pitching and receiving. Pick a spot before every pitch. Adjust pitches and volume to readiness.",
+      "drills": [
+        {
+          "exercise_name": "Fastballs",
+          "prescription_text": "5 away + 5 in",
+          "instructions": "",
+          "equipment": "Baseball, glove, hat",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Curveballs",
+          "prescription_text": "5 away + 5 in",
+          "instructions": "",
+          "equipment": "Baseball, glove, hat",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Changeups",
+          "prescription_text": "5 away + 5 in",
+          "instructions": "",
+          "equipment": "Baseball, glove, hat",
+          "is_optional": false
+        },
+        {
+          "exercise_name": "Fastballs Up",
+          "prescription_text": "3 to finish",
+          "instructions": "",
+          "equipment": "Baseball, glove, hat",
+          "is_optional": false
+        }
+      ]
+    },
+    {
+      "type": "recovery",
+      "title": "Recovery",
+      "time": "8 min",
+      "hint": "Choose a manageable subset. Keep it light. You do not need to finish every drill.",
+      "drills": [
+        {
+          "exercise_name": "PlyoCare Rebounders",
+          "prescription_text": "2 × 10",
+          "instructions": "Keep rebounds light and controlled.",
+          "equipment": "PlyoCare ball",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Band Pull-Aparts",
+          "prescription_text": "2 × 10",
+          "instructions": "Return slowly. Keep shoulder blades stable.",
+          "equipment": "Band",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Waiter Walks",
+          "prescription_text": "2 × 15 yd per arm",
+          "instructions": "Light load. Hold steady overhead.",
+          "equipment": "",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "FungoMetrics J-Bands",
+          "prescription_text": "1 light round",
+          "instructions": "",
+          "equipment": "J-Bands",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Shoulder Tube",
+          "prescription_text": "2 × 15–20 sec",
+          "instructions": "Small, controlled movements.",
+          "equipment": "Shoulder tube",
+          "is_optional": true
+        },
+        {
+          "exercise_name": "Running",
+          "prescription_text": "3–5 min",
+          "instructions": "Cool down at an easy pace.",
+          "equipment": "",
+          "is_optional": true
+        }
+      ]
+    }
+  ],
+  "medicine": [
+    {
+      "exercise_name": "Rotational Scoop Toss",
+      "instructions": "Hip rotation, separation and rotational power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Separation"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=KN-ilhAvEes",
+        "tread_url": "https://www.youtube.com/watch?v=KN-ilhAvEes"
+      }
+    },
+    {
+      "exercise_name": "Rotational Shot Put",
+      "instructions": "Transfer force from lower to upper body",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=EXV9UhUMTiY",
+        "tread_url": "https://www.youtube.com/watch?v=EXV9UhUMTiY"
+      }
+    },
+    {
+      "exercise_name": "Overhead Slam",
+      "instructions": "Explosive trunk and whole-body power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Slams",
+        "goals": [
+          "Linear Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=0avOHdPelWo",
+        "tread_url": "https://www.youtube.com/watch?v=0avOHdPelWo"
+      }
+    },
+    {
+      "exercise_name": "Rotational Slam",
+      "instructions": "Rotation and lead-leg stability",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Slams",
+        "goals": [
+          "Rotational Power",
+          "Lead-Leg Block"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=uHPRNHZ_Fx8",
+        "tread_url": "https://www.youtube.com/watch?v=uHPRNHZ_Fx8"
+      }
+    },
+    {
+      "exercise_name": "Chest Pass / Push Throw",
+      "instructions": "Linear force and upper-body power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Push & partner",
+        "goals": [
+          "Linear Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=upEOUUXso2Q",
+        "tread_url": "https://www.youtube.com/watch?v=upEOUUXso2Q"
+      }
+    },
+    {
+      "exercise_name": "Figure 8 Shot Put",
+      "instructions": "Dynamic loading, rhythm and rotational sequencing",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 1,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power",
+          "Hip Loading"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=2pMu-th5KPs",
+        "tread_url": "https://www.youtube.com/watch?v=2pMu-th5KPs"
+      }
+    },
+    {
+      "exercise_name": "Step-Back Scoop Toss",
+      "instructions": "Rear-hip loading",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Hip Loading"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=BUHiUvvQ-OE",
+        "tread_url": "https://www.youtube.com/watch?v=BUHiUvvQ-OE"
+      }
+    },
+    {
+      "exercise_name": "Step-Back Shot Put",
+      "instructions": "Weight transfer",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power",
+          "Hip Loading"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=c6txBU8V-YI",
+        "tread_url": "https://www.youtube.com/watch?v=c6txBU8V-YI"
+      }
+    },
+    {
+      "exercise_name": "Shuffle Scoop Toss",
+      "instructions": "Momentum into rotation",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=HkxsGq9zAW4",
+        "tread_url": "https://www.youtube.com/watch?v=HkxsGq9zAW4"
+      }
+    },
+    {
+      "exercise_name": "Shuffle Shot Put",
+      "instructions": "Dynamic power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=WkRzUqopxmE",
+        "tread_url": "https://www.youtube.com/watch?v=WkRzUqopxmE"
+      }
+    },
+    {
+      "exercise_name": "Cross-Behind Shot Put",
+      "instructions": "Lower-half sequencing",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power",
+          "Hip Loading"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=IydfO9X3TOU",
+        "tread_url": "https://www.youtube.com/watch?v=IydfO9X3TOU"
+      }
+    },
+    {
+      "exercise_name": "Split-Stance Scoop Toss",
+      "instructions": "Rotational stability",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Lead-Leg Block"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=d6qVBqZ9Msg",
+        "tread_url": "https://www.youtube.com/watch?v=d6qVBqZ9Msg"
+      }
+    },
+    {
+      "exercise_name": "Half-Kneeling Shot Put",
+      "instructions": "Torso rotation",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Shot puts",
+        "goals": [
+          "Rotational Power",
+          "Separation"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=t1nELbCBVwE",
+        "tread_url": "https://www.youtube.com/watch?v=t1nELbCBVwE"
+      }
+    },
+    {
+      "exercise_name": "Catch-and-Release Scoop Toss",
+      "instructions": "Reactive rotational power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Reactive Power"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=3oZ5WyNburc",
+        "tread_url": "https://www.youtube.com/watch?v=3oZ5WyNburc"
+      }
+    },
+    {
+      "exercise_name": "Countermovement Shot Put",
+      "instructions": "Elastic power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Shot puts",
+        "goals": [
+          "Reactive Power"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=SWXtlcsslB4",
+        "tread_url": "https://www.youtube.com/watch?v=SWXtlcsslB4"
+      }
+    },
+    {
+      "exercise_name": "Hitting-Stance Scoop Toss",
+      "instructions": "Swing-specific movement · Hitters",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Separation"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=SnxpIwvdzMo",
+        "tread_url": "https://www.youtube.com/watch?v=SnxpIwvdzMo"
+      }
+    },
+    {
+      "exercise_name": "Stride-and-Throw Scoop Toss",
+      "instructions": "Stride and rotation",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 2,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Lead-Leg Block"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=T4viEv2N7AM",
+        "tread_url": "https://www.youtube.com/watch?v=T4viEv2N7AM"
+      }
+    },
+    {
+      "exercise_name": "Single-Leg Slam",
+      "instructions": "Single-leg stability",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Slams",
+        "goals": [
+          "Lead-Leg Block"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=3iT8suL0T8Y",
+        "tread_url": "https://www.youtube.com/watch?v=3iT8suL0T8Y"
+      }
+    },
+    {
+      "exercise_name": "Split-Stance Overhead Slam",
+      "instructions": "Front-leg stability",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Slams",
+        "goals": [
+          "Linear Power",
+          "Lead-Leg Block"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+        "tread_url": "https://www.youtube.com/watch?v=vQYTMF_T7j4"
+      }
+    },
+    {
+      "exercise_name": "Diagonal Slam",
+      "instructions": "Cross-body force transfer",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Slams",
+        "goals": [
+          "Rotational Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=4iMlkzHSuC8",
+        "tread_url": "https://www.youtube.com/watch?v=4iMlkzHSuC8"
+      }
+    },
+    {
+      "exercise_name": "Diagonal Flick Throw",
+      "instructions": "Rotation and lead-leg bracing",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Rotational throws",
+        "goals": [
+          "Rotational Power",
+          "Lead-Leg Block"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=l0yoDuqnQKA",
+        "tread_url": "https://www.youtube.com/watch?v=l0yoDuqnQKA"
+      }
+    },
+    {
+      "exercise_name": "Forward Overhead Throw",
+      "instructions": "Linear power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Push & partner",
+        "goals": [
+          "Linear Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=-yBsH0pAo1g",
+        "tread_url": "https://www.youtube.com/watch?v=-yBsH0pAo1g"
+      }
+    },
+    {
+      "exercise_name": "Reverse Overhead Throw",
+      "instructions": "Posterior-chain power",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Vertical power",
+        "goals": [
+          "Vertical Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=uFqrSFTM8d4",
+        "tread_url": "https://www.youtube.com/watch?v=uFqrSFTM8d4"
+      }
+    },
+    {
+      "exercise_name": "Vertical Medicine Ball Toss",
+      "instructions": "Vertical power production",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Vertical power",
+        "goals": [
+          "Vertical Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=DkXOcubFzgg",
+        "tread_url": "https://www.youtube.com/watch?v=DkXOcubFzgg"
+      }
+    },
+    {
+      "exercise_name": "Squat-to-Throw",
+      "instructions": "Ground force production",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Vertical power",
+        "goals": [
+          "Vertical Power"
+        ],
+        "related": false,
+        "video_url": "https://www.youtube.com/watch?v=FPTqHRY5-ME",
+        "tread_url": "https://www.youtube.com/watch?v=FPTqHRY5-ME"
+      }
+    },
+    {
+      "exercise_name": "Partner Reactive Throws",
+      "instructions": "Athletic coordination",
+      "equipment": "Medicine ball",
+      "prescription_text": "Reps as assigned by your coach",
+      "is_optional": false,
+      "ball_weights": [],
+      "metadata": {
+        "tier": 3,
+        "family": "Push & partner",
+        "goals": [
+          "Reactive Power"
+        ],
+        "related": true,
+        "video_url": "https://www.youtube.com/watch?v=dGY2z6Ys8B8",
+        "tread_url": "https://www.youtube.com/watch?v=dGY2z6Ys8B8"
+      }
+    }
+  ],
+  "tread": [
+    {
+      "title": "Arm preparation & deceleration",
+      "rows": [
+        {
+          "exercise_name": "Reverse Throws",
+          "instructions": "Posterior shoulder and deceleration",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+            "video_url": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+            "related": false,
+            "tread_group": "Arm preparation & deceleration"
+          }
+        },
+        {
+          "exercise_name": "Kneeling Abbreviated Arm Throws",
+          "instructions": "Isolated arm action",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=q-jECb3k2gA",
+            "video_url": "https://www.youtube.com/watch?v=q-jECb3k2gA",
+            "related": false,
+            "tread_group": "Arm preparation & deceleration"
+          }
+        },
+        {
+          "exercise_name": "Split-Stance Abbreviated Arm Throws",
+          "instructions": "Arm positioning and rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=PY3mChHH0yk",
+            "video_url": "https://www.youtube.com/watch?v=PY3mChHH0yk",
+            "related": true,
+            "tread_group": "Arm preparation & deceleration"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Arm path & timing",
+      "rows": [
+        {
+          "exercise_name": "Pivot Pickoffs",
+          "instructions": "Arm action and torso rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Abbreviated Pivot Pickoffs",
+          "instructions": "Isolated upper-body sequencing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "related": true,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Hop-Back Pivot Pickoffs",
+          "instructions": "Dynamic arm sequencing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "video_url": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+            "related": true,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Ten-Toes Drill",
+          "instructions": "Upper-body rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Abbreviated Ten-Toes",
+          "instructions": "Arm positioning",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "related": true,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Full Hip Turn Ten-Toes",
+          "instructions": "Hip-to-arm connection",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "video_url": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+            "related": true,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Lasso – Level 1",
+          "instructions": "Rotation with level shoulders",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=150s",
+            "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=150s",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Lasso – Level 2",
+          "instructions": "Shoulder tilt",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=396s",
+            "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=396s",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Lasso – Level 3",
+          "instructions": "Weight transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=562s",
+            "video_url": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=562s",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Figure 8",
+          "instructions": "Fluid arm path",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+            "video_url": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Figure 8 Rhythm Rocker",
+          "instructions": "Arm timing and rhythm",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+            "video_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+            "related": true,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Arm Action Freestyle",
+          "instructions": "Relaxed, athletic arm movement",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=0bMk0-Qb3aY",
+            "video_url": "https://www.youtube.com/watch?v=0bMk0-Qb3aY",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        },
+        {
+          "exercise_name": "Hover Drill",
+          "instructions": "Arm timing within the delivery",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=LZ23xI_s1Ww",
+            "video_url": "https://www.youtube.com/watch?v=LZ23xI_s1Ww",
+            "related": false,
+            "tread_group": "Arm path & timing"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hip-shoulder separation",
+      "rows": [
+        {
+          "exercise_name": "Traditional Roll-Ins",
+          "instructions": "Hip-shoulder separation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=208s",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=208s",
+            "related": false,
+            "tread_group": "Hip-shoulder separation"
+          }
+        },
+        {
+          "exercise_name": "High-Cock Roll-Ins",
+          "instructions": "Arm positioning at rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=138s",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=138s",
+            "related": false,
+            "tread_group": "Hip-shoulder separation"
+          }
+        },
+        {
+          "exercise_name": "Flip-Up Roll-Ins",
+          "instructions": "Arm timing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=190s",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=190s",
+            "related": false,
+            "tread_group": "Hip-shoulder separation"
+          }
+        },
+        {
+          "exercise_name": "Stationary Roll-Ins",
+          "instructions": "Pelvic and torso dissociation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=239s",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=239s",
+            "related": false,
+            "tread_group": "Hip-shoulder separation"
+          }
+        },
+        {
+          "exercise_name": "Step-Back Roll-Ins",
+          "instructions": "Rear-hip loading",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=393s",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=393s",
+            "related": false,
+            "tread_group": "Hip-shoulder separation"
+          }
+        },
+        {
+          "exercise_name": "Self-Toss Roll-Ins",
+          "instructions": "Athletic arm action",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=v3IBryZpmjc",
+            "video_url": "https://www.youtube.com/watch?v=v3IBryZpmjc",
+            "related": true,
+            "tread_group": "Hip-shoulder separation"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lower-half development",
+      "rows": [
+        {
+          "exercise_name": "Rhythm Rockers",
+          "instructions": "Weight transfer and sequencing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+            "video_url": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Dynamic Rockers",
+          "instructions": "Rear-leg engagement",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+            "video_url": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+            "related": true,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "KBO Rockers",
+          "instructions": "Maintaining posture",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=7mQSKCy3Z8o",
+            "video_url": "https://www.youtube.com/watch?v=7mQSKCy3Z8o",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Step-Backs",
+          "instructions": "Rear-hip loading",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Step-Back Slide Steps",
+          "instructions": "Linear movement",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "related": true,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Rotational Step-Backs",
+          "instructions": "Pelvic rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "video_url": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Bauer Drill",
+          "instructions": "Dynamic weight transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=nyffXaWT24M",
+            "video_url": "https://www.youtube.com/watch?v=nyffXaWT24M",
+            "related": true,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Kikuchi Drill",
+          "instructions": "Lower-half sequencing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=TZHjxXVn3MQ",
+            "video_url": "https://www.youtube.com/watch?v=TZHjxXVn3MQ",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Darvish Drill",
+          "instructions": "Staying stacked",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=P0zuMPDELLc",
+            "video_url": "https://www.youtube.com/watch?v=P0zuMPDELLc",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Janitor Throws",
+          "instructions": "Counter-rotation",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+            "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        },
+        {
+          "exercise_name": "Hook 'Em Drill",
+          "instructions": "Posture and balance",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=w7Lp6NpKBpg",
+            "video_url": "https://www.youtube.com/watch?v=w7Lp6NpKBpg",
+            "related": false,
+            "tread_group": "Lower-half development"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lead-leg block",
+      "rows": [
+        {
+          "exercise_name": "Slam Board Roll-Ins",
+          "instructions": "Front-leg bracing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+            "video_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+            "related": false,
+            "tread_group": "Lead-leg block"
+          }
+        },
+        {
+          "exercise_name": "Hurdle Throws",
+          "instructions": "Lead-leg mechanics",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+            "video_url": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+            "related": true,
+            "tread_group": "Lead-leg block"
+          }
+        },
+        {
+          "exercise_name": "Constrained Lasso Throws",
+          "instructions": "Rotational stability",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=RUPKpOoe9ms",
+            "video_url": "https://www.youtube.com/watch?v=RUPKpOoe9ms",
+            "related": false,
+            "tread_group": "Lead-leg block"
+          }
+        },
+        {
+          "exercise_name": "Drop-Step Throws / Turn and Burns",
+          "instructions": "Dynamic force transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+            "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+            "related": false,
+            "tread_group": "Lead-leg block"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Full-body integration & athletic throwing",
+      "rows": [
+        {
+          "exercise_name": "Walking Wind-Ups",
+          "instructions": "Forward momentum and sequencing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+            "video_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+            "related": false,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        },
+        {
+          "exercise_name": "Overhead Hands Walking Wind-Ups",
+          "instructions": "Rhythm and arm timing",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+            "video_url": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+            "related": true,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        },
+        {
+          "exercise_name": "Run and Guns",
+          "instructions": "Dynamic throwing velocity",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+            "video_url": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+            "related": true,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        },
+        {
+          "exercise_name": "One-Step Crow Hops",
+          "instructions": "Momentum transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=P0XrQSlnu1A",
+            "video_url": "https://www.youtube.com/watch?v=P0XrQSlnu1A",
+            "related": true,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        },
+        {
+          "exercise_name": "Full Stretch Delivery",
+          "instructions": "Game-specific transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+            "video_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+            "related": true,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        },
+        {
+          "exercise_name": "Full Wind-Up Delivery",
+          "instructions": "Game-specific transfer",
+          "prescription_text": "Reps as assigned by your coach",
+          "is_optional": false,
+          "equipment": "PlyoCare balls",
+          "ball_weights": [],
+          "metadata": {
+            "tread_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+            "video_url": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+            "related": true,
+            "tread_group": "Full-body integration & athletic throwing"
+          }
+        }
+      ]
+    }
+  ],
+  "balls": [
+    {
+      "id": "gray",
+      "color": "Gray",
+      "grams": 100,
+      "ounces": "3.53",
+      "hex": "#89939f",
+      "category": "Extreme underload"
+    },
+    {
+      "id": "dark-green",
+      "color": "Dark Green",
+      "grams": 125,
+      "ounces": "4.41",
+      "hex": "#005444",
+      "category": "Underload"
+    },
+    {
+      "id": "yellow",
+      "color": "Yellow",
+      "grams": 150,
+      "ounces": "5.29",
+      "hex": "#f6cd21",
+      "category": "Near baseball weight"
+    },
+    {
+      "id": "red",
+      "color": "Red",
+      "grams": 225,
+      "ounces": "7.94",
+      "hex": "#df302d",
+      "category": "Light overload"
+    },
+    {
+      "id": "purple",
+      "color": "Purple",
+      "grams": 275,
+      "ounces": "9.70",
+      "hex": "#8b4cbe",
+      "category": "Light overload"
+    },
+    {
+      "id": "orange",
+      "color": "Orange",
+      "grams": 350,
+      "ounces": "12.35",
+      "hex": "#ff791b",
+      "category": "Overload"
+    },
+    {
+      "id": "blue",
+      "color": "Blue",
+      "grams": 450,
+      "ounces": "15.87",
+      "hex": "#2662d8",
+      "category": "Overload"
+    },
+    {
+      "id": "maroon",
+      "color": "Maroon",
+      "grams": 700,
+      "ounces": "24.69",
+      "hex": "#821c3b",
+      "category": "Moderate overload"
+    },
+    {
+      "id": "green",
+      "color": "Green",
+      "grams": 1000,
+      "ounces": "35.27",
+      "hex": "#37b34b",
+      "category": "Heavy overload"
+    },
+    {
+      "id": "pink",
+      "color": "Pink",
+      "grams": 1500,
+      "ounces": "52.91",
+      "hex": "#fa78aa",
+      "category": "Heavy overload"
+    },
+    {
+      "id": "black",
+      "color": "Black",
+      "grams": 2000,
+      "ounces": "70.55",
+      "hex": "#202632",
+      "category": "Legacy"
+    },
+    {
+      "id": "baseball",
+      "color": "Baseball",
+      "grams": "142–149",
+      "ounces": "5–5.25",
+      "hex": "#fff",
+      "category": "Regulation"
+    }
+  ],
+  "kitNames": {
+    "All": null,
+    "Youth": [
+      125,
+      225,
+      350,
+      450
+    ],
+    "Starter": [
+      100,
+      150,
+      225,
+      350,
+      450,
+      1000
+    ],
+    "Advanced": [
+      100,
+      125,
+      150,
+      225,
+      275,
+      350,
+      450,
+      700,
+      1000,
+      1500
+    ]
+  }
+}

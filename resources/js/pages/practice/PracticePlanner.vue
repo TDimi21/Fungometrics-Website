@@ -1,28 +1,40 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import TrainingWorkoutBuilder from '@/components/training/TrainingWorkoutBuilder.vue'
+import PlayerWorkoutPreview from '@/components/workouts/PlayerWorkoutPreview.vue'
+import {loadTrainingDrills} from '@/features/training/loadTrainingDrills'
 import Layout from '@/layout/Layout.vue'
 import { useAxiosAuth } from '@/composables/axios-auth.js'
 import { useTeamStore } from '@/store/team'
 import { storeToRefs } from 'pinia'
-import { DRILL_CATEGORIES, FOCUS_OPTIONS, GROUP_OPTIONS, DEFAULT_DRILL_LIBRARY } from '@/features/practice/drillLibrary.js'
+import { DRILL_CATEGORIES, FOCUS_OPTIONS, GROUP_OPTIONS } from '@/features/practice/drillLibrary.js'
 import {
   buildTimeline, scheduledMinutesOf, allBlocksOf, minutesToTimestamp,
-  buildShareText, loadSavedPractices, persistPractice, deletePractice,
+  buildShareText,
 } from '@/features/practice/practicePlanner.js'
 import { EQUIPMENT_LIBRARY, EQUIPMENT_ALL, drillRunnable } from '@/features/practice/equipmentLibrary.js'
 import { LOCATION_GROUPS } from '@/features/practice/practiceLocations.js'
 
+import {framework, clone, practiceBuckets} from '@/features/training/trainingFramework'
+import {localDateKey} from '@/features/planner/lib/calendar'
+const props=defineProps({embedded:Boolean,initialDate:String})
+const emit=defineEmits(['assign'])
+const savingPlan=ref(false), routines=ref([]), routineId=ref(''), routineSlot=ref(''), selectedFramework=ref('Team Warm-Up')
+const practiceSections=framework('team_practice')
+const routineEditing=ref(null), playerPreview=ref(false)
+function editImported(block){routineEditing.value={block,template:{name:block.name,sport:'Baseball',category:block.focus || 'workout',sections:[{name:block.section || block.name,section_type:block.section_type || 'movement_prep',instructions:block.drillNotes || '',exercises:clone(block.exercises)}]}}}
+function saveImported(value){const block=routineEditing.value.block;block.name=value.name;block.exercises=clone(value.sections.flatMap(s=>s.exercises));block.drillNotes=value.sections.map(s=>s.instructions).filter(Boolean).join('\n');routineEditing.value=null}
+const previewSections=computed(()=>practiceBuckets(currentPlan()))
 const { axiosGet, axiosPost, axiosDelete } = useAxiosAuth()
 const teamStore = useTeamStore()
 const { team } = storeToRefs(teamStore)
 const activeTeamId = computed(() => team.value?.id_team ?? team.value?.id ?? null)
 
-const CUSTOM_KEY = 'fmtrx_custom_drills'
 const uid = () => `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
 
 // ── Practice info ────────────────────────────────────────────────────────────
 const title = ref('')
-const date = ref(new Date().toISOString().slice(0, 10))
+const date = ref(props.initialDate || localDateKey())
 const startTime = ref('')
 const focus = ref('Mixed')
 const totalDuration = ref('90')
@@ -71,13 +83,14 @@ const printSlots = computed(() => {
   })
 })
 
-// ── Saved plans (server-synced, team-shared; local cache as offline fallback) ─
+// ── Saved plans (server-synced, team-shared) ─
 const savedPlans = ref([])
 const syncing = ref(false)
 const offline = ref(false)
 
 const normalizePlan = (p) => ({
   id: p.id,
+  team_id: p.team_id,
   title: p.title || '',
   date: p.date || '',
   focus: p.focus || 'Mixed',
@@ -90,32 +103,45 @@ const normalizePlan = (p) => ({
   savedAt: p.savedAt || p.updated_at || '',
 })
 
+let savedGeneration=0
 const refreshSaved = async () => {
+  const generation=++savedGeneration, teamId=activeTeamId.value
   syncing.value = true
   try {
     const res = await axiosGet('coach/practice-plans')
     const rows = res?.data?.data
     if (!Array.isArray(rows)) throw new Error('bad response')
-    savedPlans.value = rows.map(normalizePlan)
+    if(generation!==savedGeneration)return
+    savedPlans.value = rows.filter(p=>String(p.team_id)===String(teamId)).map(normalizePlan)
     offline.value = false
-    try { localStorage.setItem('fmtrx_saved_practices', JSON.stringify(savedPlans.value)) } catch (_) { /* noop */ }
   } catch {
-    savedPlans.value = loadSavedPractices().map(normalizePlan) // offline fallback
-    offline.value = true
+    // Preserve the last confirmed server list on a transient failure.
+    if(generation===savedGeneration)offline.value = true
   } finally {
-    syncing.value = false
+    if(generation===savedGeneration)syncing.value = false
   }
 }
 
 // ── Custom drill library ─────────────────────────────────────────────────────
 const customLibrary = ref([])
-const loadCustom = () => {
-  try { customLibrary.value = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]') } catch { customLibrary.value = [] }
+const libraryError=ref('')
+const loadCustom = async () => {
+  libraryError.value=''
+  try {
+    const drills=await loadTrainingDrills(axiosGet)
+    customLibrary.value=drills.map(d=>({...d,category:d.categoryGroup || d.category_group || d.bucket,suggestedMinutes:Math.max(1,Math.round(Number(d.defaultDurationSec || 300)/60)),objective:d.description || d.coachCue || '',equipmentTags:Array.isArray(d.equipmentTags)?d.equipmentTags:[]}))
+  } catch {libraryError.value='Could not load the practice exercise database. Please retry.'}
 }
-const saveCustom = () => { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customLibrary.value)) } catch { /* noop */ } }
-const fullLibrary = computed(() => [...customLibrary.value, ...DEFAULT_DRILL_LIBRARY])
-
-onMounted(() => { refreshSaved(); loadCustom(); loadEquipment() })
+const fullLibrary = computed(() => customLibrary.value)
+async function loadRoutines(){try{routines.value=(await axiosGet('coach/workout-templates')).data.data || []}catch{libraryError.value='Could not load saved routines. Please retry.'}}
+function importRoutine(){
+  const routine=routines.value.find(t=>String(t.id)===routineId.value)
+  if(!routine)return
+  for(const section of routine.sections.filter(s=>s.exercises.length)) pushBlock({id:uid(),name:`${routine.name} · ${section.name}`,section:selectedFramework.value,section_type:section.section_type,minutes:Math.max(1,Math.round(Number(routine.estimated_duration_minutes || 10)/routine.sections.length)),group:'Full Team',focus:routine.category,drillNotes:section.instructions || '',players:[],equipment:[],location:'',exercises:clone(section.exercises),routine_source:{id:routine.id,version:routine.version}},routineSlot.value || null)
+  routineId.value=''
+}
+onMounted(() => { refreshSaved(); loadCustom(); loadEquipment(); loadRoutines() })
+watch(activeTeamId,()=>{newPlan();refreshSaved();loadCustom();loadRoutines()})
 
 // ── Add drill (manual) modal ─────────────────────────────────────────────────
 const showAddDrill = ref(false)
@@ -149,12 +175,7 @@ const addCustomDrill = () => {
     equipment: [],
     location: '',
   }
-  // remember for reuse
-  customLibrary.value = [
-    { id: 'custom_' + uid(), name: block.name, category: block.focus, suggestedMinutes: min, objective: block.drillNotes, isCustom: true },
-    ...customLibrary.value.filter((d) => d.name.toLowerCase() !== block.name.toLowerCase()),
-  ].slice(0, 60)
-  saveCustom()
+  // Manual instructions belong to this plan; existing database drills are never duplicated.
   pushBlock(block, parallelTargetSlotId.value)
   showAddDrill.value = false
   parallelTargetSlotId.value = null
@@ -198,6 +219,10 @@ const addFromLibrary = (drill) => {
   pushBlock({
     id: uid(),
     name: drill.name,
+    exercise_id: drill.id,
+    section: selectedFramework.value,
+    section_type: practiceSections.find(s=>s.name===selectedFramework.value)?.section_type || drill.bucket,
+    videoUrl: drill.videoUrl || drill.video_url || null,
     minutes: drill.suggestedMinutes,
     group: 'Full Team',
     focus: drill.category,
@@ -304,7 +329,7 @@ const flash = (type, text) => { message.value = { type, text }; setTimeout(() =>
 const newPlan = () => {
   editingId.value = null
   title.value = ''
-  date.value = new Date().toISOString().slice(0, 10)
+  date.value = props.initialDate || localDateKey()
   startTime.value = ''
   focus.value = 'Mixed'
   totalDuration.value = '90'
@@ -325,11 +350,13 @@ const currentPlan = () => ({
   savedAt: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }),
 })
 const savePlan = async () => {
+  if(savingPlan.value)return
+  if(!activeTeamId.value){flash('error','Select a team before saving.');return}
   if (!title.value.trim()) { flash('error', 'Give your practice a name first.'); return }
   if (!drillCount.value) { flash('error', 'Add at least one drill to save.'); return }
   const rec = currentPlan()
   editingId.value = rec.id
-  persistPractice(rec) // local cache immediately
+  savingPlan.value=true
   try {
     const res = await axiosPost('coach/practice-plans', {
       id: rec.id,
@@ -345,18 +372,21 @@ const savePlan = async () => {
       slots: rec.slots,
     })
     const saved = res?.data?.data
-    if (saved?.id) editingId.value = saved.id
+    if (!saved?.id) throw new Error('Save was not confirmed.')
+    editingId.value = saved.id
     await refreshSaved()
     flash('success', 'Practice plan saved & synced to your team.')
+    return {...rec,...saved}
   } catch {
-    await refreshSaved()
-    flash('error', 'Saved locally — could not sync to the team (offline or no permission).')
-  }
+    flash('error', 'Could not save the practice. Keep this page open and retry; your draft is still here.')
+    return null
+  } finally {savingPlan.value=false}
 }
+const saveAndAssign=async()=>{const saved=await savePlan();if(saved)emit('assign',saved)}
 const loadPlan = (p) => {
   editingId.value = p.id
   title.value = p.title || ''
-  date.value = p.date || new Date().toISOString().slice(0, 10)
+  date.value = p.date || props.initialDate || localDateKey()
   startTime.value = p.startTime || p.start_time || ''
   focus.value = p.focus || 'Mixed'
   totalDuration.value = String(p.totalDuration || p.scheduledMinutes || 90)
@@ -369,8 +399,7 @@ const duplicatePlan = (p) => {
   title.value = `${p.title || 'Practice'} (Copy)`
 }
 const removePlan = async (id) => {
-  deletePractice(id) // local
-  try { await axiosDelete('coach/practice-plans/', id) } catch (_) { /* keep local removal */ }
+  try { await axiosDelete('coach/practice-plans/', id) } catch (_) { flash('error','Could not delete the saved plan.'); return }
   await refreshSaved()
   if (editingId.value === id) newPlan()
 }
@@ -412,22 +441,23 @@ const groupColor = (g) => ({
 </script>
 
 <template>
-  <Layout>
+  <component :is="embedded ? 'div' : Layout">
     <div>
-    <div class="min-h-screen bg-[#060b14] text-white">
+    <div class="min-h-screen bg-[#f1f4f8] text-[#11243e]">
       <div class="w-full px-4 py-6 lg:px-8 lg:py-8 pb-28 md:pb-12">
 
+        <TrainingWorkoutBuilder v-if="routineEditing" :template="routineEditing.template" :assign-enabled="false" @save="saveImported" @cancel="routineEditing=null" /><button class="pp-btn no-print" @click="playerPreview=!playerPreview">Player Preview</button><PlayerWorkoutPreview v-if="playerPreview" :name="title" :date="date" :sections="previewSections" /><div class="practice-framework no-print"><small>FMTRX / TEAM PRACTICE</small><h2>Build your team training</h2><div><button v-for="section in practiceSections" :key="section.name" class="pp-chip" :class="{'pp-chip--on':selectedFramework===section.name}" @click="selectedFramework=section.name;openLibrary()">{{section.name}} ＋</button></div><label>Import a saved routine<select v-model="routineId" class="pp-input"><option value="">Choose Pitching, Hitting or Workout</option><option v-for="r in routines" :key="r.id" :value="String(r.id)">{{r.name}}</option></select></label><label>Destination<select v-model="routineSlot" class="pp-input"><option value="">Add sequential sections</option><option v-for="(slot,i) in slots" :key="slot.id" :value="slot.id">Station group {{i+1}}</option></select></label><button class="pp-btn" :disabled="!routineId" @click="importRoutine">Import independent copy</button><p v-if="libraryError" role="alert">{{libraryError}} <button @click="loadCustom();loadRoutines()">Retry</button></p></div>
         <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
           <div>
             <h1 class="text-2xl font-black tracking-wide flex items-center gap-2"><span>🧠</span> Practice Planner</h1>
-            <p class="text-white/40 text-sm mt-0.5">Build a practice, drop in drills, split into stations, and share it with your staff.</p>
+            <p class="text-[#566881] text-sm mt-0.5">Build a practice, drop in drills, split into stations, and share it with your staff.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button class="pp-btn" @click="newPlan">New</button>
             <button class="pp-btn" @click="copyPlan">Copy</button>
             <button class="pp-btn" @click="printPlan">Print / PDF</button>
-            <button class="pp-btn pp-btn--primary" @click="savePlan">{{ editingId ? 'Update Plan' : 'Save Plan' }}</button>
+            <button v-if="embedded" class="pp-btn pp-btn--primary" :disabled="savingPlan" @click="saveAndAssign">Save & Assign</button><button class="pp-btn pp-btn--primary" :disabled="savingPlan" @click="savePlan">{{ editingId ? 'Update Plan' : 'Save Plan' }}</button>
           </div>
         </div>
 
@@ -436,7 +466,7 @@ const groupColor = (g) => ({
         <div class="grid grid-cols-1 xl:grid-cols-[340px_1fr] gap-5">
           <!-- Left: info + saved plans -->
           <div class="flex flex-col gap-5 no-print">
-            <div class="rounded-2xl border border-white/10 bg-[#0a1020]/80 p-4">
+            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4">
               <h2 class="pp-section">📋 Practice Info</h2>
               <label class="pp-label">Title</label>
               <input v-model="title" type="text" placeholder="e.g. Tuesday Hitting Session" class="pp-input" />
@@ -462,19 +492,19 @@ const groupColor = (g) => ({
               <textarea v-model="notes" rows="2" class="pp-input" placeholder="Anything the staff should know…"></textarea>
             </div>
 
-            <div class="rounded-2xl border border-white/10 bg-[#0a1020]/80 p-4">
+            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4">
               <h2 class="pp-section flex items-center gap-2">💾 Saved Plans
-                <span v-if="syncing" class="text-[10px] text-white/40 font-bold normal-case">syncing…</span>
+                <span v-if="syncing" class="text-[10px] text-[#566881] font-bold normal-case">syncing…</span>
                 <span v-else-if="offline" class="text-[10px] text-amber-300/80 font-bold normal-case">offline (local only)</span>
                 <span v-else class="text-[10px] text-green-300/70 font-bold normal-case">team-synced</span>
               </h2>
-              <p v-if="!savedPlans.length" class="text-white/35 text-sm">No saved plans yet.</p>
-              <div v-for="p in savedPlans" :key="p.id" class="rounded-xl border border-white/10 bg-white/5 p-3 mb-2"
+              <p v-if="!savedPlans.length" class="text-[#566881] text-sm">No saved plans yet.</p>
+              <div v-for="p in savedPlans" :key="p.id" class="rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] p-3 mb-2"
                 :class="editingId === p.id ? 'border-[#C00000]/50' : ''">
                 <div class="flex items-center justify-between gap-2">
                   <button class="text-left flex-1 min-w-0" @click="loadPlan(p)">
-                    <p class="text-sm font-bold text-white truncate">{{ p.title || 'Untitled' }}</p>
-                    <p class="text-[11px] text-white/40">{{ p.date }} · {{ p.drillCount }} drills · {{ minutesToTimestamp(p.scheduledMinutes) }}</p>
+                    <p class="text-sm font-bold text-[#11243e] truncate">{{ p.title || 'Untitled' }}</p>
+                    <p class="text-[11px] text-[#566881]">{{ p.date }} · {{ p.drillCount }} drills · {{ minutesToTimestamp(p.scheduledMinutes) }}</p>
                   </button>
                   <div class="flex gap-1.5 shrink-0">
                     <button class="pp-mini" title="Duplicate" @click="duplicatePlan(p)">⧉</button>
@@ -488,18 +518,18 @@ const groupColor = (g) => ({
           <!-- Right: timeline -->
           <div>
             <!-- Toolbar + totals -->
-            <div class="rounded-2xl border border-white/10 bg-[#0a1020]/80 p-4 mb-4 flex flex-wrap items-center gap-3 justify-between no-print">
+            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4 mb-4 flex flex-wrap items-center gap-3 justify-between no-print">
               <div class="flex gap-2">
                 <button class="pp-btn pp-btn--primary" @click="openAddDrill()">+ Add Drill</button>
                 <button class="pp-btn" @click="openLibrary()">📚 Drill Library</button>
                 <button class="pp-btn" @click="showEquipment = true">🧰 Equipment</button>
               </div>
               <div class="flex items-center gap-4 text-sm">
-                <span class="text-white/60">⏱ <b class="text-white">{{ minutesToTimestamp(scheduledMinutes) }}</b> scheduled</span>
-                <span :class="isOver ? 'text-red-300' : 'text-white/60'">
+                <span class="text-[#566881]">⏱ <b class="text-[#11243e]">{{ minutesToTimestamp(scheduledMinutes) }}</b> scheduled</span>
+                <span :class="isOver ? 'text-red-300' : 'text-[#566881]'">
                   {{ isOver ? `⚠ ${minutesToTimestamp(Math.abs(remaining))} over` : `${minutesToTimestamp(remaining)} left` }}
                 </span>
-                <span class="text-white/60">🎯 <b class="text-white">{{ drillCount }}</b> drills</span>
+                <span class="text-[#566881]">🎯 <b class="text-[#11243e]">{{ drillCount }}</b> drills</span>
               </div>
             </div>
 
@@ -510,18 +540,18 @@ const groupColor = (g) => ({
             </div>
 
             <!-- Empty -->
-            <div v-if="!slots.length" class="rounded-2xl border border-dashed border-white/15 bg-[#0a1020]/50 p-10 text-center no-print">
-              <p class="text-white/40">No drills yet. Add a drill or pull one from the library to start building the timeline.</p>
+            <div v-if="!slots.length" class="rounded-2xl border border-dashed border-[#d7e0ec] bg-white p-10 text-center no-print">
+              <p class="text-[#566881]">No drills yet. Add a drill or pull one from the library to start building the timeline.</p>
             </div>
 
             <!-- Timeline -->
             <div class="flex flex-col gap-3" id="practice-print">
-              <div v-for="(slot, idx) in timeline" :key="slot.id" class="rounded-2xl border border-white/10 bg-[#0a1020]/80 overflow-hidden">
-                <div class="flex items-center justify-between px-4 py-2 bg-white/5 border-b border-white/10">
+              <div v-for="(slot, idx) in timeline" :key="slot.id" class="rounded-2xl border border-[#e2e8f0] bg-white overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2 bg-[#f5f8fc] border-b border-[#e2e8f0]">
                   <div class="flex items-center gap-2">
-                    <span class="text-[#38BDF8] font-black text-sm tabular-nums">{{ slot.startLabel }} → {{ slot.endLabel }}</span>
-                    <span class="text-white/40 text-xs">({{ slot.duration }} min)</span>
-                    <span v-if="slot.blocks.length > 1" class="text-[10px] font-black uppercase text-[#A78BFA] border border-[#A78BFA]/40 rounded-full px-2 py-0.5">⟺ {{ slot.blocks.length }} stations</span>
+                    <span class="text-[#20569e] font-black text-sm tabular-nums">{{ slot.startLabel }} → {{ slot.endLabel }}</span>
+                    <span class="text-[#566881] text-xs">({{ slot.duration }} min)</span>
+                    <span v-if="slot.blocks.length > 1" class="text-[10px] font-black uppercase text-[#6846a2] border border-[#A78BFA]/40 rounded-full px-2 py-0.5">⟺ {{ slot.blocks.length }} stations</span>
                   </div>
                   <div class="flex gap-1 no-print">
                     <button class="pp-mini" :disabled="idx === 0" @click="moveSlot(idx, -1)">↑</button>
@@ -531,11 +561,11 @@ const groupColor = (g) => ({
                 </div>
 
                 <div class="p-3 grid gap-3" :class="slot.blocks.length > 1 ? 'sm:grid-cols-2' : ''">
-                  <div v-for="b in slot.blocks" :key="b.id" class="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div v-for="b in slot.blocks" :key="b.id" class="rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] p-3">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
-                        <p class="font-bold text-white text-sm">{{ b.name }}</p>
-                        <p class="text-[11px] text-white/40">{{ b.focus }}</p>
+                        <p class="font-bold text-[#11243e] text-sm">{{ b.name }}</p>
+                        <p class="text-[11px] text-[#566881]">{{ b.focus }}</p>
                       </div>
                       <button class="pp-mini pp-mini--danger no-print shrink-0" @click="removeBlock(slot.id, b.id)">✕</button>
                     </div>
@@ -544,9 +574,9 @@ const groupColor = (g) => ({
                       <span class="text-[10px] font-black uppercase rounded px-2 py-0.5" :style="{ background: groupColor(b.group) + '22', color: groupColor(b.group) }">{{ b.group }}</span>
                       <div class="flex items-center gap-1 no-print">
                         <input type="number" min="1" :value="b.minutes" @change="setBlockMinutes(b.id, $event.target.value)" class="pp-num" />
-                        <span class="text-[10px] text-white/40">min</span>
+                        <span class="text-[10px] text-[#566881]">min</span>
                       </div>
-                      <span class="hidden print:inline text-[11px] text-white/60">{{ b.minutes }} min</span>
+                      <span class="hidden print:inline text-[11px] text-[#566881]">{{ b.minutes }} min</span>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mt-2 no-print">
@@ -558,12 +588,12 @@ const groupColor = (g) => ({
                       <button class="pp-mini-btn" @click="openPlayers(b.id)">👥 {{ (b.players || []).length || 'Players' }}</button>
                     </div>
 
-                    <p v-if="b.location" class="text-[11px] text-[#65D84E] mt-2 font-bold">📍 {{ b.location }}</p>
+                    <p v-if="b.location" class="text-[11px] text-[#087359] mt-2 font-bold">📍 {{ b.location }}</p>
                     <div v-if="(b.equipment || []).length" class="flex flex-wrap gap-1 mt-1">
-                      <span v-for="t in b.equipment" :key="t" class="text-[9px] text-white/60 bg-white/5 border border-white/15 rounded px-1.5 py-0.5">🧰 {{ t }}</span>
+                      <span v-for="t in b.equipment" :key="t" class="text-[9px] text-[#566881] bg-[#f5f8fc] border border-[#d7e0ec] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
                     </div>
-                    <p v-if="b.drillNotes" class="text-[11px] text-white/55 mt-2 italic">{{ b.drillNotes }}</p>
-                    <p v-if="(b.players || []).length" class="text-[11px] text-[#38BDF8] mt-1">{{ b.players.map(p => p.name).join(', ') }}</p>
+                    <button v-if="b.exercises?.length" class="pp-mini-btn no-print" @click="editImported(b)">Edit imported routine · {{b.exercises.length}} exercises</button><label class="no-print text-xs text-[#566881]">Coach instructions<textarea v-model="b.drillNotes" class="pp-input" rows="2"></textarea></label><p v-if="b.drillNotes" class="text-[11px] text-[#566881] mt-2 italic">{{ b.drillNotes }}</p>
+                    <p v-if="(b.players || []).length" class="text-[11px] text-[#20569e] mt-1">{{ b.players.map(p => p.name).join(', ') }}</p>
                   </div>
                 </div>
               </div>
@@ -648,25 +678,25 @@ const groupColor = (g) => ({
           <div class="flex flex-wrap gap-1.5 my-3">
             <button v-for="c in ['All', ...DRILL_CATEGORIES]" :key="c" class="pp-chip" :class="libraryFilter === c ? 'pp-chip--on' : ''" @click="libraryFilter = c">{{ c }}</button>
           </div>
-          <label class="flex items-center gap-2 mb-3 text-xs text-white/70 cursor-pointer select-none">
+          <label class="flex items-center gap-2 mb-3 text-xs text-[#566881] cursor-pointer select-none">
             <input type="checkbox" v-model="onlyRunnable" class="accent-[#C00000]" />
             Only show drills I can run with my equipment
-            <button type="button" class="ml-auto text-[10px] font-black uppercase text-[#38BDF8]" @click.prevent="showEquipment = true">Edit equipment</button>
+            <button type="button" class="ml-auto text-[10px] font-black uppercase text-[#20569e]" @click.prevent="showEquipment = true">Edit equipment</button>
           </label>
           <div class="overflow-y-auto pr-1" style="max-height: 48vh;">
-            <button v-for="d in filteredLibrary" :key="d.id" class="w-full text-left rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 p-3 mb-2" @click="addFromLibrary(d)">
+            <button v-for="d in filteredLibrary" :key="d.id" class="w-full text-left rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] hover:bg-[#eaf0f8] p-3 mb-2" @click="addFromLibrary(d)">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-white text-sm">{{ d.name }}<span v-if="d.isCustom" class="ml-1 text-[9px] text-[#38BDF8]">CUSTOM</span></span>
-                <span class="text-[11px] text-white/40 shrink-0">{{ d.category }} · {{ d.suggestedMinutes }}m</span>
+                <span class="font-bold text-[#11243e] text-sm">{{ d.name }}<span v-if="d.isCustom" class="ml-1 text-[9px] text-[#20569e]">CUSTOM</span></span>
+                <span class="text-[11px] text-[#566881] shrink-0">{{ d.category }} · {{ d.suggestedMinutes }}m</span>
               </div>
-              <p v-if="d.objective" class="text-[11px] text-white/50 mt-0.5">{{ d.objective }}</p>
+              <p v-if="d.objective" class="text-[11px] text-[#566881] mt-0.5">{{ d.objective }}</p>
               <div v-if="d.skill || d.difficulty || (d.equipmentTags && d.equipmentTags.length)" class="flex items-center flex-wrap gap-2 mt-1">
-                <span v-if="d.skill" class="text-[9px] font-black uppercase tracking-wide text-[#38BDF8] border border-[#38BDF8]/40 rounded-full px-2 py-0.5">{{ d.skill }}</span>
+                <span v-if="d.skill" class="text-[9px] font-black uppercase tracking-wide text-[#20569e] border border-[#38BDF8]/40 rounded-full px-2 py-0.5">{{ d.skill }}</span>
                 <span v-if="d.difficulty" class="text-[10px] text-amber-300">{{ '★'.repeat(d.difficulty) }}</span>
-                <span v-for="t in (d.equipmentTags || [])" :key="t" class="text-[9px] text-white/55 bg-white/5 border border-white/15 rounded px-1.5 py-0.5">🧰 {{ t }}</span>
+                <span v-for="t in (d.equipmentTags || [])" :key="t" class="text-[9px] text-[#566881] bg-[#f5f8fc] border border-[#d7e0ec] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
               </div>
             </button>
-            <p v-if="!filteredLibrary.length" class="text-white/35 text-sm text-center py-6">No drills match.</p>
+            <p v-if="!filteredLibrary.length" class="text-[#566881] text-sm text-center py-6">No drills match.</p>
           </div>
         </div>
       </div>
@@ -682,14 +712,14 @@ const groupColor = (g) => ({
           </div>
           <input v-model="playerSearch" class="pp-input mt-1" placeholder="Search players…" />
           <div class="overflow-y-auto mt-3" style="max-height: 50vh;">
-            <p v-if="playersLoading" class="text-white/40 text-sm">Loading roster…</p>
-            <p v-else-if="!filteredPlayers.length" class="text-white/35 text-sm">No players found for this team.</p>
+            <p v-if="playersLoading" class="text-[#566881] text-sm">Loading roster…</p>
+            <p v-else-if="!filteredPlayers.length" class="text-[#566881] text-sm">No players found for this team.</p>
             <button v-for="p in filteredPlayers" :key="p.id"
-              class="w-full text-left rounded-lg border border-white/10 px-3 py-2 mb-1.5 flex items-center justify-between"
-              :class="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id)) ? 'bg-[#C00000]/20 border-[#C00000]/40' : 'bg-white/5'"
+              class="w-full text-left rounded-lg border border-[#e2e8f0] px-3 py-2 mb-1.5 flex items-center justify-between"
+              :class="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id)) ? 'bg-[#C00000]/20 border-[#C00000]/40' : 'bg-[#f5f8fc]'"
               @click="togglePlayer(p)">
-              <span class="text-sm text-white">{{ p.name }}</span>
-              <span v-if="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id))" class="text-[#65D84E] text-sm">✓</span>
+              <span class="text-sm text-[#11243e]">{{ p.name }}</span>
+              <span v-if="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id))" class="text-[#087359] text-sm">✓</span>
             </button>
           </div>
           <div class="flex justify-end mt-3"><button class="pp-btn pp-btn--primary" @click="showPlayers = false">Done</button></div>
@@ -705,14 +735,14 @@ const groupColor = (g) => ({
             <h3 class="pp-section">🧰 Available Equipment</h3>
             <button class="pp-mini" @click="showEquipment = false">✕</button>
           </div>
-          <p class="text-[11px] text-white/45 mb-2">Check the gear your program has. The drill library can then show only drills you can run.</p>
+          <p class="text-[11px] text-[#566881] mb-2">Check the gear your program has. The drill library can then show only drills you can run.</p>
           <div class="flex gap-2 mb-3">
             <button class="pp-btn" @click="setAllEquipment(true)">Select all</button>
             <button class="pp-btn" @click="setAllEquipment(false)">Clear all</button>
           </div>
           <div class="overflow-y-auto pr-1" style="max-height: 52vh;">
             <div v-for="(items, cat) in EQUIPMENT_LIBRARY" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="item in items" :key="item" type="button"
                   class="pp-chip" :class="hasEquipment(item) ? 'pp-chip--on' : ''"
@@ -735,10 +765,10 @@ const groupColor = (g) => ({
             <h3 class="pp-section">🧰 Equipment — {{ targetBlock?.name || 'drill' }}</h3>
             <button class="pp-mini" @click="showBlockEquip = false">✕</button>
           </div>
-          <p class="text-[11px] text-white/45 mb-2">Pick the equipment this drill/station will use.</p>
+          <p class="text-[11px] text-[#566881] mb-2">Pick the equipment this drill/station will use.</p>
           <div class="overflow-y-auto pr-1" style="max-height: 52vh;">
             <div v-for="(items, cat) in EQUIPMENT_LIBRARY" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="item in items" :key="item" type="button" class="pp-chip" :class="blockHasEquip(item) ? 'pp-chip--on' : ''" @click="toggleBlockEquip(item)">{{ blockHasEquip(item) ? '✓ ' : '' }}{{ item }}</button>
               </div>
@@ -761,7 +791,7 @@ const groupColor = (g) => ({
           <div class="mt-2"><button class="pp-chip" @click="setBlockLocation('')">Clear location</button></div>
           <div class="overflow-y-auto pr-1 mt-2" style="max-height: 50vh;">
             <div v-for="(items, cat) in filteredLocations" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="loc in items" :key="loc" type="button" class="pp-chip" :class="targetBlock?.location === loc ? 'pp-chip--on' : ''" @click="setBlockLocation(loc)">{{ loc }}</button>
               </div>
@@ -770,10 +800,12 @@ const groupColor = (g) => ({
         </div>
       </div>
     </Teleport>
-  </Layout>
+  </component>
 </template>
 
 <style scoped>
+.practice-framework{padding:20px;background:#12223b;border:1px solid #304963;border-radius:14px;margin-bottom:20px}.practice-framework h2{font-size:24px;font-weight:800;margin:10px 0}.practice-framework>div{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.practice-framework label{display:inline-block;max-width:100%;margin:10px 10px 10px 0}.practice-framework [role=alert]{color:#ffb6c4}
+
 .pp-tabs { display: inline-flex; gap: 4px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 4px; }
 .pp-tab { background: transparent; border: none; color: rgba(255,255,255,.55); font-weight: 800; font-size: 13px; letter-spacing: .03em; padding: 8px 22px; border-radius: 9px; cursor: pointer; }
 .pp-tab:hover { color: rgba(255,255,255,.8); }
@@ -847,6 +879,7 @@ select.pp-input { padding-right: 32px; }
 .ps-players { font-size: 11px; color: #1d4ed8; margin-top: 1px; }
 .ps-footnote { font-size: 11px; color: #475569; margin-top: 10px; }
 .ps-foot { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #94a3b8; margin-top: 12px; }
+.practice-framework{background:repeating-radial-gradient(circle at 78% 120%,transparent 0 27px,#82a9d21a 28px 29px,transparent 30px 33px),linear-gradient(110deg,#0d203a,#193e69);color:white;padding:28px;border-radius:18px;border:0}.practice-framework h2{font-size:30px;letter-spacing:-.035em}.practice-framework small{color:#aacbeb;letter-spacing:1.4px}.practice-framework label{font-size:13px;color:#c9d6e7}.pp-section{color:#11243e}.pp-label{color:#566881}.pp-input,.pp-num,.pp-mini-select{background:white;border-color:#cdd9e6;color:#11243e;min-height:42px}.pp-btn,.pp-mini,.pp-mini-btn,.pp-chip{background:white;border-color:#d7e0ec;color:#11243e;min-height:42px;border-radius:10px;text-transform:none}.pp-btn--primary{background:#df3029;border-color:#df3029;color:white}.pp-btn--primary:hover{background:#bb231c}.pp-chip--on{background:#173b69;border-color:#99b9df;color:white}.pp-mini--danger{color:#ae2124}.pp-modal-card{background:white;border-color:#e2e8f0;color:#11243e;border-radius:20px}.pp-tabs{background:#edf2f8;border-color:#d7e0ec}.pp-tab{color:#566881}.pp-tab--on{background:#173b69;color:white}@media(max-width:760px){.practice-framework{padding:18px}.practice-framework h2{font-size:25px}.pp-input{font-size:16px}}
 </style>
 
 <style>
@@ -861,4 +894,5 @@ select.pp-input { padding-right: 32px; }
   /* The cloned sheet was off-screen; bring it back on-page (printPlan also sets these inline). */
   #practice-print-portal .pp-sheet { position: static !important; left: 0 !important; top: 0 !important; }
 }
+.practice-framework{background:repeating-radial-gradient(circle at 78% 120%,transparent 0 27px,#82a9d21a 28px 29px,transparent 30px 33px),linear-gradient(110deg,#0d203a,#193e69);color:white;padding:28px;border-radius:18px;border:0}.practice-framework h2{font-size:30px;letter-spacing:-.035em}.practice-framework small{color:#aacbeb;letter-spacing:1.4px}.practice-framework label{font-size:13px;color:#c9d6e7}.pp-section{color:#11243e}.pp-label{color:#566881}.pp-input,.pp-num,.pp-mini-select{background:white;border-color:#cdd9e6;color:#11243e;min-height:42px}.pp-btn,.pp-mini,.pp-mini-btn,.pp-chip{background:white;border-color:#d7e0ec;color:#11243e;min-height:42px;border-radius:10px;text-transform:none}.pp-btn--primary{background:#df3029;border-color:#df3029;color:white}.pp-btn--primary:hover{background:#bb231c}.pp-chip--on{background:#173b69;border-color:#99b9df;color:white}.pp-mini--danger{color:#ae2124}.pp-modal-card{background:white;border-color:#e2e8f0;color:#11243e;border-radius:20px}.pp-tabs{background:#edf2f8;border-color:#d7e0ec}.pp-tab{color:#566881}.pp-tab--on{background:#173b69;color:white}@media(max-width:760px){.practice-framework{padding:18px}.practice-framework h2{font-size:25px}.pp-input{font-size:16px}}
 </style>

@@ -10,7 +10,8 @@ import {
   plannerLink,
   validPlannerDate,
 } from "@/features/planner/lib/plannerLinks";
-import TemplateEditor from "@/components/workouts/TemplateEditor.vue";
+import {coachScoredExercises,coachScoringUrl} from '@/features/training/trainingFramework'
+import TemplateEditor from "@/components/training/TrainingWorkoutBuilder.vue";
 import ProgramBuilder from "@/components/workouts/ProgramBuilder.vue";
 const props=defineProps({embedded:Boolean,initialDate:String,initialTab:{type:String,default:'library'}})
 const libraryView=ref('premade')
@@ -237,6 +238,8 @@ function newTemplate() {
         v-if="editing"
         :key="editing.id || 'new'"
         :template="editing"
+        :routines="templates"
+        :assign-enabled="false"
         :busy="busy"
         @cancel="editing = null"
         @save="saveTemplate"
@@ -300,7 +303,7 @@ function newTemplate() {
               </li>
             </ol>
           </section>
-          <div class="assignment-box">
+          <div class="assignment-box"><a v-for="e in coachScoredExercises(selected)" :key="e.id" :href="coachScoringUrl(selected,e)" target="_blank" rel="noopener noreferrer">Start Scripted Bullpen ↗</a>
             <h3>Use on a Daily Plan</h3>
             <label>Workout date<input v-model="date" type="date" /></label
             ><label
@@ -328,7 +331,7 @@ function newTemplate() {
             </p>
             <button
               class="primary"
-              :disabled="busy || !teamId || !date"
+              :disabled="busy || !teamId || !date || coachScoredExercises(selected).length>0"
               @click="useTemplate"
             >
               Use template / assign players</button
