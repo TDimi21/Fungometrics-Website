@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
+import {Dialog, DialogPanel, DialogTitle} from '@headlessui/vue'
 import TrainingWorkoutBuilder from '@/components/training/TrainingWorkoutBuilder.vue'
 import PlayerWorkoutPreview from '@/components/workouts/PlayerWorkoutPreview.vue'
 import {loadTrainingDrills} from '@/features/training/loadTrainingDrills'
@@ -443,7 +444,7 @@ const groupColor = (g) => ({
 <template>
   <component :is="embedded ? 'div' : Layout">
     <div>
-    <div class="min-h-screen bg-[#f1f4f8] text-[#11243e]">
+    <div class="min-h-screen bg-[var(--app-bg)] text-[var(--app-text)]">
       <div class="w-full px-4 py-6 lg:px-8 lg:py-8 pb-28 md:pb-12">
 
         <TrainingWorkoutBuilder v-if="routineEditing" :template="routineEditing.template" :assign-enabled="false" @save="saveImported" @cancel="routineEditing=null" /><button class="pp-btn no-print" @click="playerPreview=!playerPreview">Player Preview</button><PlayerWorkoutPreview v-if="playerPreview" :name="title" :date="date" :sections="previewSections" /><div class="practice-framework no-print"><small>FMTRX / TEAM PRACTICE</small><h2>Build your team training</h2><div><button v-for="section in practiceSections" :key="section.name" class="pp-chip" :class="{'pp-chip--on':selectedFramework===section.name}" @click="selectedFramework=section.name;openLibrary()">{{section.name}} ＋</button></div><label>Import a saved routine<select v-model="routineId" class="pp-input"><option value="">Choose Pitching, Hitting or Workout</option><option v-for="r in routines" :key="r.id" :value="String(r.id)">{{r.name}}</option></select></label><label>Destination<select v-model="routineSlot" class="pp-input"><option value="">Add sequential sections</option><option v-for="(slot,i) in slots" :key="slot.id" :value="slot.id">Station group {{i+1}}</option></select></label><button class="pp-btn" :disabled="!routineId" @click="importRoutine">Import independent copy</button><p v-if="libraryError" role="alert">{{libraryError}} <button @click="loadCustom();loadRoutines()">Retry</button></p></div>
@@ -451,7 +452,7 @@ const groupColor = (g) => ({
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
           <div>
             <h1 class="text-2xl font-black tracking-wide flex items-center gap-2"><span>🧠</span> Practice Planner</h1>
-            <p class="text-[#566881] text-sm mt-0.5">Build a practice, drop in drills, split into stations, and share it with your staff.</p>
+            <p class="text-[var(--app-text-soft)] text-sm mt-0.5">Build a practice, drop in drills, split into stations, and share it with your staff.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button class="pp-btn" @click="newPlan">New</button>
@@ -466,7 +467,7 @@ const groupColor = (g) => ({
         <div class="grid grid-cols-1 xl:grid-cols-[340px_1fr] gap-5">
           <!-- Left: info + saved plans -->
           <div class="flex flex-col gap-5 no-print">
-            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4">
+            <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
               <h2 class="pp-section">📋 Practice Info</h2>
               <label class="pp-label">Title</label>
               <input v-model="title" type="text" placeholder="e.g. Tuesday Hitting Session" class="pp-input" />
@@ -492,19 +493,19 @@ const groupColor = (g) => ({
               <textarea v-model="notes" rows="2" class="pp-input" placeholder="Anything the staff should know…"></textarea>
             </div>
 
-            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4">
+            <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
               <h2 class="pp-section flex items-center gap-2">💾 Saved Plans
-                <span v-if="syncing" class="text-[10px] text-[#566881] font-bold normal-case">syncing…</span>
+                <span v-if="syncing" class="text-[10px] text-[var(--app-text-soft)] font-bold normal-case">syncing…</span>
                 <span v-else-if="offline" class="text-[10px] text-amber-300/80 font-bold normal-case">offline (local only)</span>
                 <span v-else class="text-[10px] text-green-300/70 font-bold normal-case">team-synced</span>
               </h2>
-              <p v-if="!savedPlans.length" class="text-[#566881] text-sm">No saved plans yet.</p>
-              <div v-for="p in savedPlans" :key="p.id" class="rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] p-3 mb-2"
+              <p v-if="!savedPlans.length" class="text-[var(--app-text-soft)] text-sm">No saved plans yet.</p>
+              <div v-for="p in savedPlans" :key="p.id" class="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-soft)] p-3 mb-2"
                 :class="editingId === p.id ? 'border-[#C00000]/50' : ''">
                 <div class="flex items-center justify-between gap-2">
                   <button class="text-left flex-1 min-w-0" @click="loadPlan(p)">
-                    <p class="text-sm font-bold text-[#11243e] truncate">{{ p.title || 'Untitled' }}</p>
-                    <p class="text-[11px] text-[#566881]">{{ p.date }} · {{ p.drillCount }} drills · {{ minutesToTimestamp(p.scheduledMinutes) }}</p>
+                    <p class="text-sm font-bold text-[var(--app-text)] truncate">{{ p.title || 'Untitled' }}</p>
+                    <p class="text-[11px] text-[var(--app-text-soft)]">{{ p.date }} · {{ p.drillCount }} drills · {{ minutesToTimestamp(p.scheduledMinutes) }}</p>
                   </button>
                   <div class="flex gap-1.5 shrink-0">
                     <button class="pp-mini" title="Duplicate" @click="duplicatePlan(p)">⧉</button>
@@ -518,18 +519,18 @@ const groupColor = (g) => ({
           <!-- Right: timeline -->
           <div>
             <!-- Toolbar + totals -->
-            <div class="rounded-2xl border border-[#e2e8f0] bg-white p-4 mb-4 flex flex-wrap items-center gap-3 justify-between no-print">
+            <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 mb-4 flex flex-wrap items-center gap-3 justify-between no-print">
               <div class="flex gap-2">
                 <button class="pp-btn pp-btn--primary" @click="openAddDrill()">+ Add Drill</button>
                 <button class="pp-btn" @click="openLibrary()">📚 Drill Library</button>
                 <button class="pp-btn" @click="showEquipment = true">🧰 Equipment</button>
               </div>
               <div class="flex items-center gap-4 text-sm">
-                <span class="text-[#566881]">⏱ <b class="text-[#11243e]">{{ minutesToTimestamp(scheduledMinutes) }}</b> scheduled</span>
-                <span :class="isOver ? 'text-red-300' : 'text-[#566881]'">
+                <span class="text-[var(--app-text-soft)]">⏱ <b class="text-[var(--app-text)]">{{ minutesToTimestamp(scheduledMinutes) }}</b> scheduled</span>
+                <span :class="isOver ? 'text-red-300' : 'text-[var(--app-text-soft)]'">
                   {{ isOver ? `⚠ ${minutesToTimestamp(Math.abs(remaining))} over` : `${minutesToTimestamp(remaining)} left` }}
                 </span>
-                <span class="text-[#566881]">🎯 <b class="text-[#11243e]">{{ drillCount }}</b> drills</span>
+                <span class="text-[var(--app-text-soft)]">🎯 <b class="text-[var(--app-text)]">{{ drillCount }}</b> drills</span>
               </div>
             </div>
 
@@ -540,18 +541,18 @@ const groupColor = (g) => ({
             </div>
 
             <!-- Empty -->
-            <div v-if="!slots.length" class="rounded-2xl border border-dashed border-[#d7e0ec] bg-white p-10 text-center no-print">
-              <p class="text-[#566881]">No drills yet. Add a drill or pull one from the library to start building the timeline.</p>
+            <div v-if="!slots.length" class="rounded-2xl border border-dashed border-[var(--app-border)] bg-[var(--app-surface)] p-10 text-center no-print">
+              <p class="text-[var(--app-text-soft)]">No drills yet. Add a drill or pull one from the library to start building the timeline.</p>
             </div>
 
             <!-- Timeline -->
             <div class="flex flex-col gap-3" id="practice-print">
-              <div v-for="(slot, idx) in timeline" :key="slot.id" class="rounded-2xl border border-[#e2e8f0] bg-white overflow-hidden">
-                <div class="flex items-center justify-between px-4 py-2 bg-[#f5f8fc] border-b border-[#e2e8f0]">
+              <div v-for="(slot, idx) in timeline" :key="slot.id" class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2 bg-[var(--app-surface-soft)] border-b border-[var(--app-border)]">
                   <div class="flex items-center gap-2">
-                    <span class="text-[#20569e] font-black text-sm tabular-nums">{{ slot.startLabel }} → {{ slot.endLabel }}</span>
-                    <span class="text-[#566881] text-xs">({{ slot.duration }} min)</span>
-                    <span v-if="slot.blocks.length > 1" class="text-[10px] font-black uppercase text-[#6846a2] border border-[#A78BFA]/40 rounded-full px-2 py-0.5">⟺ {{ slot.blocks.length }} stations</span>
+                    <span class="text-[var(--training-link)] font-black text-sm tabular-nums">{{ slot.startLabel }} → {{ slot.endLabel }}</span>
+                    <span class="text-[var(--app-text-soft)] text-xs">({{ slot.duration }} min)</span>
+                    <span v-if="slot.blocks.length > 1" class="text-[10px] font-black uppercase text-[var(--training-purple)] border border-[#A78BFA]/40 rounded-full px-2 py-0.5">⟺ {{ slot.blocks.length }} stations</span>
                   </div>
                   <div class="flex gap-1 no-print">
                     <button class="pp-mini" :disabled="idx === 0" @click="moveSlot(idx, -1)">↑</button>
@@ -561,11 +562,11 @@ const groupColor = (g) => ({
                 </div>
 
                 <div class="p-3 grid gap-3" :class="slot.blocks.length > 1 ? 'sm:grid-cols-2' : ''">
-                  <div v-for="b in slot.blocks" :key="b.id" class="rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] p-3">
+                  <div v-for="b in slot.blocks" :key="b.id" class="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-soft)] p-3">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
-                        <p class="font-bold text-[#11243e] text-sm">{{ b.name }}</p>
-                        <p class="text-[11px] text-[#566881]">{{ b.focus }}</p>
+                        <p class="font-bold text-[var(--app-text)] text-sm">{{ b.name }}</p>
+                        <p class="text-[11px] text-[var(--app-text-soft)]">{{ b.focus }}</p>
                       </div>
                       <button class="pp-mini pp-mini--danger no-print shrink-0" @click="removeBlock(slot.id, b.id)">✕</button>
                     </div>
@@ -574,9 +575,9 @@ const groupColor = (g) => ({
                       <span class="text-[10px] font-black uppercase rounded px-2 py-0.5" :style="{ background: groupColor(b.group) + '22', color: groupColor(b.group) }">{{ b.group }}</span>
                       <div class="flex items-center gap-1 no-print">
                         <input type="number" min="1" :value="b.minutes" @change="setBlockMinutes(b.id, $event.target.value)" class="pp-num" />
-                        <span class="text-[10px] text-[#566881]">min</span>
+                        <span class="text-[10px] text-[var(--app-text-soft)]">min</span>
                       </div>
-                      <span class="hidden print:inline text-[11px] text-[#566881]">{{ b.minutes }} min</span>
+                      <span class="hidden print:inline text-[11px] text-[var(--app-text-soft)]">{{ b.minutes }} min</span>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mt-2 no-print">
@@ -588,12 +589,12 @@ const groupColor = (g) => ({
                       <button class="pp-mini-btn" @click="openPlayers(b.id)">👥 {{ (b.players || []).length || 'Players' }}</button>
                     </div>
 
-                    <p v-if="b.location" class="text-[11px] text-[#087359] mt-2 font-bold">📍 {{ b.location }}</p>
+                    <p v-if="b.location" class="text-[11px] text-[var(--training-success)] mt-2 font-bold">📍 {{ b.location }}</p>
                     <div v-if="(b.equipment || []).length" class="flex flex-wrap gap-1 mt-1">
-                      <span v-for="t in b.equipment" :key="t" class="text-[9px] text-[#566881] bg-[#f5f8fc] border border-[#d7e0ec] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
+                      <span v-for="t in b.equipment" :key="t" class="text-[9px] text-[var(--app-text-soft)] bg-[var(--app-surface-soft)] border border-[var(--app-border)] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
                     </div>
-                    <button v-if="b.exercises?.length" class="pp-mini-btn no-print" @click="editImported(b)">Edit imported routine · {{b.exercises.length}} exercises</button><label class="no-print text-xs text-[#566881]">Coach instructions<textarea v-model="b.drillNotes" class="pp-input" rows="2"></textarea></label><p v-if="b.drillNotes" class="text-[11px] text-[#566881] mt-2 italic">{{ b.drillNotes }}</p>
-                    <p v-if="(b.players || []).length" class="text-[11px] text-[#20569e] mt-1">{{ b.players.map(p => p.name).join(', ') }}</p>
+                    <button v-if="b.exercises?.length" class="pp-mini-btn no-print" @click="editImported(b)">Edit imported routine · {{b.exercises.length}} exercises</button><label class="no-print text-xs text-[var(--app-text-soft)]">Coach instructions<textarea v-model="b.drillNotes" class="pp-input" rows="2"></textarea></label><p v-if="b.drillNotes" class="text-[11px] text-[var(--app-text-soft)] mt-2 italic">{{ b.drillNotes }}</p>
+                    <p v-if="(b.players || []).length" class="text-[11px] text-[var(--training-link)] mt-1">{{ b.players.map(p => p.name).join(', ') }}</p>
                   </div>
                 </div>
               </div>
@@ -642,10 +643,9 @@ const groupColor = (g) => ({
     </div>
 
     <!-- Add Drill modal -->
-    <Teleport to="body">
-      <div v-if="showAddDrill" class="pp-modal" @click.self="showAddDrill = false">
-        <div class="pp-modal-card">
-          <h3 class="pp-section">+ Add Drill {{ parallelTargetSlotId ? '(parallel station)' : '' }}</h3>
+      <Dialog v-if="showAddDrill" :open="true" class="pp-modal" @close="showAddDrill = false" @click.self="showAddDrill = false">
+        <DialogPanel class="pp-modal-card">
+          <DialogTitle as="h3" class="pp-section">+ Add Drill {{ parallelTargetSlotId ? '(parallel station)' : '' }}</DialogTitle>
           <label class="pp-label">Drill name</label>
           <input v-model="drillForm.name" class="pp-input" placeholder="e.g. Tee Work" />
           <div class="grid grid-cols-2 gap-2 mt-3">
@@ -662,87 +662,84 @@ const groupColor = (g) => ({
             <button class="pp-btn" @click="showAddDrill = false">Cancel</button>
             <button class="pp-btn pp-btn--primary" @click="addCustomDrill">Add to Plan</button>
           </div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
 
     <!-- Library modal -->
-    <Teleport to="body">
-      <div v-if="showLibrary" class="pp-modal" @click.self="showLibrary = false">
-        <div class="pp-modal-card pp-modal-card--lg">
+      <Dialog v-if="showLibrary" :open="true" class="pp-modal" @close="showLibrary = false" @click.self="showLibrary = false">
+        <DialogPanel class="pp-modal-card pp-modal-card--lg">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="pp-section">📚 Drill Library {{ parallelTargetSlotId ? '(parallel station)' : '' }}</h3>
+            <DialogTitle as="h3" class="pp-section">📚 Drill Library {{ parallelTargetSlotId ? '(parallel station)' : '' }}</DialogTitle>
             <button class="pp-mini" @click="showLibrary = false">✕</button>
           </div>
           <input v-model="librarySearch" class="pp-input mt-1" placeholder="Search drills…" />
           <div class="flex flex-wrap gap-1.5 my-3">
             <button v-for="c in ['All', ...DRILL_CATEGORIES]" :key="c" class="pp-chip" :class="libraryFilter === c ? 'pp-chip--on' : ''" @click="libraryFilter = c">{{ c }}</button>
           </div>
-          <label class="flex items-center gap-2 mb-3 text-xs text-[#566881] cursor-pointer select-none">
+          <label class="flex items-center gap-2 mb-3 text-xs text-[var(--app-text-soft)] cursor-pointer select-none">
             <input type="checkbox" v-model="onlyRunnable" class="accent-[#C00000]" />
             Only show drills I can run with my equipment
-            <button type="button" class="ml-auto text-[10px] font-black uppercase text-[#20569e]" @click.prevent="showEquipment = true">Edit equipment</button>
+            <button type="button" class="ml-auto text-[10px] font-black uppercase text-[var(--training-link)]" @click.prevent="showEquipment = true">Edit equipment</button>
           </label>
           <div class="overflow-y-auto pr-1" style="max-height: 48vh;">
-            <button v-for="d in filteredLibrary" :key="d.id" class="w-full text-left rounded-xl border border-[#e2e8f0] bg-[#f5f8fc] hover:bg-[#eaf0f8] p-3 mb-2" @click="addFromLibrary(d)">
+            <button v-for="d in filteredLibrary" :key="d.id" class="w-full text-left rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-soft)] hover:bg-[var(--app-surface-soft)] p-3 mb-2" @click="addFromLibrary(d)">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-[#11243e] text-sm">{{ d.name }}<span v-if="d.isCustom" class="ml-1 text-[9px] text-[#20569e]">CUSTOM</span></span>
-                <span class="text-[11px] text-[#566881] shrink-0">{{ d.category }} · {{ d.suggestedMinutes }}m</span>
+                <span class="font-bold text-[var(--app-text)] text-sm">{{ d.name }}<span v-if="d.isCustom" class="ml-1 text-[9px] text-[var(--training-link)]">CUSTOM</span></span>
+                <span class="text-[11px] text-[var(--app-text-soft)] shrink-0">{{ d.category }} · {{ d.suggestedMinutes }}m</span>
               </div>
-              <p v-if="d.objective" class="text-[11px] text-[#566881] mt-0.5">{{ d.objective }}</p>
+              <p v-if="d.objective" class="text-[11px] text-[var(--app-text-soft)] mt-0.5">{{ d.objective }}</p>
               <div v-if="d.skill || d.difficulty || (d.equipmentTags && d.equipmentTags.length)" class="flex items-center flex-wrap gap-2 mt-1">
-                <span v-if="d.skill" class="text-[9px] font-black uppercase tracking-wide text-[#20569e] border border-[#38BDF8]/40 rounded-full px-2 py-0.5">{{ d.skill }}</span>
+                <span v-if="d.skill" class="text-[9px] font-black uppercase tracking-wide text-[var(--training-link)] border border-[#38BDF8]/40 rounded-full px-2 py-0.5">{{ d.skill }}</span>
                 <span v-if="d.difficulty" class="text-[10px] text-amber-300">{{ '★'.repeat(d.difficulty) }}</span>
-                <span v-for="t in (d.equipmentTags || [])" :key="t" class="text-[9px] text-[#566881] bg-[#f5f8fc] border border-[#d7e0ec] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
+                <span v-for="t in (d.equipmentTags || [])" :key="t" class="text-[9px] text-[var(--app-text-soft)] bg-[var(--app-surface-soft)] border border-[var(--app-border)] rounded px-1.5 py-0.5">🧰 {{ t }}</span>
               </div>
             </button>
-            <p v-if="!filteredLibrary.length" class="text-[#566881] text-sm text-center py-6">No drills match.</p>
+            <p v-if="!filteredLibrary.length" class="text-[var(--app-text-soft)] text-sm text-center py-6">No drills match.</p>
           </div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
 
     <!-- Player picker modal -->
-    <Teleport to="body">
-      <div v-if="showPlayers" class="pp-modal" @click.self="showPlayers = false">
-        <div class="pp-modal-card">
+      <Dialog v-if="showPlayers" :open="true" class="pp-modal" @close="showPlayers = false" @click.self="showPlayers = false">
+        <DialogPanel class="pp-modal-card">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="pp-section">👥 Assign Players</h3>
+            <DialogTitle as="h3" class="pp-section">👥 Assign Players</DialogTitle>
             <button class="pp-mini" @click="showPlayers = false">✕</button>
           </div>
           <input v-model="playerSearch" class="pp-input mt-1" placeholder="Search players…" />
           <div class="overflow-y-auto mt-3" style="max-height: 50vh;">
-            <p v-if="playersLoading" class="text-[#566881] text-sm">Loading roster…</p>
-            <p v-else-if="!filteredPlayers.length" class="text-[#566881] text-sm">No players found for this team.</p>
+            <p v-if="playersLoading" class="text-[var(--app-text-soft)] text-sm">Loading roster…</p>
+            <p v-else-if="!filteredPlayers.length" class="text-[var(--app-text-soft)] text-sm">No players found for this team.</p>
             <button v-for="p in filteredPlayers" :key="p.id"
-              class="w-full text-left rounded-lg border border-[#e2e8f0] px-3 py-2 mb-1.5 flex items-center justify-between"
-              :class="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id)) ? 'bg-[#C00000]/20 border-[#C00000]/40' : 'bg-[#f5f8fc]'"
+              class="w-full text-left rounded-lg border border-[var(--app-border)] px-3 py-2 mb-1.5 flex items-center justify-between"
+              :class="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id)) ? 'bg-[#C00000]/20 border-[#C00000]/40' : 'bg-[var(--app-surface-soft)]'"
               @click="togglePlayer(p)">
-              <span class="text-sm text-[#11243e]">{{ p.name }}</span>
-              <span v-if="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id))" class="text-[#087359] text-sm">✓</span>
+              <span class="text-sm text-[var(--app-text)]">{{ p.name }}</span>
+              <span v-if="(blockById(playerBlockId)?.players || []).some(x => String(x.id) === String(p.id))" class="text-[var(--training-success)] text-sm">✓</span>
             </button>
           </div>
           <div class="flex justify-end mt-3"><button class="pp-btn pp-btn--primary" @click="showPlayers = false">Done</button></div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
 
     <!-- Available Equipment modal -->
-    <Teleport to="body">
-      <div v-if="showEquipment" class="pp-modal" @click.self="showEquipment = false">
-        <div class="pp-modal-card pp-modal-card--lg">
+      <Dialog v-if="showEquipment" :open="true" class="pp-modal" @close="showEquipment = false" @click.self="showEquipment = false">
+        <DialogPanel class="pp-modal-card pp-modal-card--lg">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="pp-section">🧰 Available Equipment</h3>
+            <DialogTitle as="h3" class="pp-section">🧰 Available Equipment</DialogTitle>
             <button class="pp-mini" @click="showEquipment = false">✕</button>
           </div>
-          <p class="text-[11px] text-[#566881] mb-2">Check the gear your program has. The drill library can then show only drills you can run.</p>
+          <p class="text-[11px] text-[var(--app-text-soft)] mb-2">Check the gear your program has. The drill library can then show only drills you can run.</p>
           <div class="flex gap-2 mb-3">
             <button class="pp-btn" @click="setAllEquipment(true)">Select all</button>
             <button class="pp-btn" @click="setAllEquipment(false)">Clear all</button>
           </div>
           <div class="overflow-y-auto pr-1" style="max-height: 52vh;">
             <div v-for="(items, cat) in EQUIPMENT_LIBRARY" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[var(--app-text-soft)] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="item in items" :key="item" type="button"
                   class="pp-chip" :class="hasEquipment(item) ? 'pp-chip--on' : ''"
@@ -753,53 +750,51 @@ const groupColor = (g) => ({
             </div>
           </div>
           <div class="flex justify-end mt-3"><button class="pp-btn pp-btn--primary" @click="showEquipment = false">Done</button></div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
 
     <!-- Per-block equipment modal -->
-    <Teleport to="body">
-      <div v-if="showBlockEquip" class="pp-modal" @click.self="showBlockEquip = false">
-        <div class="pp-modal-card pp-modal-card--lg">
+      <Dialog v-if="showBlockEquip" :open="true" class="pp-modal" @close="showBlockEquip = false" @click.self="showBlockEquip = false">
+        <DialogPanel class="pp-modal-card pp-modal-card--lg">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="pp-section">🧰 Equipment — {{ targetBlock?.name || 'drill' }}</h3>
+            <DialogTitle as="h3" class="pp-section">🧰 Equipment — {{ targetBlock?.name || 'drill' }}</DialogTitle>
             <button class="pp-mini" @click="showBlockEquip = false">✕</button>
           </div>
-          <p class="text-[11px] text-[#566881] mb-2">Pick the equipment this drill/station will use.</p>
+          <p class="text-[11px] text-[var(--app-text-soft)] mb-2">Pick the equipment this drill/station will use.</p>
           <div class="overflow-y-auto pr-1" style="max-height: 52vh;">
             <div v-for="(items, cat) in EQUIPMENT_LIBRARY" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[var(--app-text-soft)] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="item in items" :key="item" type="button" class="pp-chip" :class="blockHasEquip(item) ? 'pp-chip--on' : ''" @click="toggleBlockEquip(item)">{{ blockHasEquip(item) ? '✓ ' : '' }}{{ item }}</button>
               </div>
             </div>
           </div>
           <div class="flex justify-end mt-3"><button class="pp-btn pp-btn--primary" @click="showBlockEquip = false">Done</button></div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
 
     <!-- Per-block location modal -->
-    <Teleport to="body">
-      <div v-if="showBlockLoc" class="pp-modal" @click.self="showBlockLoc = false">
-        <div class="pp-modal-card pp-modal-card--lg">
+      <Dialog v-if="showBlockLoc" :open="true" class="pp-modal" @close="showBlockLoc = false" @click.self="showBlockLoc = false">
+        <DialogPanel class="pp-modal-card pp-modal-card--lg">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="pp-section">📍 Location — {{ targetBlock?.name || 'drill' }}</h3>
+            <DialogTitle as="h3" class="pp-section">📍 Location — {{ targetBlock?.name || 'drill' }}</DialogTitle>
             <button class="pp-mini" @click="showBlockLoc = false">✕</button>
           </div>
           <input v-model="locSearch" class="pp-input mt-1" placeholder="Search locations…" />
           <div class="mt-2"><button class="pp-chip" @click="setBlockLocation('')">Clear location</button></div>
           <div class="overflow-y-auto pr-1 mt-2" style="max-height: 50vh;">
             <div v-for="(items, cat) in filteredLocations" :key="cat" class="mb-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-[#566881] mb-1.5">{{ cat }}</div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-[var(--app-text-soft)] mb-1.5">{{ cat }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <button v-for="loc in items" :key="loc" type="button" class="pp-chip" :class="targetBlock?.location === loc ? 'pp-chip--on' : ''" @click="setBlockLocation(loc)">{{ loc }}</button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </Teleport>
+        </DialogPanel>
+      </Dialog>
+
   </component>
 </template>
 
@@ -841,9 +836,9 @@ select.pp-input { padding-right: 32px; }
 .pp-mini-btn { border-radius: 6px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: rgba(255,255,255,.8); font-size: 11px; padding: 3px 8px; cursor: pointer; }
 .pp-chip { border-radius: 999px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: rgba(255,255,255,.6); font-size: 11px; font-weight: 700; padding: 4px 10px; cursor: pointer; }
 .pp-chip--on { background: rgba(8,155,255,.18); border-color: rgba(8,155,255,.5); color: #38BDF8; }
-.pp-modal { position: fixed; inset: 0; z-index: 60; background: rgba(2,8,20,.82); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
-.pp-modal-card { width: 100%; max-width: 460px; border-radius: 16px; border: 1px solid rgba(255,255,255,.15); background: #0a1020; padding: 18px; }
-.pp-modal-card--lg { max-width: 640px; }
+:global(.pp-modal) { position: fixed; inset: 0; z-index: 210; background: rgba(2,8,20,.82); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+:global(.pp-modal-card) { width: 100%; max-width: 460px; border-radius: 16px; border: 1px solid rgba(255,255,255,.15); background: #0a1020; padding: 18px; }
+:global(.pp-modal-card--lg) { max-width: 640px; }
 
 /* ── One-page printable sheet (light, station-map style) ── */
 .pp-sheet {
@@ -879,7 +874,7 @@ select.pp-input { padding-right: 32px; }
 .ps-players { font-size: 11px; color: #1d4ed8; margin-top: 1px; }
 .ps-footnote { font-size: 11px; color: #475569; margin-top: 10px; }
 .ps-foot { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #94a3b8; margin-top: 12px; }
-.practice-framework{background:repeating-radial-gradient(circle at 78% 120%,transparent 0 27px,#82a9d21a 28px 29px,transparent 30px 33px),linear-gradient(110deg,#0d203a,#193e69);color:white;padding:28px;border-radius:18px;border:0}.practice-framework h2{font-size:30px;letter-spacing:-.035em}.practice-framework small{color:#aacbeb;letter-spacing:1.4px}.practice-framework label{font-size:13px;color:#c9d6e7}.pp-section{color:#11243e}.pp-label{color:#566881}.pp-input,.pp-num,.pp-mini-select{background:white;border-color:#cdd9e6;color:#11243e;min-height:42px}.pp-btn,.pp-mini,.pp-mini-btn,.pp-chip{background:white;border-color:#d7e0ec;color:#11243e;min-height:42px;border-radius:10px;text-transform:none}.pp-btn--primary{background:#df3029;border-color:#df3029;color:white}.pp-btn--primary:hover{background:#bb231c}.pp-chip--on{background:#173b69;border-color:#99b9df;color:white}.pp-mini--danger{color:#ae2124}.pp-modal-card{background:white;border-color:#e2e8f0;color:#11243e;border-radius:20px}.pp-tabs{background:#edf2f8;border-color:#d7e0ec}.pp-tab{color:#566881}.pp-tab--on{background:#173b69;color:white}@media(max-width:760px){.practice-framework{padding:18px}.practice-framework h2{font-size:25px}.pp-input{font-size:16px}}
+.practice-framework{background:linear-gradient(115deg,#141830,#1a1f45);color:white;padding:28px;border-radius:18px;border:0}.practice-framework h2{font-size:30px;letter-spacing:-.035em}.practice-framework small{color:#aacbeb;letter-spacing:1.4px}.practice-framework label{font-size:13px;color:#c9d6e7}.pp-section{color:var(--app-text,#f8fafc)}.pp-label{color:var(--app-text-soft,#b9bec7)}.pp-input,.pp-num,.pp-mini-select{color-scheme:var(--training-color-scheme);background:var(--app-surface,#0a1020);border-color:var(--app-border,#ffffff1f);color:var(--app-text,#f8fafc);min-height:42px}.pp-btn,.pp-mini,.pp-mini-btn,.pp-chip{background:var(--app-surface,#0a1020);border-color:var(--app-border,#ffffff1f);color:var(--app-text,#f8fafc);min-height:42px;border-radius:10px;text-transform:none}.pp-btn--primary{background:var(--training-accent);border-color:var(--training-accent);color:white}.pp-btn--primary:hover{background:var(--training-accent-hover)}.pp-chip--on{background:var(--training-accent);border-color:#99b9df;color:white}.pp-mini--danger{color:var(--training-danger)}:global(.pp-modal-card){background:var(--app-surface,#0a1020);border-color:var(--app-border,#ffffff1f);color:var(--app-text,#f8fafc);border-radius:20px}.pp-tabs{background:var(--app-surface-soft,#111827);border-color:var(--app-border,#ffffff1f)}.pp-tab{color:var(--app-text-soft,#b9bec7)}.pp-tab--on{background:var(--training-accent);color:white}@media(max-width:760px){.practice-framework{padding:18px}.practice-framework h2{font-size:25px}.pp-input{font-size:16px}}
 </style>
 
 <style>
@@ -894,5 +889,5 @@ select.pp-input { padding-right: 32px; }
   /* The cloned sheet was off-screen; bring it back on-page (printPlan also sets these inline). */
   #practice-print-portal .pp-sheet { position: static !important; left: 0 !important; top: 0 !important; }
 }
-.practice-framework{background:repeating-radial-gradient(circle at 78% 120%,transparent 0 27px,#82a9d21a 28px 29px,transparent 30px 33px),linear-gradient(110deg,#0d203a,#193e69);color:white;padding:28px;border-radius:18px;border:0}.practice-framework h2{font-size:30px;letter-spacing:-.035em}.practice-framework small{color:#aacbeb;letter-spacing:1.4px}.practice-framework label{font-size:13px;color:#c9d6e7}.pp-section{color:#11243e}.pp-label{color:#566881}.pp-input,.pp-num,.pp-mini-select{background:white;border-color:#cdd9e6;color:#11243e;min-height:42px}.pp-btn,.pp-mini,.pp-mini-btn,.pp-chip{background:white;border-color:#d7e0ec;color:#11243e;min-height:42px;border-radius:10px;text-transform:none}.pp-btn--primary{background:#df3029;border-color:#df3029;color:white}.pp-btn--primary:hover{background:#bb231c}.pp-chip--on{background:#173b69;border-color:#99b9df;color:white}.pp-mini--danger{color:#ae2124}.pp-modal-card{background:white;border-color:#e2e8f0;color:#11243e;border-radius:20px}.pp-tabs{background:#edf2f8;border-color:#d7e0ec}.pp-tab{color:#566881}.pp-tab--on{background:#173b69;color:white}@media(max-width:760px){.practice-framework{padding:18px}.practice-framework h2{font-size:25px}.pp-input{font-size:16px}}
+
 </style>

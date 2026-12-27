@@ -6,7 +6,7 @@ Implemented locally on `main` in the web repository. Nothing pushed or deployed.
 
 Reference supplied: `/Users/tomdimitroff/Downloads/FMTRX-Training-Planner.html`.
 
-The native Vue implementation now follows its light workspace, navy hero, red primary actions, white cards, compact exercise rows, numbered section navigation, responsive section grids, and accessible drill/prescription dialogs. The supplied Inter fonts are local assets with their SIL OFL license. Existing application navigation, authentication, team selection, APIs and records remain in use; the prototype is not embedded.
+The native Vue implementation follows the reference layout with the website’s shared dark/light theme, navy hero, red primary actions, theme-aware cards, compact exercise rows, numbered section navigation, responsive section grids, and accessible drill/prescription dialogs. The supplied Inter fonts are local assets with their SIL OFL license. Existing application navigation, authentication, team selection, APIs and records remain in use; the prototype is not embedded.
 
 ## Included workflows
 
@@ -14,7 +14,7 @@ The native Vue implementation now follows its light workspace, navy hero, red pr
 - Pitching, Hitting and Workout: nine optional sections, database search, All Exercises, ordered sections/exercises, restore/remove, instructional video links, saved/custom/template/recent library views, duplicate, import independent routines, edit, preview, save and Save & Assign.
 - Weighted balls: all 12 equipment choices from the reference, kit filters, multiple weights, sets/reps per weight, target speeds, editable custom weights and total throws. Removing weights also removes their generated prescription text.
 - Medicine balls: database-backed tier/family/goal filters, per-side reps, rep ranges, weight/unit, rest, effort, objective, target speed and min/max throwing volume.
-- Team Practice: existing planner, station timelines, player groups, equipment, schedules, saved-plan editing/duplication, printing and roster controls retained. Added matching light presentation, framework sections, routine import/edit independent of originals, player preview and assignment handoff.
+- Team Practice: existing planner, station timelines, player groups, equipment, schedules, saved-plan editing/duplication, printing and roster controls retained. Added matching website-theme presentation, framework sections, routine import/edit independent of originals, player preview and assignment handoff.
 - Assignments: entire team, existing group, individual/multiple players, dates, weekday recurrence, instructions and review. Existing identifiers/retry behavior preserve independent per-date progress. Player web view exposes category, video, load/rest/circuit instructions, and repeated section types.
 
 ## Scoring and current permissions
@@ -70,3 +70,16 @@ Reused models: PlannerCustomDrill, WorkoutTemplate/Section/Exercise, PracticePla
 - [Phone category selection](previews/categories-mobile.png)
 - [Phone workout builder](previews/builder-mobile.png)
 - [Phone Team Practice](previews/practice-mobile.png)
+
+## Website color alignment
+
+The dashboard, category selection, libraries, builders, dialogs and Team Practice now use the website’s shared background, surface, text and border tokens. Dark mode uses navy surfaces and bright red actions; light mode follows the existing website palette. Equipment ball colors and status distinctions remain meaningful. Local fixture browser checks passed for desktop and phone layouts in both modes, including assignment and weighted-ball editing. The production build passed; no application logic or database changes were needed for this color update.
+
+## Planner modal workflow
+
+All four training categories and the assignment steps now open in a shared desktop modal over Today's Training, with a full-screen phone layout. The dashboard remains mounted behind the dialog. The modal has a persistent close control, focus trapping, background scroll locking, a close confirmation while editing, and returns keyboard focus to the opening control. Drill, prescription, practice roster, equipment and location dialogs participate in the nested dialog stack. Existing practice printing still uses its separate print sheet.
+
+Validation: 582 frontend tests and the production build passed. Local fixture browser checks covered all categories, nested workout and practice dialogs, keep-editing/close behavior, keyboard focus restoration, and assignments for two athletes across two dates. No backend changes are part of the modal update.
+
+- [Desktop builder modal](previews/planner-modal-desktop.png)
+- [Phone practice modal](previews/practice-modal-mobile.png)
