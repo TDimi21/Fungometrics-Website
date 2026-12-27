@@ -6,7 +6,7 @@ The Throwing, Mound Work and Recovery sections additionally expose 13 distinct c
 
 Picker counts in section order: 37, 33, 16, 106, 32, 56, 9, 4, 6.
 
-Pitching selection uses exact placement membership, including when searching. The broader All Exercises picker remains available for other workout types. Existing saved exercises remain intact. Legacy pitching section names resolve to their corresponding mapped sections. Scoring sessions remain separate selectable actions.
+Pitching selection uses exact placement membership, including when searching. Hitting shares the exact Stretch and Mobility, Movement and Med Ball libraries. All Exercises cannot bypass these shared placements; it remains available in other hitting sections and workout types. Existing saved exercises remain intact. Legacy pitching section names resolve to their corresponding mapped sections. Scoring sessions remain separate selectable actions.
 
 Catalog IDs identify bundled reference entries, not production custom-drill records. Assignment snapshots preserve these IDs, equipment, source metadata and the selected placement's prescription. Candidate database links are not treated as confirmed matches. This change does not publish custom drills or modify a remote database.
 
@@ -17,3 +17,5 @@ python3 scripts/import-fmtrx-library.py /path/to/FMTRX-Database-Kit src/features
 ```
 
 Checks: catalog placement comparison against SQLite; picker membership, secondary prescriptions, baseball equipment, saved identity and search isolation tests in both clients; app selection/save flow; web production build.
+
+Hitting section order: Stretch and Mobility, Movement, Med Ball, Bat Speed, Tee Work, Front Toss, Machine Work, Hitting Session. Machine Work filters the existing hitting library for machine drills.

@@ -43,3 +43,24 @@ test('search stays inside the chosen section and other workout categories retain
   expect(sectionDrills(drills, {name:'Tee Work', section_type:'hitting'},false,'','','hitting')).toEqual(drills);
   expect(sectionDrills(drills, {name:'Unknown', section_type:'throwing'},true,'','','pitching')).toEqual([]);
 });
+
+test('hitting uses eight ordered sections and the exact shared pitching libraries', () => {
+  const hitting = framework('hitting');
+  expect(hitting.map(s => s.name)).toEqual([
+    'Stretch and Mobility', 'Movement', 'Med Ball', 'Bat Speed',
+    'Tee Work', 'Front Toss', 'Machine Work', 'Hitting Session',
+  ]);
+  const unrelated = [{id:'wrong', name:'Unrelated mobility drill', bucket:'movement_prep'}];
+  for (const section of hitting.slice(0, 3)) {
+    const pitching = framework('pitching').find(s => s.name === section.name);
+    const expected = sectionDrills([], pitching, false, '', '', 'pitching');
+    expect(sectionDrills(unrelated, section, false, '', '', 'hitting')).toEqual(expected);
+    expect(sectionDrills(unrelated, section, true, '', '', 'hitting')).toEqual(expected);
+    expect(sectionDrills(unrelated, section, true, 'Unrelated', '', 'hitting')).toEqual([]);
+  }
+  const drills = [
+    {id:'machine', name:'Pitching Machine Hitting', bucket:'hitting'},
+    {id:'tee', name:'Tee Drill', bucket:'hitting'},
+  ];
+  expect(sectionDrills(drills,hitting[6],false,'','','hitting').map(d=>d.id)).toEqual(['machine']);
+});

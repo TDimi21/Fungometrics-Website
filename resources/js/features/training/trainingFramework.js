@@ -1,4 +1,4 @@
-import {pitchingSectionDrills} from './fmtrxDrillCatalog';
+import {pitchingSectionDrills, usesMappedDrills} from './fmtrxDrillCatalog';
 import {validScript} from '@/utils/scriptedPractice'
 import {medicineVolume} from './referencePrescriptions'
 // Presentation frameworks use existing planner bucket types and database exercise IDs.
@@ -20,7 +20,16 @@ const definitions = {
     ['Mound Work', 'pitching'],
     ['Recovery', 'recovery'],
   ],
-  hitting: [['Dynamic Warm-Up','movement_prep'],['Mobility','movement_prep'],['Movement Preparation','movement_prep'],['Medicine Balls','strength_secondary'],['Bat Speed','hitting'],['Tee Work','hitting'],['Front Toss','hitting'],['Hitting Session','hitting'],['Recovery','recovery']],
+  hitting: [
+    ['Stretch and Mobility', 'movement_prep'],
+    ['Movement', 'movement_prep'],
+    ['Med Ball', 'strength_secondary'],
+    ['Bat Speed', 'hitting'],
+    ['Tee Work', 'hitting'],
+    ['Front Toss', 'hitting'],
+    ['Machine Work', 'hitting'],
+    ['Hitting Session', 'hitting'],
+  ],
   workout: [['Dynamic Warm-Up','movement_prep'],['Mobility','movement_prep'],['Activation','movement_prep'],['Speed & Agility','speed_agility'],['Plyometrics','strength_secondary'],['Explosive Power','strength_secondary'],['Strength Training','strength_primary'],['Conditioning','conditioning'],['Recovery','recovery']],
   team_practice: [['Team Warm-Up','movement_prep'],['Throwing','throwing'],['Individual Defense','defense'],['Position Work','defense'],['Station Rotations','defense'],['Team Defense','defense'],['Team Offense','hitting'],['Competition','hitting'],['Recovery','recovery']],
 }
@@ -54,7 +63,7 @@ export function drillToExercise(drill) {
 }
 export function sectionDrills(drills, section, all = false, query = '', tier = '', category = '') {
   const q=query.toLowerCase().trim()
-  const curated = category === 'pitching'
+  const curated = usesMappedDrills(category, section)
   const options = curated ? pitchingSectionDrills(section) : drills
   return options.filter(d => {
     const text=[d.name,d.description,d.equipment,d.categoryGroup,d.category_group,d.subcategory,...(d.metadata?.reference_sections || []),...(d.tags || [])].join(' ').toLowerCase()
@@ -69,6 +78,7 @@ export function sectionDrills(drills, section, all = false, query = '', tier = '
     if (/arm prep/.test(n) && d.metadata?.reference_sections?.includes('FungoMetrics J-Bands')) return true
     if (/mobility/.test(n)) return /mobility|stretch/.test(text)
     if (/tee work/.test(n)) return /tee/.test(text)
+    if (/machine work/.test(n)) return /machine/.test(text);
     if (/front toss/.test(n)) return /front toss|soft toss/.test(text)
     if (/bat speed/.test(n)) return /bat speed|overload|underload/.test(text)
     return d.bucket===section.section_type

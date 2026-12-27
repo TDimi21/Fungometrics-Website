@@ -51,3 +51,8 @@ export const pitchingLibrary = catalog.map((drill) =>
     description: Object.values(drill.placements)[0],
   }),
 );
+
+export function usesMappedDrills(category, section) {
+  return category === 'pitching' ||
+    (category === 'hitting' && ['2', '3', '5'].includes(pitchingSectionId(section)));
+}

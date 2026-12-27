@@ -4,8 +4,8 @@ import {framework,newWorkout,drillToExercise,normalizedWorkout,throwingVolume,se
 import {loadTrainingDrills} from '../../resources/js/features/training/loadTrainingDrills'
 
 describe('training frameworks using existing records',()=>{
- it.each(['pitching','hitting','workout','team_practice'])('%s starts with nine empty optional sections',category=>{
-  const sections=framework(category);expect(sections).toHaveLength(9);expect(sections.every(s=>s.exercises.length===0)).toBe(true)
+ it.each(['pitching','hitting','workout','team_practice'])('%s starts with its empty optional sections',category=>{
+  const sections=framework(category);expect(sections).toHaveLength(category==='hitting'?8:9);expect(sections.every(s=>s.exercises.length===0)).toBe(true)
  })
  it('preserves database identity, instructions and videos',()=>{
   const d={id:'existing-id',name:'Existing exercise',bucket:'hitting',description:'Original instructions',videoUrl:'https://example.com/video',defaultSets:3,defaultReps:8}
