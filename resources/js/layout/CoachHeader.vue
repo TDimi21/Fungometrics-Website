@@ -1,5 +1,6 @@
 <script setup>
 import {computed} from 'vue'
+import TeamCommandCenter from '@/components/dashboard/TeamCommandCenter.vue'
 import {useRoute} from 'vue-router'
 import {storeToRefs} from 'pinia'
 import {useTeamStore} from '@/store/team'
@@ -35,6 +36,7 @@ const active = computed(() => {
     <RouterLink to="/dashboard" class="wordmark" aria-label="FMTRX home">FMTR<span>X</span><small>TRAIN SMARTER.<br>PLAY FURTHER.</small></RouterLink>
     <nav aria-label="Main navigation">
       <RouterLink v-for="link in links" :key="link.id" :to="link.to" :class="{selected:active===link.id}" :aria-current="active===link.id?'page':null">{{ link.label }}</RouterLink>
+      <TeamCommandCenter />
     </nav>
     <RouterLink to="/settings" class="account">Coach<small>{{ team?.name || 'Your team' }}</small></RouterLink>
     <button type="button" class="account" @click="emit('logout')">Log out</button>
