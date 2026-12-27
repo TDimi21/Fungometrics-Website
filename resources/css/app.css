@@ -87,7 +87,7 @@ select {
 }
 
 :root {
-    --app-bg: #060b14;
+    --app-bg: #244d78;
     --app-surface: #0a1020;
     --app-surface-soft: #111827;
     --app-border: rgba(255, 255, 255, 0.12);
@@ -96,7 +96,7 @@ select {
 }
 
 [data-ui-theme='light'] {
-    --app-bg: #eef2f7;
+    --app-bg: #e4effb;
     --app-surface: #ffffff;
     --app-surface-soft: #f8fafc;
     --app-border: rgba(15, 23, 42, 0.12);
@@ -211,7 +211,7 @@ body,
 /* -------------------------------------------------------------------------- */
 
 :root {
-    --design-shell-overlay: rgba(6, 12, 30, 0.42);
+    --design-shell-overlay: rgba(20, 55, 95, 0.12);
     --design-panel-bg: rgba(10, 16, 32, 0.82);
     --design-panel-border: rgba(255, 255, 255, 0.26);
     --design-panel-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
@@ -257,7 +257,7 @@ body,
 
 [data-ui-theme='light'] .app-main-shell {
     background-image: none;
-    background-color: #eef2f7;
+    background-color: var(--app-bg);
 }
 
 [data-ui-theme='light'] .screen-stage > * {

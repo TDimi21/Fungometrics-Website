@@ -58,7 +58,7 @@ module.exports = {
         "fungo-lightblue-disabled": "#D7F3F9",
 
         // ── App-matched dark theme ─────────────────────────────
-        "app-bg":      "#0B1020",
+        "app-bg":      "#244D78",
         "app-navy":    "#191C4A",
         "app-navy-mid":"#1E2354",
         "app-red":     "#FF2B4A",

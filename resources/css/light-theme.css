@@ -1,7 +1,7 @@
 /* Light-mode compatibility for screens that predate the shared theme tokens. */
 html[data-ui-theme='light'] {
   color-scheme: light;
-  --app-bg: #eef2f6;
+  --app-bg: #e4effb;
   --app-surface: #fff;
   --app-surface-soft: #f5f7fb;
   --app-border: #c4cfdd;
