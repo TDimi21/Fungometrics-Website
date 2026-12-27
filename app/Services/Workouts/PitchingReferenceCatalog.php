@@ -75,13 +75,13 @@ class PitchingReferenceCatalog
             })->where('is_public', true)->exists();
             if (!$exists) {
                 $source = $this->source();
-                $order = [2,1,3,4,5,6,7,8];
-                $types = ['movement_prep','movement_prep','arm_care','strength_secondary','throwing','throwing','pitching','recovery'];
-                $names = ['Dynamic Warm-Up','Mobility','Arm Prep / Arm Care','Medicine Balls','Weighted Balls','Long Toss','Flat Ground','Recovery'];
+                $order = [0,1,2,3,4,5,6,7,8];
+                $types = ['arm_care','movement_prep','movement_prep','arm_care','strength_secondary','throwing','throwing','pitching','recovery'];
+                $names = ['Band Work','Stretch and Mobility','Movement','Arm Prep','Med Ball','PlyoCare Work','Throwing','Mound Work','Recovery'];
                 $sections = [];
                 foreach ($order as $i => $index) {
                     $section = $source['sections'][$index];
-                    $drills = $index === 3 ? array_merge($section['drills'], $source['sections'][0]['drills']) : $section['drills'];
+                    $drills = $section['drills'];
                     $exercises = array_map(function ($d) use ($ids) {
                         $id = $ids[$this->key($d['exercise_name'])];
                         $existing = PlannerCustomDrill::findOrFail($id)->toDrillArray();

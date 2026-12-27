@@ -1,0 +1,5066 @@
+[
+  {
+    "id": "yard-library-001",
+    "name": "Easy Jog",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Blood flow",
+    "source": "yard-library",
+    "placements": {
+      "3": "1 min"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 1,
+      "fmtrx_category_id": 1,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-002",
+    "name": "Shuffle",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Blood flow",
+    "source": "yard-library",
+    "placements": {
+      "3": "1 min"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 2,
+      "fmtrx_category_id": 1,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-003",
+    "name": "Neck CARs / Scap CARs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "CARs = controlled articular rotations.",
+    "categoryGroup": "General mobility",
+    "source": "yard-library",
+    "placements": {
+      "2": "3 each direction for each movement"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 3,
+      "fmtrx_category_id": 2,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-004",
+    "name": "Standing Trunk Rotations",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "General mobility",
+    "source": "yard-library",
+    "placements": {
+      "2": "10 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 4,
+      "fmtrx_category_id": 2,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-005",
+    "name": "Standing Hip Circles",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "General mobility",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each direction"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 5,
+      "fmtrx_category_id": 2,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-006",
+    "name": "90/90 Hip Switches",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "10 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 6,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-007",
+    "name": "90/90 Ankle Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Keep the rear knee down.",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 per side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 7,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-008",
+    "name": "90/90 Laydowns",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 8,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-009",
+    "name": "Hip CARs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Keep your trunk steady.",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "3 per leg"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 9,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-010",
+    "name": "World’s Greatest Stretch",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "4 per side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 10,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-011",
+    "name": "Deep Squat Pry",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 controlled rocks"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 11,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-012",
+    "name": "Hydrants",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 12,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-013",
+    "name": "Heel Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "10 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 13,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-014",
+    "name": "Lean Back – Standing",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 14,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-015",
+    "name": "Lean Back – On Knees",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 15,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-016",
+    "name": "Frog Stretch to Hip Lean",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 16,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-017",
+    "name": "Frog Stretch Lean Back",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Hip mobility & lower body",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 total"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 17,
+      "fmtrx_category_id": 3,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-018",
+    "name": "T-Spine Open on Wall",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Thoracic mobility",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 18,
+      "fmtrx_category_id": 4,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-019",
+    "name": "T-Spine Wall Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Thoracic mobility",
+    "source": "yard-library",
+    "placements": {
+      "2": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 19,
+      "fmtrx_category_id": 4,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-020",
+    "name": "Walking Knee Hugs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 20,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-021",
+    "name": "Walking Quad Pull to Lunge",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 21,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-022",
+    "name": "Open the Gate",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "5 per leg"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 22,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-023",
+    "name": "Close the Gate",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "5 per leg"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 23,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-024",
+    "name": "Walking Spiderman Lunges + Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "5 per side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 24,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-025",
+    "name": "Leg Swings: Forward / Back",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "10 per leg"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 25,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-026",
+    "name": "Leg Swings: Side to Side",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Dynamic flexibility",
+    "source": "yard-library",
+    "placements": {
+      "3": "10 per leg"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 26,
+      "fmtrx_category_id": 5,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-027",
+    "name": "High Knees",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 27,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-028",
+    "name": "Butt Kicks",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 28,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-029",
+    "name": "Lateral Shuffles",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 29,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-030",
+    "name": "Carioca",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 30,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-031",
+    "name": "Skipping for Height",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 31,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-032",
+    "name": "Skipping for Distance",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Footwork & athletic movement",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 10 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 32,
+      "fmtrx_category_id": 6,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-033",
+    "name": "Build-Up Runs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Stay below full sprint.",
+    "categoryGroup": "Speed & acceleration",
+    "source": "yard-library",
+    "placements": {
+      "3": "2 × 15 yd"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 33,
+      "fmtrx_category_id": 7,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-034",
+    "name": "Over-the-Head Forearm Extensions",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 controlled reps"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 34,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-035",
+    "name": "Side Extensions",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 controlled reps"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 35,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-036",
+    "name": "Forward Flies",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 controlled reps"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 36,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-037",
+    "name": "Reverse Flies",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 controlled reps"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 37,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-038",
+    "name": "Internal Rotation",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 38,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        180
+      ]
+    }
+  },
+  {
+    "id": "yard-library-039",
+    "name": "External Rotation",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 39,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        179
+      ]
+    }
+  },
+  {
+    "id": "yard-library-040",
+    "name": "Elevated Internal Rotation",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 40,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        182
+      ]
+    }
+  },
+  {
+    "id": "yard-library-041",
+    "name": "Elevated External Rotation",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 41,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        181
+      ]
+    }
+  },
+  {
+    "id": "yard-library-042",
+    "name": "Reverse Throwing Motion",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 42,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-043",
+    "name": "Forward Throwing Motion",
+    "equipment": "J-Bands",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "J-Bands & arm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 43,
+      "fmtrx_category_id": 8,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-044",
+    "name": "Band Pull-Aparts",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10",
+      "9": "2 × 10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 44,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-045",
+    "name": "Band Face Pulls",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 45,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-046",
+    "name": "Band Rows",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 46,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-047",
+    "name": "Band Straight-Arm Pulldowns",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 47,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-048",
+    "name": "Band Scapular Retractions",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 48,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-049",
+    "name": "Band Serratus Punches",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each arm",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 49,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        196
+      ]
+    }
+  },
+  {
+    "id": "yard-library-050",
+    "name": "Band Y Raises",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 50,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-051",
+    "name": "Band T Raises",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 51,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-052",
+    "name": "Band W Raises",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 52,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-053",
+    "name": "Band Shoulder Distractions",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "15 sec each"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 53,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-054",
+    "name": "Band Reverse Shoulder Distractions",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "15 sec each"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 54,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-055",
+    "name": "Band 90/90 External Rotation to Press",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 55,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        185
+      ]
+    }
+  },
+  {
+    "id": "yard-library-056",
+    "name": "Band Diagonal Pulls",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "5 each direction"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 56,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-057",
+    "name": "Band Biceps Curls",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 57,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-058",
+    "name": "Band Triceps Extensions",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Additional band movements",
+    "source": "yard-library",
+    "placements": {
+      "1": "10"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 58,
+      "fmtrx_category_id": 9,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-059",
+    "name": "Grip Strength",
+    "equipment": "Grip trainer",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "100 reps each hand",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 59,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-060",
+    "name": "Wrist Flexion",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 60,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-061",
+    "name": "Wrist Extension",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 61,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-062",
+    "name": "Forearm Pronation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 62,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-063",
+    "name": "Forearm Supination",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 63,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-064",
+    "name": "Finger Extensions",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "20",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 64,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-065",
+    "name": "Rice Bucket Series",
+    "equipment": "Rice bucket",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "30 sec",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 65,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-066",
+    "name": "Wrist Circles",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Grip & forearm activation",
+    "source": "yard-library",
+    "placements": {
+      "1": "10 each direction",
+      "4": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 66,
+      "fmtrx_category_id": 10,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-067",
+    "name": "Rotational Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=KN-ilhAvEes",
+    "coachCue": "Hip rotation, separation and rotational power",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 67,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Rotational throws · Rotational Power · Separation",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-068",
+    "name": "Rotational Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=EXV9UhUMTiY",
+    "coachCue": "Transfer force from lower to upper body",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 68,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Shot puts · Rotational Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-069",
+    "name": "Overhead Slam",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=0avOHdPelWo",
+    "coachCue": "Explosive trunk and whole-body power",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 69,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Slams · Linear Power",
+      "related_videos": [
+        94
+      ]
+    }
+  },
+  {
+    "id": "yard-library-070",
+    "name": "Rotational Slam",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=uHPRNHZ_Fx8",
+    "coachCue": "Rotation and lead-leg stability",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 70,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Slams · Rotational Power · Lead-Leg Block",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-071",
+    "name": "Chest Pass / Push Throw",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=upEOUUXso2Q",
+    "coachCue": "Linear force and upper-body power",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 71,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Push & partner · Linear Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-072",
+    "name": "Figure 8 Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=2pMu-th5KPs",
+    "coachCue": "Dynamic loading, rhythm and rotational sequencing",
+    "categoryGroup": "Foundational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 72,
+      "fmtrx_category_id": 11,
+      "related": false,
+      "tags": "Shot puts · Rotational Power · Hip Loading",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-073",
+    "name": "Step-Back Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=BUHiUvvQ-OE",
+    "coachCue": "Rear-hip loading",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 73,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Rotational throws · Rotational Power · Hip Loading",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-074",
+    "name": "Step-Back Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=c6txBU8V-YI",
+    "coachCue": "Weight transfer",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 74,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Shot puts · Rotational Power · Hip Loading",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-075",
+    "name": "Shuffle Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=HkxsGq9zAW4",
+    "coachCue": "Momentum into rotation",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 75,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Rotational throws · Rotational Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-076",
+    "name": "Shuffle Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=WkRzUqopxmE",
+    "coachCue": "Dynamic power",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 76,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Shot puts · Rotational Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-077",
+    "name": "Cross-Behind Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=IydfO9X3TOU",
+    "coachCue": "Lower-half sequencing",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 77,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Shot puts · Rotational Power · Hip Loading",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-078",
+    "name": "Split-Stance Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=d6qVBqZ9Msg",
+    "coachCue": "Rotational stability",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 78,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Rotational throws · Rotational Power · Lead-Leg Block",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-079",
+    "name": "Half-Kneeling Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=t1nELbCBVwE",
+    "coachCue": "Torso rotation",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 79,
+      "fmtrx_category_id": 12,
+      "related": false,
+      "tags": "Shot puts · Rotational Power · Separation",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-080",
+    "name": "Catch-and-Release Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=3oZ5WyNburc",
+    "coachCue": "Reactive rotational power",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 80,
+      "fmtrx_category_id": 12,
+      "related": true,
+      "tags": "Rotational throws · Rotational Power · Reactive Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-081",
+    "name": "Countermovement Shot Put",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=SWXtlcsslB4",
+    "coachCue": "Elastic power",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 81,
+      "fmtrx_category_id": 12,
+      "related": true,
+      "tags": "Shot puts · Reactive Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-082",
+    "name": "Hitting-Stance Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=SnxpIwvdzMo",
+    "coachCue": "Swing-specific movement · Hitters",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 82,
+      "fmtrx_category_id": 12,
+      "related": true,
+      "tags": "Rotational throws · Rotational Power · Separation",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-083",
+    "name": "Stride-and-Throw Scoop Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=T4viEv2N7AM",
+    "coachCue": "Stride and rotation",
+    "categoryGroup": "Dynamic & rotational power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 83,
+      "fmtrx_category_id": 12,
+      "related": true,
+      "tags": "Rotational throws · Rotational Power · Lead-Leg Block",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-084",
+    "name": "Single-Leg Slam",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=3iT8suL0T8Y",
+    "coachCue": "Single-leg stability",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 84,
+      "fmtrx_category_id": 13,
+      "related": true,
+      "tags": "Slams · Lead-Leg Block",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-085",
+    "name": "Split-Stance Overhead Slam",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+    "coachCue": "Front-leg stability",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 85,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Slams · Linear Power · Lead-Leg Block",
+      "related_videos": [
+        95
+      ]
+    }
+  },
+  {
+    "id": "yard-library-086",
+    "name": "Diagonal Slam",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=4iMlkzHSuC8",
+    "coachCue": "Cross-body force transfer",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 86,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Slams · Rotational Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-087",
+    "name": "Diagonal Flick Throw",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=l0yoDuqnQKA",
+    "coachCue": "Rotation and lead-leg bracing",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 87,
+      "fmtrx_category_id": 13,
+      "related": true,
+      "tags": "Rotational throws · Rotational Power · Lead-Leg Block",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-088",
+    "name": "Forward Overhead Throw",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=-yBsH0pAo1g",
+    "coachCue": "Linear power",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 88,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Push & partner · Linear Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-089",
+    "name": "Reverse Overhead Throw",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=uFqrSFTM8d4",
+    "coachCue": "Posterior-chain power",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 89,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Vertical power · Vertical Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-090",
+    "name": "Vertical Medicine Ball Toss",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=DkXOcubFzgg",
+    "coachCue": "Vertical power production",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 90,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Vertical power · Vertical Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-091",
+    "name": "Squat-to-Throw",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=FPTqHRY5-ME",
+    "coachCue": "Ground force production",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 91,
+      "fmtrx_category_id": 13,
+      "related": false,
+      "tags": "Vertical power · Vertical Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-092",
+    "name": "Partner Reactive Throws",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=dGY2z6Ys8B8",
+    "coachCue": "Athletic coordination",
+    "categoryGroup": "Full-body power",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 92,
+      "fmtrx_category_id": 13,
+      "related": true,
+      "tags": "Push & partner · Reactive Power",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-093",
+    "name": "Hip Throws",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=hRrSypuiwHM",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": "2 × 5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 93,
+      "fmtrx_category_id": 14,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-094",
+    "name": "Two-Hand Slams",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=0avOHdPelWo",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": "2 × 5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 94,
+      "fmtrx_category_id": 14,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        69
+      ]
+    }
+  },
+  {
+    "id": "yard-library-095",
+    "name": "Two-Hand Slams: Split Stance",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=vQYTMF_T7j4",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 95,
+      "fmtrx_category_id": 14,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        85
+      ]
+    }
+  },
+  {
+    "id": "yard-library-096",
+    "name": "Two-Hand Slams: Feet Together",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=0avOHdPelWo",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 96,
+      "fmtrx_category_id": 14,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-097",
+    "name": "Run and Guns",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=xQ5nmbOeOUA",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 97,
+      "fmtrx_category_id": 14,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        138
+      ]
+    }
+  },
+  {
+    "id": "yard-library-098",
+    "name": "Throws from Knees",
+    "equipment": "Medicine ball",
+    "videoUrl": "https://www.youtube.com/watch?v=RJxksAOKsSQ",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers medicine ball",
+    "source": "yard-library",
+    "placements": {
+      "5": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 98,
+      "fmtrx_category_id": 14,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-099",
+    "name": "Reverse Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=G3RKCmTEyKs",
+    "coachCue": "Posterior shoulder and deceleration",
+    "categoryGroup": "Arm preparation & deceleration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 99,
+      "fmtrx_category_id": 15,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-100",
+    "name": "Kneeling Abbreviated Arm Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=q-jECb3k2gA",
+    "coachCue": "Isolated arm action",
+    "categoryGroup": "Arm preparation & deceleration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 100,
+      "fmtrx_category_id": 15,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-101",
+    "name": "Split-Stance Abbreviated Arm Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=PY3mChHH0yk",
+    "coachCue": "Arm positioning and rotation",
+    "categoryGroup": "Arm preparation & deceleration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 101,
+      "fmtrx_category_id": 15,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-102",
+    "name": "Pivot Pickoffs",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+    "coachCue": "Arm action and torso rotation",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 102,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        175
+      ]
+    }
+  },
+  {
+    "id": "yard-library-103",
+    "name": "Abbreviated Pivot Pickoffs",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+    "coachCue": "Isolated upper-body sequencing",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 103,
+      "fmtrx_category_id": 16,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-104",
+    "name": "Hop-Back Pivot Pickoffs",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+    "coachCue": "Dynamic arm sequencing",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 104,
+      "fmtrx_category_id": 16,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-105",
+    "name": "Ten-Toes Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+    "coachCue": "Upper-body rotation",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 105,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-106",
+    "name": "Abbreviated Ten-Toes",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+    "coachCue": "Arm positioning",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 106,
+      "fmtrx_category_id": 16,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-107",
+    "name": "Full Hip Turn Ten-Toes",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=hmHRLhRV4GY",
+    "coachCue": "Hip-to-arm connection",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 107,
+      "fmtrx_category_id": 16,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-108",
+    "name": "Lasso – Level 1",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=150s",
+    "coachCue": "Rotation with level shoulders",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 108,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-109",
+    "name": "Lasso – Level 2",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=396s",
+    "coachCue": "Shoulder tilt",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 109,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-110",
+    "name": "Lasso – Level 3",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=-FIM13IkkJw&t=562s",
+    "coachCue": "Weight transfer",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 110,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-111",
+    "name": "Figure 8",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+    "coachCue": "Fluid arm path",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 111,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        145,
+        146
+      ]
+    }
+  },
+  {
+    "id": "yard-library-112",
+    "name": "Figure 8 Rhythm Rocker",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+    "coachCue": "Arm timing and rhythm",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 112,
+      "fmtrx_category_id": 16,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-113",
+    "name": "Arm Action Freestyle",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=0bMk0-Qb3aY",
+    "coachCue": "Relaxed, athletic arm movement",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 113,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-114",
+    "name": "Hover Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=LZ23xI_s1Ww",
+    "coachCue": "Arm timing within the delivery",
+    "categoryGroup": "Arm path & timing",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 114,
+      "fmtrx_category_id": 16,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-115",
+    "name": "Traditional Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=208s",
+    "coachCue": "Hip-shoulder separation",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 115,
+      "fmtrx_category_id": 17,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        153
+      ]
+    }
+  },
+  {
+    "id": "yard-library-116",
+    "name": "High-Cock Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=138s",
+    "coachCue": "Arm positioning at rotation",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 116,
+      "fmtrx_category_id": 17,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-117",
+    "name": "Flip-Up Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=190s",
+    "coachCue": "Arm timing",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 117,
+      "fmtrx_category_id": 17,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-118",
+    "name": "Stationary Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=239s",
+    "coachCue": "Pelvic and torso dissociation",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 118,
+      "fmtrx_category_id": 17,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-119",
+    "name": "Step-Back Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc&t=393s",
+    "coachCue": "Rear-hip loading",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 119,
+      "fmtrx_category_id": 17,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-120",
+    "name": "Self-Toss Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=v3IBryZpmjc",
+    "coachCue": "Athletic arm action",
+    "categoryGroup": "Hip-shoulder separation",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 120,
+      "fmtrx_category_id": 17,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-121",
+    "name": "Rhythm Rockers",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=U__OwPjuKMQ",
+    "coachCue": "Weight transfer and sequencing",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 121,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-122",
+    "name": "Dynamic Rockers",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+    "coachCue": "Rear-leg engagement",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 122,
+      "fmtrx_category_id": 18,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-123",
+    "name": "KBO Rockers",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=7mQSKCy3Z8o",
+    "coachCue": "Maintaining posture",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 123,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-124",
+    "name": "Step-Backs",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+    "coachCue": "Rear-hip loading",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 124,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-125",
+    "name": "Step-Back Slide Steps",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+    "coachCue": "Linear movement",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 125,
+      "fmtrx_category_id": 18,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-126",
+    "name": "Rotational Step-Backs",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=a7Ho_jfvtGU",
+    "coachCue": "Pelvic rotation",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 126,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-127",
+    "name": "Bauer Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=nyffXaWT24M",
+    "coachCue": "Dynamic weight transfer",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 127,
+      "fmtrx_category_id": 18,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-128",
+    "name": "Kikuchi Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=TZHjxXVn3MQ",
+    "coachCue": "Lower-half sequencing",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 128,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-129",
+    "name": "Darvish Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=P0zuMPDELLc",
+    "coachCue": "Staying stacked",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 129,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-130",
+    "name": "Janitor Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=2154s",
+    "coachCue": "Counter-rotation",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 130,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-131",
+    "name": "Hook 'Em Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=w7Lp6NpKBpg",
+    "coachCue": "Posture and balance",
+    "categoryGroup": "Lower-half development",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 131,
+      "fmtrx_category_id": 18,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        154
+      ]
+    }
+  },
+  {
+    "id": "yard-library-132",
+    "name": "Slam Board Roll-Ins",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+    "coachCue": "Front-leg bracing",
+    "categoryGroup": "Lead-leg block",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 132,
+      "fmtrx_category_id": 19,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-133",
+    "name": "Hurdle Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=HLGEHVC6A3k&t=547s",
+    "coachCue": "Lead-leg mechanics",
+    "categoryGroup": "Lead-leg block",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 133,
+      "fmtrx_category_id": 19,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-134",
+    "name": "Constrained Lasso Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=RUPKpOoe9ms",
+    "coachCue": "Rotational stability",
+    "categoryGroup": "Lead-leg block",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 134,
+      "fmtrx_category_id": 19,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-135",
+    "name": "Drop-Step Throws / Turn and Burns",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+    "coachCue": "Dynamic force transfer",
+    "categoryGroup": "Lead-leg block",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 135,
+      "fmtrx_category_id": 19,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-136",
+    "name": "Walking Wind-Ups",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+    "coachCue": "Forward momentum and sequencing",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 136,
+      "fmtrx_category_id": 20,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-137",
+    "name": "Overhead Hands Walking Wind-Ups",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=x0AJaedcHqU",
+    "coachCue": "Rhythm and arm timing",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 137,
+      "fmtrx_category_id": 20,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-138",
+    "name": "Run and Guns",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=0IOtRAI-8qk&t=3009s",
+    "coachCue": "Dynamic throwing velocity",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 138,
+      "fmtrx_category_id": 20,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        97
+      ]
+    }
+  },
+  {
+    "id": "yard-library-139",
+    "name": "One-Step Crow Hops",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=P0XrQSlnu1A",
+    "coachCue": "Momentum transfer",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 139,
+      "fmtrx_category_id": 20,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-140",
+    "name": "Full Stretch Delivery",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+    "coachCue": "Game-specific transfer",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 140,
+      "fmtrx_category_id": 20,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-141",
+    "name": "Full Wind-Up Delivery",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=QRpI9HVO7n0",
+    "coachCue": "Game-specific transfer",
+    "categoryGroup": "Full-body integration",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 141,
+      "fmtrx_category_id": 20,
+      "related": true,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-142",
+    "name": "Reverse Pivots",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=F1hduSf5J_Y",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": "",
+      "7": "45 ft · baseball"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 142,
+      "fmtrx_category_id": 21,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        165
+      ]
+    }
+  },
+  {
+    "id": "yard-library-143",
+    "name": "Lasso Drill",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=-FIM13IkkJw",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": "",
+      "7": "60 ft · baseball"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 143,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-144",
+    "name": "Rocker Throws",
+    "equipment": "PlyoCare balls",
+    "videoUrl": "https://www.youtube.com/watch?v=qs8NhAWrOig",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": "",
+      "7": "70 ft · baseball"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 144,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-145",
+    "name": "Standing Figure 8s",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 145,
+      "fmtrx_category_id": 21,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        111
+      ]
+    }
+  },
+  {
+    "id": "yard-library-146",
+    "name": "Kneeling Figure 8s",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "https://www.youtube.com/watch?v=OJMYGqwhxhw",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 146,
+      "fmtrx_category_id": 21,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        111
+      ]
+    }
+  },
+  {
+    "id": "yard-library-147",
+    "name": "Seated Throws",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 147,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-148",
+    "name": "Field Goals",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 148,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-149",
+    "name": "One-Leg Slams",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 149,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-150",
+    "name": "Jump Backs",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 150,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-151",
+    "name": "Rev Ups",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 151,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-152",
+    "name": "Double Plays",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 152,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-153",
+    "name": "Roll-In Throws",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 153,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        115
+      ]
+    }
+  },
+  {
+    "id": "yard-library-154",
+    "name": "Walking Hook ’Em",
+    "equipment": "PlyoCare ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers PlyoCare",
+    "source": "yard-library",
+    "placements": {
+      "6": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 154,
+      "fmtrx_category_id": 21,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        131
+      ]
+    }
+  },
+  {
+    "id": "yard-library-155",
+    "name": "Palm Down ER Circles",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "3/3"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 155,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-156",
+    "name": "Palm Up ER Circles",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "3/3"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 156,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-157",
+    "name": "Green Ball ER Raises",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "3"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 157,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-158",
+    "name": "Alternating Green Ball ER Raises",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "3/3"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 158,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-159",
+    "name": "Green Ball Swimmers",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 159,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-160",
+    "name": "ER Up Green Ball Rotations",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5/5"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 160,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-161",
+    "name": "Green Ball Wall Taps – I",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 161,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-162",
+    "name": "Green Ball Wall Taps – Y",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 162,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-163",
+    "name": "Green Ball Wall Taps – T",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 163,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-164",
+    "name": "Green Ball Wall Taps – ER",
+    "equipment": "Green ball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": "5 each side"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 164,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-165",
+    "name": "Reverse Pivots",
+    "equipment": "",
+    "videoUrl": "https://www.youtube.com/watch?v=xeRVdWnuMuM",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 165,
+      "fmtrx_category_id": 22,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        142,
+        169
+      ]
+    }
+  },
+  {
+    "id": "yard-library-166",
+    "name": "Cuban Press",
+    "equipment": "",
+    "videoUrl": "https://www.youtube.com/watch?v=fFxpHv2LxEo",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 166,
+      "fmtrx_category_id": 22,
+      "related": true,
+      "tags": "",
+      "related_videos": [
+        171
+      ]
+    }
+  },
+  {
+    "id": "yard-library-167",
+    "name": "Two-Arm Throws",
+    "equipment": "",
+    "videoUrl": "https://www.youtube.com/watch?v=XFxAM5_W4HY",
+    "coachCue": "",
+    "categoryGroup": "FlameBangers arm prep",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 167,
+      "fmtrx_category_id": 22,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        170
+      ]
+    }
+  },
+  {
+    "id": "yard-library-168",
+    "name": "Wrist Weight Reverse Throws",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Deceleration",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 168,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-169",
+    "name": "Wrist Weight Reverse Pivots",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Arm sequencing",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 169,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        165
+      ]
+    }
+  },
+  {
+    "id": "yard-library-170",
+    "name": "Wrist Weight Two-Arm Throws",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Arm path",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 170,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        167
+      ]
+    }
+  },
+  {
+    "id": "yard-library-171",
+    "name": "Wrist Weight Cuban Press",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Shoulder activation",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 171,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        166
+      ]
+    }
+  },
+  {
+    "id": "yard-library-172",
+    "name": "Wrist Weight Arm Circles",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Shoulder movement",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 172,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-173",
+    "name": "Wrist Weight Figure 8s",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Arm fluidity",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 173,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-174",
+    "name": "Wrist Weight Swimmers",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 174,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-175",
+    "name": "Wrist Weight Pivot Pickoffs",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Torso rotation",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 175,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        102
+      ]
+    }
+  },
+  {
+    "id": "yard-library-176",
+    "name": "Wrist Weight Overhead Raises",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Shoulder activation",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 176,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-177",
+    "name": "Wrist Weight Reverse Flies",
+    "equipment": "Wrist weights",
+    "videoUrl": "",
+    "coachCue": "Posterior shoulder",
+    "categoryGroup": "Wrist weight series",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 177,
+      "fmtrx_category_id": 23,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-178",
+    "name": "Side-Lying External Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "External rotators",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 178,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-179",
+    "name": "Standing External Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "1": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 179,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        39
+      ]
+    }
+  },
+  {
+    "id": "yard-library-180",
+    "name": "Standing Internal Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Internal rotators",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "1": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 180,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        38
+      ]
+    }
+  },
+  {
+    "id": "yard-library-181",
+    "name": "90/90 External Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder control",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "1": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 181,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        41
+      ]
+    }
+  },
+  {
+    "id": "yard-library-182",
+    "name": "90/90 Internal Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder control",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "1": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 182,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        40
+      ]
+    }
+  },
+  {
+    "id": "yard-library-183",
+    "name": "External Rotation Isometric Hold",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Rotator cuff stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 183,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-184",
+    "name": "Internal Rotation Isometric Hold",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Rotator cuff stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 184,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-185",
+    "name": "External Rotation to Press",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder control",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 185,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        55
+      ]
+    }
+  },
+  {
+    "id": "yard-library-186",
+    "name": "Bottoms-Up Kettlebell Hold",
+    "equipment": "Kettlebell",
+    "videoUrl": "",
+    "coachCue": "Shoulder stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 186,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-187",
+    "name": "Bottoms-Up Kettlebell Carry",
+    "equipment": "Kettlebell",
+    "videoUrl": "",
+    "coachCue": "Dynamic stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 187,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-188",
+    "name": "Shoulder Tube Oscillations",
+    "equipment": "Shoulder tube",
+    "videoUrl": "",
+    "coachCue": "Rhythmic stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "9": "2 × 15–20 sec"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 188,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-189",
+    "name": "Shoulder Tube – Overhead",
+    "equipment": "Shoulder tube",
+    "videoUrl": "",
+    "coachCue": "Overhead stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 189,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-190",
+    "name": "Shoulder Tube – 90/90",
+    "equipment": "Shoulder tube",
+    "videoUrl": "",
+    "coachCue": "Rotational stability",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 190,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-191",
+    "name": "Shoulder Tube – Side",
+    "equipment": "Shoulder tube",
+    "videoUrl": "",
+    "coachCue": "Shoulder activation",
+    "categoryGroup": "Shoulder & rotator cuff",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 191,
+      "fmtrx_category_id": 24,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-192",
+    "name": "Scapular Push-Ups",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Scapular movement",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 192,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-193",
+    "name": "Scapular Wall Slides",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Upward rotation",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 193,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-194",
+    "name": "Wall Angels",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 194,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-195",
+    "name": "Serratus Wall Slides",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Serratus activation",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 195,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-196",
+    "name": "Serratus Punches",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Scapular protraction",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 196,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": [
+        49
+      ]
+    }
+  },
+  {
+    "id": "yard-library-197",
+    "name": "Prone Y Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Lower trapezius",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 197,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-198",
+    "name": "Prone T Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Middle trapezius",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 198,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-199",
+    "name": "Prone W Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Scapular control",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 199,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-200",
+    "name": "Prone I Raises",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder extension",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 200,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-201",
+    "name": "Prone Swimmers",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Scapular mobility",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 201,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-202",
+    "name": "Scapular Pull-Ups",
+    "equipment": "Pull-up bar",
+    "videoUrl": "",
+    "coachCue": "Scapular control",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 202,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-203",
+    "name": "Wall Lift-Offs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Overhead control",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 203,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-204",
+    "name": "Bear Crawl Shoulder Taps",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Closed-chain stability",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 204,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-205",
+    "name": "Quadruped Shoulder Taps",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder stability",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 205,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-206",
+    "name": "Push-Up Plus",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Serratus activation",
+    "categoryGroup": "Scapular stability & control",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 206,
+      "fmtrx_category_id": 25,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-207",
+    "name": "Single-Arm Rebounders",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Reactive stability",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 207,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-208",
+    "name": "Two-Arm Rebounders",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Upper-body coordination",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 208,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-209",
+    "name": "Reverse Rebounders",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Deceleration",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 209,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-210",
+    "name": "90/90 Rebounders",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Rotational stability",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 210,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-211",
+    "name": "Overhead Rebounders",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Overhead control",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 211,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-212",
+    "name": "Side-Lying Ball Drops",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Reactive external rotation",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 212,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-213",
+    "name": "Prone Ball Drops",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Posterior shoulder",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 213,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-214",
+    "name": "Standing Ball Drops",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Reactive stability",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 214,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-215",
+    "name": "Wall Dribbles – Overhead",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Shoulder endurance",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 215,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-216",
+    "name": "Wall Dribbles – 90/90",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Dynamic stability",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 216,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-217",
+    "name": "Wall Dribbles – Figure 8",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Multidirectional control",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 217,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-218",
+    "name": "Wall Dribbles – Side to Side",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Shoulder control",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 218,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-219",
+    "name": "Ball Circles Against Wall",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Joint stability",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 219,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-220",
+    "name": "Alphabet Against Wall",
+    "equipment": "Ball / rebounder or wall",
+    "videoUrl": "",
+    "coachCue": "Multidirectional control",
+    "categoryGroup": "Plyometric arm care & rebounders",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 220,
+      "fmtrx_category_id": 26,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-221",
+    "name": "Shoulder CARs",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Controlled range of motion",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 221,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-222",
+    "name": "Arm Circles – Forward",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 222,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-223",
+    "name": "Arm Circles – Backward",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 223,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-224",
+    "name": "Cross-Body Arm Swings",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Dynamic mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 224,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-225",
+    "name": "Overhead Arm Swings",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 225,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-226",
+    "name": "Quadruped T-Spine Rotation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Thoracic rotation",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 226,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-227",
+    "name": "Thread the Needle",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Thoracic mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 227,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-228",
+    "name": "Open Books",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Thoracic rotation",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 228,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-229",
+    "name": "Wall Pec Stretch",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Chest mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 229,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-230",
+    "name": "Lat Stretch on Bench",
+    "equipment": "Bench",
+    "videoUrl": "",
+    "coachCue": "Lat mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 230,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-231",
+    "name": "Prayer Stretch",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Shoulder flexion",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 231,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-232",
+    "name": "Band-Assisted Lat Stretch",
+    "equipment": "Resistance band",
+    "videoUrl": "",
+    "coachCue": "Overhead mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 232,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-233",
+    "name": "Foam Roller Shoulder Flexion",
+    "equipment": "Foam roller",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 233,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-234",
+    "name": "Foam Roller T-Spine Extensions",
+    "equipment": "Foam roller",
+    "videoUrl": "",
+    "coachCue": "Thoracic extension",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 234,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-235",
+    "name": "PVC Pass-Throughs",
+    "equipment": "PVC pipe",
+    "videoUrl": "",
+    "coachCue": "Shoulder mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 235,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-236",
+    "name": "PVC External Rotation",
+    "equipment": "PVC pipe",
+    "videoUrl": "",
+    "coachCue": "Rotational mobility",
+    "categoryGroup": "Shoulder mobility & range of motion",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "2": "Coach sets"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 236,
+      "fmtrx_category_id": 27,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-237",
+    "name": "Wrist Flexor Stretch",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Forearm mobility",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 237,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-238",
+    "name": "Wrist Extensor Stretch",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Forearm mobility",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 238,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-239",
+    "name": "Eccentric Wrist Curls",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Forearm strength",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 239,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-240",
+    "name": "Reverse Wrist Curls",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Extensor strength",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 240,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-241",
+    "name": "Radial Deviation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Wrist control",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 241,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-242",
+    "name": "Ulnar Deviation",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Wrist control",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 242,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-243",
+    "name": "Hammer Pronation",
+    "equipment": "Hammer",
+    "videoUrl": "",
+    "coachCue": "Forearm rotation",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 243,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-244",
+    "name": "Hammer Supination",
+    "equipment": "Hammer",
+    "videoUrl": "",
+    "coachCue": "Forearm rotation",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 244,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-245",
+    "name": "Towel Wring-Outs",
+    "equipment": "Towel",
+    "videoUrl": "",
+    "coachCue": "Grip endurance",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 245,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-246",
+    "name": "Plate Pinches",
+    "equipment": "Weight plate",
+    "videoUrl": "",
+    "coachCue": "Grip strength",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 246,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-247",
+    "name": "Farmer’s Carry",
+    "equipment": "Carry weights",
+    "videoUrl": "",
+    "coachCue": "Grip and shoulder stability",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 247,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-248",
+    "name": "Waiter Walks",
+    "equipment": "Carry weight",
+    "videoUrl": "",
+    "coachCue": "Overhead stability",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": "",
+      "9": "2 × 15 yd per arm"
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 248,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-249",
+    "name": "FlexBar Twists",
+    "equipment": "FlexBar",
+    "videoUrl": "",
+    "coachCue": "Forearm control",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 249,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-library-250",
+    "name": "FlexBar Oscillations",
+    "equipment": "FlexBar",
+    "videoUrl": "",
+    "coachCue": "Reactive forearm stability",
+    "categoryGroup": "Elbow, wrist & forearm care",
+    "source": "yard-library",
+    "placements": {
+      "4": ""
+    },
+    "metadata": {
+      "fmtrx_catalog_id": 250,
+      "fmtrx_category_id": 28,
+      "related": false,
+      "tags": "",
+      "related_videos": []
+    }
+  },
+  {
+    "id": "yard-card-7-1",
+    "name": "Easy Catch",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "Get loose with your partner."
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-1",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-7-5",
+    "name": "Play Catch",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "Let your arm work freely. Feel the torso turn and pull the arm through.",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "Work out to about 120 ft"
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-5",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-7-6",
+    "name": "Stretch It Out",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "Run backward, turn and launch on a high arc. Think over the lights.",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "Build toward 250 ft only if comfortable"
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-6",
+      "is_optional": true
+    }
+  },
+  {
+    "id": "yard-card-7-7",
+    "name": "Full Stretch",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "1 smooth running throw at your comfortable distance"
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-7",
+      "is_optional": true
+    }
+  },
+  {
+    "id": "yard-card-7-8",
+    "name": "Pull-Downs",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "Work in quickly. Hand on top, on a line at head height. Skips are fine. Walk the rest of the way in as needed.",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "Hard days only · up to 8 · 1 throw every 15–20 ft on the way in"
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-8",
+      "is_optional": true
+    }
+  },
+  {
+    "id": "yard-card-7-9",
+    "name": "Changeups",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "Keep your normal arm action.",
+    "categoryGroup": "Throwing",
+    "source": "yard-library",
+    "placements": {
+      "7": "80 ft · 10 with intent"
+    },
+    "metadata": {
+      "fmtrx_card_step": "7-9",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-8-1",
+    "name": "Fastballs",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Mound Work",
+    "source": "yard-library",
+    "placements": {
+      "8": "5 away + 5 in"
+    },
+    "metadata": {
+      "fmtrx_card_step": "8-1",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-8-2",
+    "name": "Curveballs",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Mound Work",
+    "source": "yard-library",
+    "placements": {
+      "8": "5 away + 5 in"
+    },
+    "metadata": {
+      "fmtrx_card_step": "8-2",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-8-3",
+    "name": "Changeups",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Mound Work",
+    "source": "yard-library",
+    "placements": {
+      "8": "5 away + 5 in"
+    },
+    "metadata": {
+      "fmtrx_card_step": "8-3",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-8-4",
+    "name": "Fastballs Up",
+    "equipment": "Baseball",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Mound Work",
+    "source": "yard-library",
+    "placements": {
+      "8": "3 to finish"
+    },
+    "metadata": {
+      "fmtrx_card_step": "8-4",
+      "is_optional": false
+    }
+  },
+  {
+    "id": "yard-card-9-1",
+    "name": "PlyoCare Rebounders",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Keep rebounds light and controlled.",
+    "categoryGroup": "Recovery",
+    "source": "yard-library",
+    "placements": {
+      "9": "2 × 10"
+    },
+    "metadata": {
+      "fmtrx_card_step": "9-1",
+      "is_optional": true
+    }
+  },
+  {
+    "id": "yard-card-9-4",
+    "name": "FungoMetrics J-Bands",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "",
+    "categoryGroup": "Recovery",
+    "source": "yard-library",
+    "placements": {
+      "9": "1 light round"
+    },
+    "metadata": {
+      "fmtrx_card_step": "9-4",
+      "is_optional": true
+    }
+  },
+  {
+    "id": "yard-card-9-6",
+    "name": "Running",
+    "equipment": "",
+    "videoUrl": "",
+    "coachCue": "Cool down at an easy pace.",
+    "categoryGroup": "Recovery",
+    "source": "yard-library",
+    "placements": {
+      "9": "3–5 min"
+    },
+    "metadata": {
+      "fmtrx_card_step": "9-6",
+      "is_optional": true
+    }
+  }
+]
