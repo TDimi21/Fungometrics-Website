@@ -160,3 +160,53 @@ Check token expiry when GitHub returns 401/403; rerun --configure-token to rotat
 References
 https://docs.github.com/en/rest/actions/artifacts
 https://docs.github.com/en/rest/actions/workflow-runs
+
+Application backup retention and disk-space protection
+- Normal deployments and --check require at least 10 GiB free BEFORE preflight,
+  artifact downloads, maintenance, code changes or migrations. Real deployments
+  recheck after artifact/dependency preparation and before the application backup.
+- The threshold increases with the estimated work: 110% of included application
+  file bytes, two maximum-sized frontend ZIP copies plus expanded frontend assets,
+  twice the current vendor size, deployment assets and a 2 GiB workspace reserve.
+  Migration releases additionally reserve 210% of the estimated SQL size for the
+  temporary SQL and compressed copy that coexist during checksum verification.
+  Estimated SQL is at least 4 GiB, or larger based on existing partial SQL sizes or
+  four times a previous compressed database dump. These are conservative estimates,
+  not a guarantee against unrelated concurrent disk use or sudden database growth.
+  Each filesystem used by the application/backup directories is checked separately;
+  requirements are combined when both share a filesystem. No automatic pruning is
+  attempted to rescue a low-space deployment.
+- After HTTP verification AND success.txt, while still holding .deployment.lock,
+  keep the newest five eligible successful application backups. Names must match
+  YYYYMMDDTHHMMSSZ-<12 lowercase hex>, with a valid timestamp and a matching full
+  success commit SHA. Order comes from the directory timestamp, not filesystem mtime.
+- Before removal, verify both retained archives: gzip CRC/trailer, streamed tar
+  structure/file contents, and ZIP integrity/CRC. Nothing is extracted. Missing,
+  truncated or corrupt retained archives stop cleanup; no older pair is substituted.
+- ONLY application.tar.gz and frontend.zip in older eligible successful backups are
+  unlinked. Directories, database.sql.gz, database.sql.partial, database-backup.json,
+  other SQL dumps, verification metadata, unknown files, Plesk backups, production
+  files and uploaded media are never targeted. Existing database backup creation
+  and verification behavior is unchanged.
+- Failed/incomplete backups and directories containing partials, symlinks, hard
+  links, special files or nested directories are skipped. Unknown regular files
+  are preserved. Nonmatching backup directory names are not processed. A skipped
+  backup can mean more than five application pairs remain on disk by design.
+- Retention errors warn and leave the verified deployment successful. Summary shows
+  selected retained pairs, archives removed, database preservation, recovered file
+  allocation, available space, usage percentage and a warning above 85% usage.
+  Recovered bytes use allocated file blocks; filesystem accounting/reflinks or open
+  file handles can mean the free-space increase differs. The final free-space
+  reading is authoritative. Verification is integrity checking, not a restore test.
+
+Manual cleanup (no deployment, GitHub token, PHP, or database connection required)
+Preview under the same deployment lock:
+  python3 scripts/deploy.py --cleanup-backups --dry-run
+Remove eligible old application archives under that lock:
+  python3 scripts/deploy.py --cleanup-backups
+Both commands use ~/fmtrx-deploy-backups. Dry run verifies retained archives and
+lists exact proposed deletions but deletes nothing. Cleanup does not need 10 GiB
+free, so it can be used to recover space before retrying a stopped deployment.
+A failed manual cleanup reports a warning and exits nonzero. --dry-run is only
+valid with --cleanup-backups; --check retains its existing preflight-only meaning.
+Do not combine cleanup with --migrate, --check, --configure-token or --prepare-artifact.

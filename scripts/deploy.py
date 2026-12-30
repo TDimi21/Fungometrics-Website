@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """FMTRX artifact deployment. Python 3.6+; no Node, GitHub CLI, or sudo required."""
 import argparse
+from contextlib import contextmanager
 import datetime
 import fcntl
 import getpass
@@ -15,6 +16,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import tarfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -348,6 +350,225 @@ def verify_http(manifest, commit):
             raise Stop('The new JavaScript asset is not being served correctly.')
 
 
+# Retention deliberately has no generic delete or recursive removal operation.
+APPLICATION_ARCHIVES = ('application.tar.gz', 'frontend.zip')
+BACKUP_NAME = re.compile(r'^(\d{8}T\d{6}Z)-([0-9a-f]{12})$')
+GIB = 1024 ** 3
+MIN_FREE_BYTES = 10 * GIB
+RETAIN_APPLICATION_BACKUPS = 5
+
+
+def plain_directory(path):
+    return stat.S_ISDIR(path.lstat().st_mode) and not any(p.is_symlink() for p in [path] + list(path.parents))
+
+
+def plain_file(path):
+    info = path.lstat()
+    return stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+
+
+@contextmanager
+def deployment_lock(backups):
+    if any(p.is_symlink() for p in [backups] + list(backups.parents)):
+        raise Stop('Backup directory must not be a symbolic link.')
+    backups.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not plain_directory(backups):
+        raise Stop('Backup path must be a regular directory.')
+    descriptor = os.open(str(backups / '.deployment.lock'), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, 'a') as lock:
+        info = os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise Stop('Deployment lock must be a regular, unlinked file.')
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Stop('Another deployment/check/cleanup is already running.')
+        yield
+
+
+def backup_candidates(backups):
+    candidates = []
+    skipped = 0
+    for directory in backups.iterdir():
+        match = BACKUP_NAME.fullmatch(directory.name)
+        if not match:
+            continue
+        try:
+            datetime.datetime.strptime(match.group(1), '%Y%m%dT%H%M%SZ')
+            if not plain_directory(directory):
+                skipped += 1
+                continue
+            entries = list(directory.iterdir())
+            # All normal backups are flat. Unknown regular files stay untouched;
+            # nested directories, partials, links and special files make this ineligible.
+            if any(('.partial' in p.name.lower() or p.name.lower().endswith(('.part', '.tmp', '.incomplete', '.next'))) or not plain_file(p) for p in entries):
+                skipped += 1
+                continue
+            marker = directory / 'success.txt'
+            if not marker.exists() or marker.stat().st_size > 128:
+                skipped += 1
+                continue
+            commit = marker.read_text().strip()
+            if not re.fullmatch('[0-9a-f]{40}', commit) or not commit.startswith(match.group(2)):
+                skipped += 1
+                continue
+            candidates.append(directory)
+        except (OSError, ValueError, UnicodeError):
+            skipped += 1
+    return sorted(candidates, key=lambda p: p.name, reverse=True), skipped
+
+
+def verify_application_archives(directory):
+    for name in APPLICATION_ARCHIVES:
+        path = directory / name
+        if not plain_file(path) or path.stat().st_size == 0:
+            raise Stop('Retained application archive is missing or unsafe: ' + str(path))
+    archive = directory / 'application.tar.gz'
+    # Drain gzip to verify its CRC/trailer, then validate the tar structure without
+    # extracting anything (archives may legitimately contain application symlinks).
+    with gzip.open(str(archive), 'rb') as stream:
+        while stream.read(1024 * 1024):
+            pass
+    with tarfile.open(str(archive), 'r|gz') as bundle:
+        count = 0
+        for member in bundle:
+            count += 1
+            if member.isfile():
+                with bundle.extractfile(member) as stream:
+                    while stream.read(1024 * 1024):
+                        pass
+        if not count:
+            raise Stop('Retained application tar is empty: ' + str(archive))
+    with zipfile.ZipFile(str(directory / 'frontend.zip')) as bundle:
+        if not bundle.namelist() or bundle.testzip() is not None:
+            raise Stop('Retained frontend ZIP is empty or corrupt: ' + str(directory))
+
+
+def prune_application_backups(backups, dry_run=False, report=None):
+    # Caller holds deployment_lock. Every deletion below is explicitly allowlisted.
+    report = report if report is not None else {}
+    report.update(retained=0, removed=0, recovered=0, skipped=0, planned=0, planned_bytes=0)
+    if not plain_directory(backups):
+        raise Stop('Unsafe backup directory; cleanup stopped.')
+    candidates, report['skipped'] = backup_candidates(backups)
+    retained = candidates[:RETAIN_APPLICATION_BACKUPS]
+    report['retained'] = len(retained)
+    # Never fall back to an older archive when a newest retained pair is missing.
+    for directory in retained:
+        verify_application_archives(directory)
+    if len(retained) < RETAIN_APPLICATION_BACKUPS:
+        return report
+    for directory in candidates[RETAIN_APPLICATION_BACKUPS:]:
+        # Recheck eligibility immediately before deletion under the same lock.
+        eligible, _ = backup_candidates(backups)
+        if directory not in eligible:
+            report['skipped'] += 1
+            continue
+        descriptor = os.open(str(directory), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            for name in APPLICATION_ARCHIVES:
+                try:
+                    info = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue  # Already pruned: repeated cleanup is harmless.
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise Stop('Backup changed during cleanup; remaining files preserved.')
+                report['planned'] += 1
+                report['planned_bytes'] += info.st_size
+                print(('Would remove: ' if dry_run else 'Removing: ') + str(directory / name))
+                if not dry_run:
+                    # Relative to the opened directory, never a symlink destination.
+                    os.unlink(name, dir_fd=descriptor)
+                    report['removed'] += 1
+                    report['recovered'] += getattr(info, 'st_blocks', 0) * 512
+        finally:
+            os.close(descriptor)
+    return report
+
+
+def storage_report(backups, status, report, dry_run=False):
+    usage = shutil.disk_usage(str(backups))
+    percent = 100.0 * usage.used / usage.total if usage.total else 0
+    print('Deployment status: ' + status)
+    print('Application backups retained: {} newest eligible successful deployments; {} ineligible directories skipped.'.format(report.get('retained', 0), report.get('skipped', 0)))
+    print('Application archives removed: {}'.format(report.get('removed', 0)))
+    print('Database backups preserved: ALL (cleanup never targets database files or verification metadata).')
+    print('Storage recovered: {:.2f} GiB'.format(report.get('recovered', 0) / GIB))
+    if dry_run:
+        print('Dry run: would remove {} application archives ({:.2f} GiB file bytes); nothing deleted.'.format(report.get('planned', 0), report.get('planned_bytes', 0) / GIB))
+    print('Available disk space: {:.2f} GiB; disk usage: {:.1f}%'.format(usage.free / GIB, percent))
+    if percent > 85:
+        print('WARNING: Disk usage exceeds 85%. Review storage before the next deployment.', file=sys.stderr)
+
+
+def finish_retention(backups, status, dry_run=False):
+    report = {}
+    completed = True
+    try:
+        prune_application_backups(backups, dry_run=dry_run, report=report)
+    except (Exception, KeyboardInterrupt) as error:
+        # Post-success cleanup cannot turn a verified deployment into a failure.
+        completed = False
+        print('WARNING: Application backup cleanup stopped; remaining backups preserved. ' + str(error), file=sys.stderr)
+    try:
+        storage_report(backups, status, report, dry_run=dry_run)
+    except Exception as error:
+        completed = False
+        print('WARNING: Storage reporting unavailable: ' + str(error), file=sys.stderr)
+    return completed
+
+
+def tree_bytes(root, excludes=()):
+    total = 0
+    if not root.exists():
+        return 0
+    if root.is_symlink():
+        raise Stop('Cannot safely estimate a symbolic-linked application tree: ' + str(root))
+    def scan_error(error):
+        raise Stop('Cannot estimate deployment space: ' + str(error))
+    for parent, directories, files in os.walk(str(root), followlinks=False, onerror=scan_error):
+        parent = Path(parent)
+        directories[:] = [name for name in directories if not (parent / name).is_symlink()
+                          and (parent / name).relative_to(root).as_posix() not in excludes]
+        for name in files:
+            path = parent / name
+            info = path.lstat()
+            if stat.S_ISREG(info.st_mode):
+                total += info.st_size
+    return total
+
+
+def require_deployment_space(root, backups, migrate=False):
+    # Conservative estimates: tar can be incompressible, vendor is replaced by
+    # Composer, and SQL + compressed SQL coexist during verification. Historical
+    # compressed dumps use a 4x expansion allowance; never assume <4 GiB SQL.
+    application = tree_bytes(root, ('node_modules', 'vendor', '.git', 'storage/logs',
+                                   'storage/framework/cache', 'storage/framework/sessions', 'storage/framework/views'))
+    sql = 4 * GIB
+    if migrate:
+        for directory in backups.iterdir():
+            if not BACKUP_NAME.fullmatch(directory.name) or not plain_directory(directory):
+                continue
+            for name, multiplier in [('database.sql.partial', 1), ('database.sql.gz', 4)]:
+                path = directory / name
+                if path.exists() and plain_file(path):
+                    sql = max(sql, path.stat().st_size * multiplier)
+    backup_need = int(application * 1.1) + 2 * MAX_ARCHIVE + MAX_EXPANDED + (int(sql * 2.1) if migrate else 0)
+    workspace_need = 2 * tree_bytes(root / 'vendor') + MAX_EXPANDED + 2 * GIB
+    devices = {}
+    for path, estimate in [(backups, backup_need), (root, workspace_need)]:
+        device = path.stat().st_dev
+        previous = devices.get(device, (path, 0))
+        devices[device] = (previous[0], previous[1] + estimate)
+    for path, estimate in devices.values():
+        required = max(MIN_FREE_BYTES, estimate)
+        available = shutil.disk_usage(str(path)).free
+        if available < required:
+            raise Stop('Insufficient disk space on {}: available {:.2f} GiB; required {:.2f} GiB. '
+                       'Free storage or expand the disk, then retry. Preview eligible application cleanup with '
+                       '--cleanup-backups --dry-run. Never remove database backups. No production code, maintenance mode, or migrations were changed.'.format(path, available / GIB, required / GIB))
+
+
 def deploy(args):
     root = Path(args.app_dir).resolve()
     if run(['git', 'rev-parse', '--show-toplevel'], root, True) != str(root):
@@ -355,13 +576,9 @@ def deploy(args):
     backups = Path.home() / 'fmtrx-deploy-backups'
     if root == backups.resolve() or root in backups.resolve().parents:
         raise Stop('Backups must be outside the application directory.')
-    backups.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with open(str(backups / '.deployment.lock'), 'a') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise Stop('Another deployment/check is already running.')
+    with deployment_lock(backups):
         migrate = getattr(args, 'migrate', False)
+        require_deployment_space(root, backups, migrate=migrate)
         current, target = preflight(root, migrate=migrate)
         php = args.php or ('/opt/plesk/php/8.2/bin/php' if Path('/opt/plesk/php/8.2/bin/php').exists() else shutil.which('php'))
         composer = args.composer or ('/usr/local/psa/var/modules/composer/composer.phar' if Path('/usr/local/psa/var/modules/composer/composer.phar').exists() else shutil.which('composer'))
@@ -394,6 +611,7 @@ def deploy(args):
             print('Preflight passed for {}. {} No npm build will run.'.format(target, 'Database backup and migrations requested.' if migrate else 'No migrations will run.'), flush=True)
             if args.check:
                 return
+            require_deployment_space(root, backups, migrate=migrate)
             backup = backups / (datetime.datetime.utcnow().strftime('%Y%m%dT%H%M%SZ') + '-' + target[:12])
             backup.mkdir(mode=0o700)
             (backup / 'deployed-commit.txt').write_text(current + '\n')
@@ -432,12 +650,15 @@ def deploy(args):
                     print('STOP: deployment failed. Maintenance mode requested. Backup: {}. Previous commit: {}. Do not reset/delete server files.'.format(backup, current), file=sys.stderr)
                 raise
             (backup / 'success.txt').write_text(target + '\n')
+            finish_retention(backups, 'SUCCESS')
             print('Deployment verified: {}. Login page and new JavaScript return HTTP 200. Test authenticated coach/player flows in your browser.'.format(target))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app-dir', default=os.getcwd())
+    parser.add_argument('--cleanup-backups', action='store_true', help='Prune only eligible older application archives under the deployment lock; no deployment.')
+    parser.add_argument('--dry-run', action='store_true', help='With --cleanup-backups, verify and preview without deleting files.')
     parser.add_argument('--migrate', action='store_true', help='Explicit migration release: back up the database and run pending migrations in maintenance mode. Pause external writers/workers first.')
     parser.add_argument('--check', action='store_true', help='Download/validate release and dependencies only; do not deploy.')
     parser.add_argument('--configure-token', action='store_true', help='Save a GitHub Actions read token outside the app (hidden prompt).')
@@ -447,8 +668,17 @@ def main():
     parser.add_argument('--php', help='Absolute PHP CLI binary path.')
     parser.add_argument('--composer', help='Absolute Composer PHP script/PHAR path.')
     args = parser.parse_args()
+    if args.dry_run and not args.cleanup_backups:
+        parser.error('--dry-run requires --cleanup-backups; use --check for deployment preflight.')
+    if args.cleanup_backups and (args.migrate or args.check or args.configure_token or args.prepare_artifact):
+        parser.error('--cleanup-backups cannot be combined with deployment, artifact, or token actions.')
     try:
-        if args.prepare_artifact:
+        if args.cleanup_backups:
+            backups = Path.home() / 'fmtrx-deploy-backups'
+            with deployment_lock(backups):
+                if not finish_retention(backups, 'NOT RUN (manual cleanup)', dry_run=args.dry_run):
+                    return 1
+        elif args.prepare_artifact:
             prepare_artifact(Path(args.prepare_artifact), args.commit, args.repository)
         elif args.configure_token:
             configure_token()

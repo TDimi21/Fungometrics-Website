@@ -219,7 +219,7 @@ class DeploymentFlowTests(unittest.TestCase):
     setUp = ArtifactTests.setUp
     archive = ArtifactTests.archive
     # Inherit real artifact verification; only external services/commands are mocked.
-    def flow(self, check=False, fail=None, migrate=False):
+    def flow(self, check=False, fail=None, migrate=False, cleanup_error=False):
         from types import SimpleNamespace
         root = self.base / 'app'
         root.mkdir()
@@ -242,6 +242,8 @@ class DeploymentFlowTests(unittest.TestCase):
                 raise deploy.Stop('incompatible dependency')
             if fail == 'migration' and 'migrate' in arguments:
                 raise deploy.Stop('migration failed')
+            if fail == 'database-backup' and arguments == ['database-backup']:
+                raise deploy.Stop('database backup failed')
             if fail == 'install' and '--optimize-autoloader' in arguments:
                 raise deploy.Stop('install failed')
             return ''
@@ -249,6 +251,20 @@ class DeploymentFlowTests(unittest.TestCase):
             if fail == 'artifact':
                 raise deploy.Stop('bad artifact')
             destination.write_bytes(archive.read_bytes())
+        verified = []
+        def verify(*arguments):
+            if fail == 'http':
+                raise deploy.Stop('HTTP failed')
+            verified.append(True)
+        def cleanup(backups, **kwargs):
+            self.assertEqual([True], verified)
+            self.assertEqual(1, len(list(backups.rglob('success.txt'))))
+            with self.assertRaises(deploy.Stop), deploy.deployment_lock(backups):
+                self.fail('cleanup must remain inside deployment lock')
+            command(['application-cleanup'], root)
+            if cleanup_error:
+                raise OSError('cleanup fixture error')
+            return {}
         args = SimpleNamespace(app_dir=str(root), php='/usr/bin/php', composer='/usr/bin/composer', check=check, migrate=migrate)
         with patch.object(Path, 'home', return_value=home), \
              patch.object(deploy, 'preflight', return_value=('b' * 40, COMMIT)), \
@@ -258,7 +274,9 @@ class DeploymentFlowTests(unittest.TestCase):
              patch.object(deploy, 'read_token', return_value='fake-token'), \
              patch.object(deploy, 'download_artifact', side_effect=download), \
              patch.object(deploy, 'run', side_effect=command), \
-             patch.object(deploy, 'verify_http', side_effect=deploy.Stop('HTTP failed') if fail == 'http' else None), \
+             patch.object(deploy, 'verify_http', side_effect=verify), \
+             patch.object(deploy, 'prune_application_backups', side_effect=cleanup) as retention, \
+             patch.object(deploy.shutil, 'disk_usage', return_value=SimpleNamespace(total=100 * deploy.GIB, used=20 * deploy.GIB, free=80 * deploy.GIB)), \
              patch.object(deploy.subprocess, 'run') as external:
             # Only the tar stream and fallback artisan down reach subprocess directly.
             external.return_value.returncode = 0
@@ -267,6 +285,10 @@ class DeploymentFlowTests(unittest.TestCase):
                     deploy.deploy(args)
             else:
                 deploy.deploy(args)
+            if fail or check:
+                retention.assert_not_called()
+            else:
+                retention.assert_called_once()
             fallback = list(external.call_args_list)
         return root, home, calls, fallback
 
@@ -305,6 +327,12 @@ class DeploymentFlowTests(unittest.TestCase):
         self.assertEqual(1, len(list(home.rglob('success.txt'))))
         self.assertFalse(any('migrate' in command or 'npm' in command for command in calls))
 
+    def test_cleanup_failure_does_not_change_success_or_request_maintenance(self):
+        root, home, calls, fallback = self.flow(cleanup_error=True)
+        self.assertEqual(1, len(list(home.rglob('success.txt'))))
+        self.assertFalse(any('artisan' in call[0][0] for call in fallback))
+        self.assertTrue((root / 'public/build/manifest.json').exists())
+
     def test_migration_backup_precedes_merge_and_migration(self):
         _, _, calls, _ = self.flow(migrate=True)
         backup = next(i for i, c in enumerate(calls) if 'database-backup' in c)
@@ -316,6 +344,18 @@ class DeploymentFlowTests(unittest.TestCase):
         self.assertLess(backup, merge)
         self.assertLess(merge, migration)
         self.assertLess(migration, up)
+
+    def test_database_failure_never_runs_cleanup_or_merge(self):
+        _, home, calls, _ = self.flow(migrate=True, fail='database-backup')
+        self.assertFalse(any('merge' in c or 'application-cleanup' in c for c in calls))
+        self.assertEqual([], list(home.rglob('success.txt')))
+
+    def test_space_is_rechecked_after_preparation_before_backup_or_maintenance(self):
+        with patch.object(deploy, 'require_deployment_space', side_effect=[None, deploy.Stop('space dropped')]) as space:
+            _, _, calls, fallback = self.flow(fail='space')
+        self.assertEqual(2, space.call_count)
+        self.assertFalse(any('artisan' in c or 'merge' in c for c in calls))
+        self.assertEqual([], fallback)
 
     def test_migration_failure_keeps_maintenance_and_old_assets(self):
         root, home, calls, fallback = self.flow(migrate=True, fail='migration')
