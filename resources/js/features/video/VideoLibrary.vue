@@ -3,12 +3,15 @@ import {apiBaseUrl} from '@/utils/apiTransport.js'
 import {computed,onMounted,onBeforeUnmount,ref,watch} from 'vue'
 import axios from 'axios'
 import {readVideoDuration} from './videoDuration.js'
+import {initialLibraryPlayer} from './librarySelection'
 import VideoThumbnail from './VideoThumbnail.vue'
 import TrainingDialog from '@/components/training/TrainingDialog.vue'
 import '@/components/training/training-theme.css'
 import Layout from '@/layout/Layout.vue'
 import {useAxiosAuth} from '@/composables/axios-auth'
 import {getAuthToken} from '@/utils/authToken'
+const props=defineProps({embedded:Boolean,initialPlayerId:String,startUploadCategory:String})
+const emit=defineEmits(['uploaded'])
 const {axiosGet,axiosPost,axiosDelete}=useAxiosAuth()
 const context=ref(null),playerId=ref(''),uploadPlayerId=ref(''),teamId=ref(''),videos=ref([]),nextPage=ref(null)
 const uploadTarget=ref('')
@@ -25,8 +28,8 @@ const authHeaders=()=>{const token=getAuthToken();return token?{Authorization:`B
 function closeVideo(){mediaGeneration++;mediaController?.abort();playing.value=null;playbackError.value='';if(mediaUrl.value)URL.revokeObjectURL(mediaUrl.value);mediaUrl.value=''}
 async function initialize(){
  error.value=''
- try{context.value=(await axiosGet('player-videos/context')).data;uploadPlayerId.value=context.value.players[0]?.id || '';await load()}
- catch(e){error.value=message(e)}
+ try{context.value=(await axiosGet('player-videos/context')).data;const chosen=initialLibraryPlayer(context.value,props.initialPlayerId);uploadPlayerId.value=chosen.upload;playerId.value=chosen.filter;await load();if(props.startUploadCategory)openUpload()}
+ catch(e){context.value=null;error.value=message(e)}
 }
 async function load(page=1){
  const request=++generation
@@ -43,7 +46,7 @@ async function load(page=1){
 watch(playerId,()=>{closeVideo();if(context.value)load()})
 watch(uploadPlayerId,()=>{teamId.value=uploadPlayer.value?.team_ids[0] || '';uploadError.value=''})
 function openUpload(){
- closeVideo();uploadTarget.value='';uploadError.value='';success.value='';file.value=null;title.value='';notes.value='';category.value='pitching';progress.value=0
+ closeVideo();uploadTarget.value='';uploadError.value='';success.value='';file.value=null;title.value='';notes.value='';category.value=['pitching','hitting'].includes(props.startUploadCategory)?props.startUploadCategory:'pitching';progress.value=0
  uploadPlayerId.value=playerId.value || context.value?.players[0]?.id || ''
  teamId.value=uploadPlayer.value?.team_ids[0] || '';uploadOpen.value=true
 }
@@ -66,6 +69,7 @@ async function upload(){
   file.value=null;uploadOpen.value=false
   if(playerId.value && playerId.value!==uploadPlayerId.value)playerId.value=uploadPlayerId.value
   else await load()
+  emit('uploaded')
  }catch(e){uploadError.value=message(e)}
  finally{busy.value=false}
 }
@@ -83,11 +87,11 @@ onMounted(initialize)
 onBeforeUnmount(()=>{generation++;closeVideo()})
 </script>
 <template>
- <Layout><main class="library">
+ <component :is="embedded ? 'div' : Layout"><main class="library" :class="{embedded}">
   <header class="library-heading"><div><h1>Video Library</h1><p>Browse your uploaded clips and videos shared with you.</p></div><button class="primary" :disabled="busy || !context?.players.length" @click="openUpload">＋ Add Player Video</button></header>
   <p v-if="success" role="status" class="success">{{success}}</p>
   <p v-if="error" role="alert" class="error">{{error}} <button :disabled="busy || loading" @click="context?load():initialize()">Retry</button></p>
-  <div v-if="context" class="library-filters"><label v-if="context.role==='coach'">Player<select v-model="playerId" :disabled="busy"><option value="">All players</option><option v-for="p in context.players" :key="p.id" :value="p.id">{{p.name}}</option></select></label><button :disabled="loading || busy" @click="load()">Refresh videos</button><span>{{videos.length}} videos shown</span></div>
+  <div v-if="context" class="library-filters"><label v-if="context.role==='coach' && !embedded">Player<select v-model="playerId" :disabled="busy"><option value="">All players</option><option v-for="p in context.players" :key="p.id" :value="p.id">{{p.name}}</option></select></label><button :disabled="loading || busy" @click="load()">Refresh videos</button><span>{{videos.length}} videos shown</span></div>
   <p v-if="loading" role="status">Loading library…</p>
   <section v-if="context && !loading && !error && !videos.length" class="empty-state"><h2>No videos yet</h2><p>{{context.players.length?'Add a player video to get started. Videos shared with you will appear here too.':'Add players to your roster before uploading a player video.'}}</p><button v-if="context.players.length" class="primary" @click="openUpload">＋ Add Player Video</button></section>
   <div class="video-grid">
@@ -103,7 +107,7 @@ onBeforeUnmount(()=>{generation++;closeVideo()})
   <TrainingDialog v-if="uploadOpen" title="Add Player Video" wide @close="closeUpload">
    <form id="player-video-upload" class="video-upload-form" @submit.prevent="upload">
     <p v-if="uploadError" role="alert" class="error">{{uploadError}}</p>
-    <div class="training-fields"><label>Player<select v-model="uploadPlayerId" :disabled="busy || context.role==='player'" required><option value="" disabled>Choose a player</option><option v-for="p in context.players" :key="p.id" :value="p.id">{{p.name}}</option></select></label><label v-if="context.role==='coach'">Team<select v-model="teamId" :disabled="busy" required><option v-for="id in uploadPlayer?.team_ids || []" :key="id" :value="id">{{context.teams.find(t=>t.id===id)?.name}}</option></select></label></div>
+    <div class="training-fields"><label>Player<select v-model="uploadPlayerId" :disabled="busy || context.role==='player' || (embedded && !!initialPlayerId)" required><option value="" disabled>Choose a player</option><option v-for="p in context.players" :key="p.id" :value="p.id">{{p.name}}</option></select></label><label v-if="context.role==='coach'">Team<select v-model="teamId" :disabled="busy" required><option v-for="id in uploadPlayer?.team_ids || []" :key="id" :value="id">{{context.teams.find(t=>t.id===id)?.name}}</option></select></label></div>
     <label v-if="context.role==='player'">Send to<select v-model="uploadTarget" :disabled="busy"><option value="">Keep private — share later</option><option v-for="target in targets" :key="target.key" :value="target.key">{{target.label}}</option></select></label>
     <label>Title<input v-model="title" maxlength="120" required :disabled="busy" placeholder="e.g. Bullpen mechanics"></label>
     <label>Category<select v-model="category" :disabled="busy"><option v-for="kind in ['pitching','hitting','fielding','other']" :key="kind">{{kind}}</option></select></label>
@@ -120,7 +124,7 @@ onBeforeUnmount(()=>{generation++;closeVideo()})
    <p>{{playing.player_name}}</p><p v-if="playbackError" role="alert" class="error">{{playbackError}}</p><video v-else-if="mediaUrl" class="video-player" :src="mediaUrl" controls playsinline preload="metadata" @error="playbackError='This format cannot play in this browser. Try an H.264 MP4.'"/><p v-else role="status">Loading video…</p>
    <template #footer><button @click="closeVideo">Close video</button></template>
   </TrainingDialog>
- </main></Layout>
+ </main></component>
 </template>
 <style scoped>
 .library{max-width:1400px;margin:auto;padding:24px;color:var(--app-text,#fff)}
@@ -128,6 +132,6 @@ onBeforeUnmount(()=>{generation++;closeVideo()})
 .library-filters{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:24px 0}.library-filters label{min-width:230px}.library label{display:block;margin:12px 0}.library select{display:block;width:100%;padding:10px;border:1px solid var(--app-border,#40516b);color:var(--app-text,#fff);background:var(--app-surface,#101c35);border-radius:8px}
 .library button{padding:10px 16px;background:var(--app-surface-soft,#204a7d);color:var(--app-text,#fff);border:1px solid var(--app-border,#40516b);border-radius:8px;min-height:44px;cursor:pointer}.library button.primary{background:var(--training-accent,#c00000);color:white}.library button:disabled{opacity:.5;cursor:default}.library :is(button,select):focus-visible{outline:2px solid #8ac7ff;outline-offset:3px}
 .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.video-card{min-width:0;background:var(--app-surface,#101c35);border:1px solid var(--app-border,#40516b);border-radius:12px;overflow:hidden}.video-card-body{padding:16px}.video-card h2{font-size:18px;font-weight:700;overflow-wrap:anywhere}.player-name{font-weight:600}.clip-notes{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.sharing{margin-top:14px;font-size:13px}.sharing summary{cursor:pointer;padding:10px 0}.sharing select{max-width:100%}.empty-state{padding:48px 20px;text-align:center;border:1px dashed var(--app-border,#40516b);border-radius:12px}.empty-state h2{font-size:22px;font-weight:700}
-.upload-guidance{padding:16px;border:1px solid #d6a347;border-radius:10px;background:#30291d;color:#fff0ce}.upload-guidance p{margin:8px 0 0;line-height:1.5}.error{padding:12px;background:var(--training-danger-bg,#5d2030);color:var(--training-danger,#ffb4b4);border-radius:8px}.success{padding:12px;background:var(--training-success-bg,#10352c);color:var(--training-success,#72e0ad);border-radius:8px}.video-upload-form>label{display:block;margin:14px 0}.video-upload-form progress{width:100%;accent-color:var(--training-accent)}.video-player{display:block;width:100%;max-height:65vh;margin-top:12px;background:#000}
+.upload-guidance{padding:16px;border:1px solid #d6a347;border-radius:10px;background:#30291d;color:#fff0ce}.upload-guidance p{margin:8px 0 0;line-height:1.5}.library.embedded{max-width:none;margin:0;padding:0}.error{padding:12px;background:var(--training-danger-bg,#5d2030);color:var(--training-danger,#ffb4b4);border-radius:8px}.success{padding:12px;background:var(--training-success-bg,#10352c);color:var(--training-success,#72e0ad);border-radius:8px}.video-upload-form>label{display:block;margin:14px 0}.video-upload-form progress{width:100%;accent-color:var(--training-accent)}.video-player{display:block;width:100%;max-height:65vh;margin-top:12px;background:#000}
 @media(max-width:1000px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.library{padding:14px}.video-grid{grid-template-columns:minmax(0,1fr)}.library-heading>button,.library-filters label{width:100%}}
 </style>

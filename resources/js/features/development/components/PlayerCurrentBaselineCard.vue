@@ -7,7 +7,7 @@ defineProps({ rows: { type: Array, default: () => [] }, assessmentRoute: { type:
     <dl>
       <div v-for="row in rows" :key="row.key"><dt>{{ row.label }}</dt><dd>{{ row.display_value || 'Needs Data' }}</dd></div>
     </dl>
-    <RouterLink :to="assessmentRoute" class="assessment-link">View Data Player Assessment</RouterLink>
+    <RouterLink :to="assessmentRoute" class="assessment-link">View Full Assessment</RouterLink>
   </section>
 </template>
 <style scoped>

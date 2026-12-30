@@ -11,6 +11,12 @@ import { canManageSubscriptions } from '@/utils/administration.js'
 import { resolvePlayerId, resolveTeamId } from '@/utils/identity.js'
 import { buildPlayerDevelopmentDashboard } from '../lib/playerDevelopmentDashboardAdapter.js'
 import PlayerDevelopmentVideo from '../components/PlayerDevelopmentVideo.vue'
+import {reviewTabs, reviewCategories, normalizeReviewTab, reviewMetrics} from '../lib/playerReview'
+import PlayerPercentileSummary from '../components/PlayerPercentileSummary.vue'
+import PlayerWorkoutReview from '../components/PlayerWorkoutReview.vue'
+import AssessmentModal from '../components/AssessmentModal.vue'
+import CoachAssessmentPanel from '../components/CoachAssessmentPanel.vue'
+import VideoLibrary from '@/features/video/VideoLibrary.vue'
 import PlayerIdentityCard from '../components/PlayerIdentityCard.vue'
 import PlayerCurrentBaselineCard from '../components/PlayerCurrentBaselineCard.vue'
 import PlayerGoalGapCard from '../components/PlayerGoalGapCard.vue'
@@ -39,9 +45,15 @@ const playersLoading = ref(false)
 const state = ref('idle')
 const errorMessage = ref('')
 const dataWindow = ref(365)
-const activeView = ref(route.query?.view === 'chart' ? 'chart' : 'overview')
+const activeView = ref(normalizeReviewTab(route.query?.view))
+const reviewCategory = ref('all')
+const assessmentOpen = ref(false)
+const uploadCategory = ref('')
+const videoRevision = ref(0)
+watch(() => route.query.view, value => { activeView.value = normalizeReviewTab(value) })
 const setActiveView = (view) => {
-  activeView.value = view
+  activeView.value = normalizeReviewTab(view)
+  if(view!=='videos')uploadCategory.value=''
   router.replace({ query: { ...route.query, view } })
 }
 const fitnessHistory = ref([])
@@ -73,9 +85,16 @@ const dashboard = computed(() => buildPlayerDevelopmentDashboard(live.value || {
   readOnly: isPlayerUser.value,
 }))
 
+const canAssess = computed(() => String(userStore.userData?.type || '').toLowerCase() === 'coach' && !!teamId.value)
+const filteredGroups = computed(() => dashboard.value.percentileGroups.filter(group => reviewCategory.value === 'all' || group.key === reviewCategory.value))
+function openVideoUpload(category) { uploadCategory.value = category; setActiveView('videos') }
+function videoUploaded() { videoRevision.value++; setActiveView('overview') }
+function reviewVideoMetrics(category) { reviewCategory.value = category; setActiveView('development') }
+async function assessmentSaved() { assessmentOpen.value = false; await loadDashboard() }
+
 const assessmentRoute = computed(() => ({
   name: 'assessment.reports',
-  query: playerId.value ? { scope: 'player', playerId: playerId.value } : { scope: 'player' },
+  query: playerId.value ? { player: playerId.value } : {},
 }))
 
 const playerRoute = (option) => ({
@@ -253,38 +272,67 @@ watch(
           </div>
         </details>
 
-        <nav class="view-tabs no-print" aria-label="Player development view" data-testid="development-view-tabs">
-          <button type="button" :class="{ active: activeView === 'overview' }" @click="setActiveView('overview')">Overview</button>
-          <button type="button" :class="{ active: activeView === 'chart' }" @click="setActiveView('chart')" data-testid="chart-tab">Chart</button>
-        </nav>
-
-        <div v-if="activeView === 'overview'" class="dashboard-grid">
-          <PlayerIdentityCard class="player-overview-card" :player="dashboard.player" :metrics="dashboard.quickMetrics" />
-          <section class="player-video-row no-print" aria-label="Player videos">
-            <PlayerDevelopmentVideo :key="`${playerId}-pitching`" :player-id="playerId" category="pitching" />
-            <PlayerDevelopmentVideo :key="`${playerId}-hitting`" :player-id="playerId" category="hitting" />
-          </section>
-          <aside class="left-column">
-            <PlayerCurrentBaselineCard :rows="dashboard.baseline" :assessment-route="assessmentRoute" />
-            <PlayerGoalGapCard :goals="dashboard.goals" />
-            <PlayerPriorityList :priorities="dashboard.priorities" />
-          </aside>
-          <section class="center-column">
-            <DevelopmentScoreStack :scores="dashboard.scores" />
-            <CoachActionPlanCard :actions="dashboard.actions" :can-add-to-planner="dashboard.permissions.canAddToPlanner" :read-only="dashboard.permissions.readOnly" />
-          </section>
-          <section class="right-column">
-            <PercentileRankingsPanel :groups="dashboard.percentileGroups" :comparison="dashboard.comparison" />
-            <CorrelationInsightsCard :correlation="dashboard.correlation" />
-            <div class="support-grid">
-              <RecoverySleepCard :recovery="dashboard.recovery" />
-              <StrengthMetricsCard :metrics="dashboard.strength" />
-              <MobilityAssessmentCard :metrics="dashboard.mobility" />
-            </div>
-          </section>
+        <div class="review-navigation no-print">
+          <nav class="view-tabs" aria-label="Player development view" data-testid="development-view-tabs">
+            <button v-for="tab in reviewTabs" :key="tab.id" type="button" :class="{active:activeView===tab.id}" :aria-pressed="activeView===tab.id" @click="setActiveView(tab.id)">{{tab.label}}</button>
+          </nav>
+          <div class="review-shortcuts">
+            <button type="button" @click="setActiveView('development')">Review percentiles</button>
+            <button v-if="canAssess" type="button" class="primary-shortcut" @click="assessmentOpen=true">＋ Update measurements</button>
+            <RouterLink v-if="isPlayerUser" :to="{name:'profile-player'}">Edit my information</RouterLink>
+            <button type="button" :disabled="loading" @click="loadDashboard">Refresh data</button>
+          </div>
         </div>
 
-        <PlayerMetricHistoryChart v-else :history="fitnessHistory" :intelligence="intelligence || {}" />
+        <div class="player-review-layout">
+          <aside class="review-sidebar">
+            <PlayerIdentityCard :key="playerId" :player="dashboard.player" :metrics="dashboard.quickMetrics" />
+            <PlayerCurrentBaselineCard :rows="dashboard.baseline" :assessment-route="assessmentRoute" />
+            <PlayerGoalGapCard :goals="dashboard.goals" />
+          </aside>
+          <section class="review-content" :aria-label="reviewTabs.find(tab=>tab.id===activeView)?.label">
+            <template v-if="activeView==='overview'">
+              <div class="review-videos">
+                <div v-for="category in ['hitting','pitching']" :key="category" class="video-and-metrics">
+                  <PlayerDevelopmentVideo :key="`${playerId}-${category}-${videoRevision}`" :player-id="playerId" :category="category" @upload="openVideoUpload" @review="reviewVideoMetrics" />
+                  <section class="key-metrics"><h2>{{category}} key metrics</h2><div><article v-for="metric in reviewMetrics(dashboard,category)" :key="metric.key"><span>{{metric.label}}</span><strong>{{metric.display}}</strong></article></div></section>
+                </div>
+              </div>
+              <div class="overview-summaries">
+                <DevelopmentScoreStack :scores="dashboard.scores" compact />
+                <PlayerPercentileSummary :groups="dashboard.percentileGroups" @review="setActiveView('development')" />
+                <CorrelationInsightsCard :correlation="dashboard.correlation" />
+              </div>
+              <div class="review-plan">
+                <CoachActionPlanCard :actions="dashboard.actions" :can-add-to-planner="dashboard.permissions.canAddToPlanner" :read-only="dashboard.permissions.readOnly" />
+                <PlayerPriorityList :priorities="dashboard.priorities" />
+              </div>
+            </template>
+            <template v-else-if="activeView==='development'">
+              <header class="review-panel-heading"><div><h2>Development &amp; percentiles</h2><p>Rankings update from saved measurements and the benchmark population.</p></div><button v-if="canAssess" @click="assessmentOpen=true">Update measurements</button><RouterLink v-if="canViewAdmin" :to="{name:'development.admin.benchmarks'}">Manage benchmarks</RouterLink></header>
+              <nav class="category-tabs" aria-label="Development categories"><button v-for="category in reviewCategories" :key="category.id" :aria-pressed="reviewCategory===category.id" :class="{active:reviewCategory===category.id}" @click="reviewCategory=category.id">{{category.label}}</button></nav>
+              <PercentileRankingsPanel :groups="filteredGroups" :comparison="dashboard.comparison" />
+              <div class="support-grid">
+                <StrengthMetricsCard v-if="['all','strength'].includes(reviewCategory)" :metrics="dashboard.strength" />
+                <MobilityAssessmentCard v-if="['all','athletic'].includes(reviewCategory)" :metrics="dashboard.mobility" />
+                <RecoverySleepCard v-if="['all','recovery'].includes(reviewCategory)" :recovery="dashboard.recovery" />
+              </div>
+              <DevelopmentScoreStack :scores="dashboard.scores" compact />
+            </template>
+            <template v-else-if="activeView==='assessments'">
+              <header class="review-panel-heading"><div><h2>Assessments &amp; additional information</h2><p>Review saved reports, measurements, mechanics notes and readiness information.</p></div><button v-if="canAssess" @click="assessmentOpen=true">＋ Add assessment</button><RouterLink :to="assessmentRoute">Open full reports →</RouterLink></header>
+              <CoachAssessmentPanel :key="playerId" :player-id="playerId" :player-name="dashboard.player.name" />
+            </template>
+            <template v-else-if="activeView==='workouts'">
+              <PlayerWorkoutReview :key="playerId" :player-id="playerId" :is-player="isPlayerUser" :can-manage="canAddToPlanner" />
+              <CoachActionPlanCard :actions="dashboard.actions" :can-add-to-planner="dashboard.permissions.canAddToPlanner" :read-only="dashboard.permissions.readOnly" />
+            </template>
+            <VideoLibrary v-else-if="activeView==='videos'" :key="playerId" embedded :initial-player-id="playerId" :start-upload-category="uploadCategory" @uploaded="videoUploaded" />
+            <PlayerMetricHistoryChart v-else-if="activeView==='trends'" :history="fitnessHistory" :intelligence="intelligence || {}" />
+          </section>
+        </div>
+        <AssessmentModal v-if="canAssess && assessmentOpen" :visible="assessmentOpen" :player-id="playerId" :player-name="dashboard.player.name" :team-id="teamId" @close="assessmentOpen=false" @saved="assessmentSaved" />
+
       </template>
     </main>
   </Layout>
@@ -411,33 +459,6 @@ watch(
   background: #ff2b4a;
   border-color: #ff2b4a;
   color: #ffffff;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(250px, .9fr) minmax(320px, 1.15fr) minmax(620px, 2.2fr);
-  gap: 12px;
-  max-width: 1780px;
-  margin: auto;
-  align-items: start;
-}
-
-.player-overview-card { min-width: 0; }
-.player-video-row {
-  grid-column: 2 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  min-width: 0;
-  align-items: start;
-}
-
-.left-column,
-.center-column,
-.right-column {
-  display: grid;
-  gap: 9px;
-  min-width: 0;
 }
 
 .support-grid {
@@ -631,20 +652,6 @@ watch(
 }
 
 @media (max-width: 1260px) {
-  .dashboard-grid {
-    grid-template-columns: minmax(250px, .8fr) minmax(330px, 1fr);
-  }
-
-  .left-column {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-
-  .right-column {
-    grid-column: 1 / -1;
-  }
-
   .support-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -659,22 +666,6 @@ watch(
     width: 100%;
     margin-left: 0;
     justify-content: space-between;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .left-column,
-  .center-column,
-  .right-column {
-    grid-column: 1;
-    grid-template-columns: 1fr;
-  }
-
-  .player-video-row {
-    grid-column: 1;
-    grid-template-columns: 1fr;
   }
 
   .support-grid {
@@ -718,16 +709,10 @@ watch(
     color: #111;
   }
 
-  .dashboard-grid {
-    grid-template-columns: 28% 30% 42%;
-    gap: 6px;
-    max-width: none;
-  }
-
-  .dashboard-grid :deep(section),
-  .dashboard-grid :deep(article),
-  .dashboard-grid :deep(.pd-card),
-  .dashboard-grid :deep(.score-card) {
+  .player-review-layout :deep(section),
+  .player-review-layout :deep(article),
+  .player-review-layout :deep(.pd-card),
+  .player-review-layout :deep(.score-card) {
     break-inside: avoid;
     box-shadow: none;
     background: #fff !important;
@@ -735,7 +720,7 @@ watch(
     border-color: #9aa4aa !important;
   }
 
-  .dashboard-grid :deep(*) {
+  .player-review-layout :deep(*) {
     text-shadow: none !important;
   }
 
@@ -748,4 +733,14 @@ watch(
     -webkit-print-color-adjust: exact;
   }
 }
+</style>
+
+<style scoped>
+.player-review-layout{display:grid;grid-template-columns:minmax(245px, .8fr) minmax(0, 2.8fr);gap:16px;max-width:1780px;margin:auto;align-items:start}
+.review-sidebar,.review-content,.video-and-metrics{display:grid;gap:14px;min-width:0}.review-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.review-navigation{max-width:1780px;margin:0 auto 14px}.review-navigation .view-tabs{margin:0;display:flex;flex-wrap:wrap;gap:8px}.review-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.review-shortcuts button,.review-shortcuts a,.review-panel-heading button,.review-panel-heading a{padding:8px 12px;border:1px solid #356272;border-radius:7px;color:#cbf4f2;font-size:12px;background:#0a2230}.review-shortcuts .primary-shortcut{border-color:#ff3654;background:#922039;color:white}
+.overview-summaries{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}.review-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.key-metrics{padding:12px;background:#071725;border:1px solid #326477;border-radius:12px}.key-metrics h2{text-transform:uppercase;font-size:13px;font-weight:800;margin-bottom:10px}.key-metrics>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.key-metrics article{display:grid;gap:4px;padding:8px;border:1px solid #284d5e;border-radius:8px;text-align:center}.key-metrics span{font-size:10px;color:#9bb7c7}.key-metrics strong{font-size:15px;color:#e7faf7}.review-panel-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:#081c29;border:1px solid #326477;border-radius:12px}.review-panel-heading h2{font-size:18px;font-weight:800}.review-panel-heading p{font-size:12px;color:#9bb7c7;margin-top:5px}.category-tabs{display:flex;flex-wrap:wrap;gap:7px}.category-tabs button{border:1px solid #326477;border-radius:20px;padding:8px 14px;font-size:12px;color:#a9d1df}.category-tabs button.active{background:#12595e;color:white;border-color:#56d8d6}
+@media(max-width:1260px){.player-review-layout{grid-template-columns:250px minmax(0,1fr)}.overview-summaries{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-summaries>:last-child{grid-column:1/-1}.key-metrics>div{grid-template-columns:1fr}.key-metrics article{grid-template-columns:1fr 1fr;text-align:left;align-items:center}}
+@media(max-width:820px){.player-review-layout{grid-template-columns:1fr}.review-videos,.review-plan,.overview-summaries{grid-template-columns:1fr}.key-metrics>div{grid-template-columns:repeat(3,minmax(0,1fr))}.key-metrics article{display:grid;grid-template-columns:1fr}.review-navigation .view-tabs button{padding:9px 12px;font-size:11px}}
+@media print{.player-review-layout{grid-template-columns:25% minmax(0,1fr);gap:8px}.review-videos,.review-panel-heading button,.review-panel-heading a,.category-tabs{display:none!important}.overview-summaries{grid-template-columns:1fr}.review-content{display:block}.review-plan{grid-template-columns:1fr}.key-metrics{display:none}}
 </style>

@@ -239,7 +239,9 @@ describe('Player Development Dashboard redesign', () => {
   })
 
   it('contains desktop, tablet, mobile, support-card, and print behavior', () => {
-    expect(page).toContain('minmax(250px, .9fr) minmax(320px, 1.15fr) minmax(620px, 2.2fr)')
+    expect(page).toContain('grid-template-columns:minmax(245px, .8fr) minmax(0, 2.8fr)')
+    expect(page).toContain('review-videos')
+    expect(page).toContain('reviewMetrics(dashboard,category)')
     expect(page).toContain('@media (max-width: 1260px)')
     expect(page).toContain('@media (max-width: 820px)')
     expect(page).toContain('overflow-x: hidden')
