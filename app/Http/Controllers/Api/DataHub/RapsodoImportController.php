@@ -26,8 +26,12 @@ final class RapsodoImportController extends Controller
             'player_id' => ['required', 'uuid', 'exists:users,id'],
             'destination' => ['required', Rule::in(['bullpen', 'pitching_practice', 'assessment'])],
             'template_fingerprint' => ['required', 'string', 'size:64'],
-            'file' => ['required', 'file', 'mimes:xlsx', "max:{$maxKb}"],
+            'file' => ['required', 'file', 'mimes:xlsx,csv,txt', "max:{$maxKb}"],
         ]);
+        abort_unless(in_array(strtolower($request->file('file')->getClientOriginalExtension()), ['xlsx', 'csv'], true), 422, 'Upload a Rapsodo CSV or XLSX file.');
+        $extension = strtolower($request->file('file')->getClientOriginalExtension());
+        $mime = strtolower((string) $request->file('file')->getMimeType());
+        abort_unless(in_array($mime, (array) config("data_hub.mime_types.{$extension}", []), true), 422, 'The file contents do not match the selected CSV or XLSX format.');
         $this->authorizeTeam($request, $data['team_id']);
         abort_unless(DB::table('player_teams')->where('team_id', $data['team_id'])->where('user_id', $data['player_id'])
             ->where('actual', true)->whereNull('deleted_at')->exists(), 422, 'Choose a current player from this team.');

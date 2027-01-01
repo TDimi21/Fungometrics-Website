@@ -241,7 +241,7 @@ final class BaseballDictionarySeeder extends Seeder
                 ['id' => $this->existingId('baseball_concept_aliases', 'normalized_alias', $normalized, 'platform_definition_id', $hitTraxPlatformId),'baseball_concept_id' => $conceptId,'alias' => $alias,'relationship_type' => $relationship,'source_unit_key' => $hitTraxUnits[$alias] ?? null,'confidence' => 'exact_equivalent' === $relationship ? 100 : 75,'is_official' => true,'status' => 'active','metadata' => json_encode(['source_platform' => 'hittrax']),'created_at' => $now,'updated_at' => $now]
             );
         }
-        DB::table('platform_definitions')->updateOrInsert(['key' => 'rapsodo'], ['id' => $this->existingId('platform_definitions', 'key', 'rapsodo'),'name' => 'Rapsodo','description' => 'Rapsodo pitching XLSX exports.','is_active' => true,'created_at' => $now,'updated_at' => $now]);
+        DB::table('platform_definitions')->updateOrInsert(['key' => 'rapsodo'], ['id' => $this->existingId('platform_definitions', 'key', 'rapsodo'),'name' => 'Rapsodo','description' => 'Rapsodo pitching XLSX and CSV exports.','is_active' => true,'created_at' => $now,'updated_at' => $now]);
         $rapsodoPlatformId = DB::table('platform_definitions')->where('key', 'rapsodo')->value('id');
         $rapsodoAliases = [
             'no' => ['session_context.event_number', null],
@@ -301,6 +301,7 @@ final class BaseballDictionarySeeder extends Seeder
                 ['id' => $this->existingId('baseball_concept_aliases', 'normalized_alias', $normalized, 'platform_definition_id', $blastPlatformId),'baseball_concept_id' => $conceptId,'alias' => $alias,'relationship_type' => 'exact_equivalent','source_unit_key' => $unit,'confidence' => 100,'is_official' => true,'status' => 'active','metadata' => json_encode(['source_platform' => 'blast-motion']),'created_at' => $now,'updated_at' => $now]
             );
         }
+        app(RapsodoCsvAliasSeeder::class)->run();
         DB::table('platform_definitions')->updateOrInsert(['key' => 'generic-csv'], ['id' => $this->existingId('platform_definitions', 'key', 'generic-csv'),'name' => 'Generic Spreadsheet','description' => 'Coach-provided CSV, TSV, and XLSX spreadsheets.','is_active' => true,'created_at' => $now,'updated_at' => $now]);
     }
 

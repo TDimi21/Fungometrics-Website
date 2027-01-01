@@ -38,7 +38,8 @@ const print = () => window.print()
     <RapsodoPitchTypeSummary :rows="report.pitch_types" />
 
     <div class="two-column report-section">
-      <RapsodoMovementChart :points="report.movement_points" :pitch-types="report.pitch_types" />
+      <RapsodoMovementChart :points="report.movement_points" :pitch-types="report.pitch_types" v-if="report.movement_points?.length || !report.induced_movement_points?.length" />
+      <RapsodoMovementChart v-else :points="report.induced_movement_points" :pitch-types="report.pitch_types" induced />
       <section class="panel usage" aria-labelledby="usage-title"><div class="panel-heading"><span>Pitch usage</span><h2 id="usage-title">What the athlete threw</h2></div><div class="usage-list"><div v-for="row in report.pitch_types" :key="`usage-${row.pitch_type}`"><header><b>{{ row.pitch_type }} · {{ row.display_name }}</b><span>{{ row.count }} · {{ num(row.usage_percentage) }}%</span></header><div class="track"><i :style="{width:`${row.usage_percentage}%`,background:color(row.pitch_type)}"></i></div></div></div></section>
     </div>
 

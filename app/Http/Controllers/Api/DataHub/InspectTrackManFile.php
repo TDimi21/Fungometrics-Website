@@ -59,8 +59,8 @@ final class InspectTrackManFile extends Controller
         if ('xlsx' === $extension && ! in_array($data['platform'], ['rapsodo', 'generic-csv'], true)) {
             return response()->json(['success' => false, 'message' => 'XLSX inspection is awaiting approval of a maintained PHP spreadsheet reader. Export CSV to continue.'], 422);
         }
-        if ('rapsodo' === $data['platform'] && 'xlsx' !== $extension) {
-            return response()->json(['success' => false, 'message' => 'This Rapsodo pitching format requires an XLSX workbook.'], 422);
+        if ('rapsodo' === $data['platform'] && !in_array($extension, ['xlsx', 'csv'], true)) {
+            return response()->json(['success' => false, 'message' => 'Upload a Rapsodo pitching CSV or XLSX file.'], 422);
         }
         if ('tsv' === $extension && 'generic-csv' !== $data['platform']) {
             return response()->json(['success' => false, 'message' => 'TSV inspection is available through Generic Spreadsheet.'], 422);

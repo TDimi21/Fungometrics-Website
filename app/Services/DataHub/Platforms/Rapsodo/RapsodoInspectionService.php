@@ -46,9 +46,11 @@ final class RapsodoInspectionService
         if ($invalidRows > 0) {
             $warnings[] = "{$invalidRows} pitch row(s) contain missing, invalid, or uncertain values.";
         }
-        $warnings[] = 'Workbook headers do not declare units. Suggested Rapsodo source units require coach confirmation.';
+        $warnings[] = 'Confirm source units before importing. CSV header units are used where declared; other units are suggested from the Rapsodo convention.';
         $columns = $this->sourceColumns($workbook['headers'], $workbook['source_rows']);
-        $sessionName = 'Rapsodo Pitching Session';
+        $sessionName = $workbook['player_name'] ?: 'Rapsodo Pitching Session';
+        $dates = array_values(array_unique(array_map(fn ($value) => substr($value, 0, 10), array_filter(array_column($rows, 'occurred_at')))));
+        sort($dates);
 
         return [
             'platform' => 'rapsodo',
@@ -63,8 +65,8 @@ final class RapsodoInspectionService
                 'header_count' => $workbook['header_count'],
             ],
             'session' => [
-                'dates' => [],
-                'primary_date' => null,
+                'dates' => $dates,
+                'primary_date' => $dates[0] ?? null,
                 'facility' => null,
                 'system' => 'Rapsodo',
                 'detected_session_count' => count($rows) > 0 ? 1 : 0,
@@ -82,7 +84,7 @@ final class RapsodoInspectionService
             'players' => [[
                 'source_key' => 'rapsodo:session:'.$workbook['worksheet'],
                 'source_name' => $sessionName,
-                'normalized_name' => 'rapsodo pitching session',
+                'normalized_name' => mb_strtolower($sessionName),
                 'external_player_id' => null,
                 'roles' => ['pitcher'],
                 'row_count' => count($rows),
@@ -94,16 +96,16 @@ final class RapsodoInspectionService
                 'external_name' => $sessionName,
                 'external_identifier' => null,
                 'data_types' => ['pitcher'],
-                'identity_missing' => true,
+                'identity_missing' => null === $workbook['player_name'],
                 'remember_mapping' => false,
-                'assignment_help' => 'No player name was found in the workbook. Connect this session to one selected-team roster player.',
+                'assignment_help' => $workbook['player_name'] ? 'Confirm the source pitcher and select the matching player on this team.' : 'No player name was found in the file. Connect this session to one selected-team roster player.',
             ]],
             'metrics_detected' => array_values($workbook['field_map']),
             'unknown_headers' => $workbook['unknown_headers'],
             'warnings' => array_values(array_unique($warnings)),
             'sample_rows' => array_slice(array_map(fn (array $row): array => [
                 'player_external_name' => $sessionName,
-                'occurred_at' => $row['event_time_display'],
+                'occurred_at' => $row['occurred_at'] ?? $row['event_time_display'],
                 'metrics' => array_filter([
                     'pitch_number' => $this->number($row['pitch_number'] ?? null),
                     'pitch_velocity_mph' => $this->number($row['pitch_velocity_mph'] ?? null),
@@ -112,6 +114,9 @@ final class RapsodoInspectionService
                     'spin_efficiency_percent' => $this->number($row['spin_efficiency_percent'] ?? null),
                     'horizontal_break_in' => $this->number($row['horizontal_break_in'] ?? null),
                     'vertical_break_in' => $this->number($row['vertical_break_in'] ?? null),
+                    'induced_vertical_break_in' => $this->number($row['induced_vertical_break_in'] ?? null),
+                    'plate_side_in' => $this->number($row['plate_side_in'] ?? null),
+                    'plate_height_in' => $this->number($row['plate_height_in'] ?? null),
                 ], fn ($value): bool => null !== $value),
                 'controlled_values' => [
                     'pitch_type' => ['raw' => $row['pitch_type'] ?? null, 'canonical_preview' => $row['pitch_type_canonical']],
@@ -138,7 +143,7 @@ final class RapsodoInspectionService
                 'worksheet_names' => $workbook['worksheet_names'],
                 'selected_worksheet' => $workbook['worksheet'],
                 'header_row' => $workbook['header_row'],
-                'has_player_identity' => false,
+                'has_player_identity' => null !== $workbook['player_name'],
             ],
         ];
     }
@@ -154,14 +159,18 @@ final class RapsodoInspectionService
             $numeric = array_values(array_filter($values, 'is_numeric'));
             $isNumeric = count($values) > 0 && count($numeric) === count($values);
             $normalized = TemplateFingerprintService::normalize($header);
+            $csvUnits = [];
+            foreach (RapsodoFieldMap::CSV_ALIASES as $csvHeader => $definition) $csvUnits[TemplateFingerprintService::normalize($csvHeader)] = $definition[1];
+            $unit = $csvUnits[$normalized] ?? self::UNITS[$normalized] ?? null;
             $transformations = match ($normalized) {
-                'strike' => ['Y → true', 'N → false'],
+                'strike', 'isstrike' => ['Y → true', 'N → false'],
                 'pitchtype' => ['FB → Fastball', '2FB → Two-Seam Fastball', 'CV → Curveball', 'SL → Slider', 'KN → Knuckleball'],
                 'time' => ['Excel time serial → displayed event time'],
+                'pitchcreatedat' => ['MM-DD-YYYY HH:mm:ss → source date and time; no timezone supplied'],
                 default => [],
             };
             $warnings = [];
-            if (isset(self::UNITS[$normalized])) {
+            if ($unit && !preg_match('/\((Inches|Feet|MPH|deg)\)/i', $header)) {
                 $warnings[] = 'Source unit is suggested from the Rapsodo field convention and requires confirmation.';
             }
             if ('rangle' === $normalized && in_array('-', $values, true)) {
@@ -172,7 +181,7 @@ final class RapsodoInspectionService
                 'source_column_name' => $header,
                 'normalized_source_column' => $normalized,
                 'sample_values' => array_slice(array_values(array_unique($values)), 0, 5),
-                'suggested_source_unit_key' => self::UNITS[$normalized] ?? null,
+                'suggested_source_unit_key' => $unit,
                 'controlled_value_transformations' => $transformations,
                 'warnings' => $warnings,
                 'details' => [
@@ -191,6 +200,7 @@ final class RapsodoInspectionService
     private function warnings(array $row): array
     {
         $warnings = [];
+        if (isset($row['event_timestamp']) && null === $row['occurred_at']) $warnings[] = 'Pitch timestamp is invalid; source date and time could not be verified.';
         $velocity = $this->number($row['pitch_velocity_mph'] ?? null);
         if (null === $velocity || $velocity <= 0 || $velocity > 110) {
             $warnings[] = 'Pitch velocity is missing or implausible.';
@@ -204,7 +214,7 @@ final class RapsodoInspectionService
         if (null === $efficiency || $efficiency < 0 || $efficiency > 100) {
             $warnings[] = 'Spin efficiency is outside 0–100.';
         }
-        if (1 !== preg_match('/^(?:0\\d|1[0-2])h:[0-5]\\dm$/', trim((string) ($row['spin_direction_clock'] ?? '')))) {
+        if (1 !== preg_match('/^(?:0?[0-9]|1[0-2])(?:h:|:)[0-5]?[0-9]m?$/', trim((string) ($row['spin_direction_clock'] ?? '')))) {
             $warnings[] = 'Spin direction is not a valid clock-face value.';
         }
         if (null === $row['strike_boolean']) {

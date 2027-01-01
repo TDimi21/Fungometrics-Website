@@ -129,13 +129,40 @@ final class RapsodoImportPersistenceTest extends TestCase
         $this->assertDatabaseCount('canonical_metrics', 0);
     }
 
+    public function test_csv_import_preserves_dates_units_and_induced_break(): void
+    {
+        $this->path = base_path('tests/Fixtures/DataHub/platforms/rapsodo/rapsodo_bullpen_70.csv');
+        $this->post('/api/data-hub/inspect', [
+            'platform' => 'rapsodo', 'team_id' => $this->team->id, 'session_type' => 'bullpen',
+            'file' => UploadedFile::fake()->createWithContent('bullpen.csv', file_get_contents($this->path)),
+        ])->assertOk()->assertJsonPath('data.counts.populated_pitch_rows', 70);
+        $this->approveMappings();
+        $response = $this->post('/api/data-hub/imports/rapsodo', $this->payload());
+        $response->assertCreated()->assertJsonPath('data.events', 70);
+        $this->assertDatabaseCount('canonical_events', 70);
+        $this->assertDatabaseHas('canonical_metrics', [
+            'original_header' => 'RelSpeed (MPH)', 'numeric_value' => 68.9,
+        ]);
+        $this->assertDatabaseHas('canonical_metrics', [
+            'original_header' => 'InducedVertBreak (Inches)', 'numeric_value' => 6.6,
+        ]);
+        $metric = DB::table('canonical_metrics')->where('original_header', 'PlateLocSide (Inches)')->where('original_value', '-11')->first();
+        $this->assertEqualsWithDelta(-11 / 12, (float) $metric->numeric_value, 0.00001);
+        $this->assertDatabaseMissing('canonical_metrics', ['original_value' => '--']);
+        $this->getJson('/api/data-hub/imports/'.$response->json('data.batch_id').'/rapsodo-report')
+            ->assertOk()->assertJsonPath('data.session.date', '2026-12-30')
+            ->assertJsonPath('data.session.total_pitches', 70)
+            ->assertJsonCount(70, 'data.induced_movement_points')
+            ->assertJsonCount(0, 'data.movement_points');
+    }
+
     /** @return array<string, mixed> */
     private function payload(): array
     {
         return [
             'platform' => 'rapsodo', 'team_id' => $this->team->id, 'player_id' => $this->player->id,
             'destination' => 'bullpen', 'template_fingerprint' => $this->fingerprint,
-            'file' => UploadedFile::fake()->createWithContent('Rapsodo 2-4-21-.xlsx', file_get_contents($this->path)),
+            'file' => UploadedFile::fake()->createWithContent(str_ends_with($this->path, '.csv') ? basename($this->path) : 'Rapsodo 2-4-21-.xlsx', file_get_contents($this->path)),
         ];
     }
 
@@ -143,7 +170,7 @@ final class RapsodoImportPersistenceTest extends TestCase
     {
         $platform = DB::table('platform_definitions')->where('key', 'rapsodo')->first();
         $metadata = new ImportFileMetadata(
-            basename($this->path), filesize($this->path), 'xlsx',
+            basename($this->path), filesize($this->path), pathinfo($this->path, PATHINFO_EXTENSION),
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', $this->path
         );
         $headers = app(RapsodoParser::class)->workbook($metadata)['headers'];
@@ -156,13 +183,13 @@ final class RapsodoImportPersistenceTest extends TestCase
                 'source_column_name' => $entry['source_column_name'],
                 'normalized_source_column' => $entry['normalized_source_column'],
                 'baseball_concept_id' => $entry['concept_id'],
-                'source_unit_id' => $entry['source_unit_key']
+                'source_unit_id' => ($entry['source_unit_key'] ?? null)
                     ? DB::table('unit_definitions')->where('key', $entry['source_unit_key'])->value('id') : null,
-                'canonical_unit_id' => $concept->canonical_unit_key
+                'canonical_unit_id' => $concept?->canonical_unit_key
                     ? DB::table('unit_definitions')->where('key', $concept->canonical_unit_key)->value('id') : null,
                 'transformation_key' => $entry['transformation_key'] ?? null,
                 'resolution_source' => $entry['resolution_source'], 'confidence' => $entry['confidence'],
-                'required_type' => null, 'action' => 'map', 'metadata' => null,
+                'required_type' => null, 'action' => $concept ? 'map' : 'ignore', 'metadata' => null,
             ];
         }, $resolved);
         app(PlayerMappingApprovalService::class)->approve($this->coach, $this->team->id, $platform->id, [[

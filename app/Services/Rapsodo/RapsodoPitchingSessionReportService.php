@@ -20,6 +20,7 @@ final class RapsodoPitchingSessionReportService
         'spin_direction' => 'pitching.spin_direction_clock',
         'horizontal_break' => 'pitching.horizontal_break',
         'vertical_break' => 'pitching.vertical_break',
+        'induced_vertical_break' => 'pitching.induced_vertical_break',
         'release_height' => 'pitching.release_height',
         'release_side' => 'pitching.release_side',
         'strike' => 'pitching.strike_result',
@@ -150,6 +151,11 @@ final class RapsodoPitchingSessionReportService
                     'event_id' => $event['id'], 'pitch_number' => $event['order'], 'pitch_type' => $event['pitch_type'],
                     'horizontal_break' => $event['horizontal_break'], 'vertical_break' => $event['vertical_break'],
                 ], $events))),
+            'induced_movement_points' => array_values(array_filter(array_map(fn (array $event): ?array =>
+                null === $event['horizontal_break'] || null === $event['induced_vertical_break'] ? null : [
+                    'event_id' => $event['id'], 'pitch_number' => $event['order'], 'pitch_type' => $event['pitch_type'],
+                    'horizontal_break' => $event['horizontal_break'], 'induced_vertical_break' => $event['induced_vertical_break'],
+                ], $events))),
             'release_points' => array_values(array_filter(array_map(fn (array $event): ?array =>
                 null === $event['release_side'] || null === $event['release_height'] ? null : [
                     'event_id' => $event['id'], 'pitch_number' => $event['order'], 'pitch_type' => $event['pitch_type'],
@@ -165,7 +171,7 @@ final class RapsodoPitchingSessionReportService
             'notes' => [
                 'Strike percentage is the Rapsodo source Y/N classification.',
                 'Movement and release values are descriptive session measurements, not grades.',
-                'Pitch location, batter context, and pitch outcomes were not available in this source.',
+                'Pitch location, batter context, and pitch outcomes are not displayed in this report.',
             ],
             '_scope' => $scope,
         ];
@@ -203,6 +209,7 @@ final class RapsodoPitchingSessionReportService
                 'spin_direction' => $text('spin_direction', ['spin_direction', 'spin_direction_clock']),
                 'horizontal_break' => $number('horizontal_break', ['horizontal_break', 'horizontal_break_in']),
                 'vertical_break' => $number('vertical_break', ['vertical_break', 'vertical_break_in']),
+                'induced_vertical_break' => $number('induced_vertical_break', ['induced_vertical_break_in']),
                 'release_height' => $number('release_height', ['release_height', 'release_height_ft']),
                 'release_side' => $number('release_side', ['release_side', 'release_side_ft']),
                 'strike' => $this->strike($this->metricValue($metrics, self::METRICS['strike']) ?? ($context['strike'] ?? $context['strike_boolean'] ?? null)),
@@ -234,6 +241,7 @@ final class RapsodoPitchingSessionReportService
                 'average_spin_efficiency' => $this->average($this->numbers($rows, 'spin_efficiency'), 1),
                 'average_horizontal_break' => $this->average($horizontal, 1),
                 'average_vertical_break' => $this->average($vertical, 1),
+                'average_induced_vertical_break' => $this->average($this->numbers($rows, 'induced_vertical_break'), 1),
                 'average_release_height' => $this->average($this->numbers($rows, 'release_height'), 2),
                 'average_release_side' => $this->average($this->numbers($rows, 'release_side'), 2),
                 'strike_percentage' => $this->percentage($strikes, 1),

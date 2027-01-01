@@ -1,5 +1,7 @@
 <script setup>
-defineProps({ rows: { type: Array, default: () => [] } })
+import { computed } from 'vue'
+const props = defineProps({ rows: { type: Array, default: () => [] } })
+const induced = computed(() => props.rows.some(row => row.average_induced_vertical_break != null) && props.rows.every(row => row.average_vertical_break == null))
 const number = (value, digits = 1) => value == null ? '—' : Number(value).toFixed(digits)
 const integer = value => value == null ? '—' : Math.round(Number(value)).toLocaleString()
 </script>
@@ -9,16 +11,16 @@ const integer = value => value == null ? '—' : Math.round(Number(value)).toLoc
     <div class="heading"><div><span>Pitch arsenal summary</span><h2 id="arsenal-title">Session pitch profiles</h2></div><p>Total Spin and True Spin are kept as separate source measurements.</p></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Pitch</th><th>Use</th><th>Velocity mph</th><th>Total Spin</th><th>True Spin</th><th>Efficiency</th><th>Break H / V</th><th>Strike %</th><th>Release H / S</th><th>Tilt</th></tr></thead>
+        <thead><tr><th>Pitch</th><th>Use</th><th>Velocity mph</th><th>Total Spin</th><th>True Spin</th><th>Efficiency</th><th>Break H / {{ induced ? 'IVB' : 'V' }}</th><th>Strike %</th><th>Release H / S</th><th>Tilt</th></tr></thead>
         <tbody><tr v-for="row in rows" :key="row.pitch_type">
-          <td><b>{{ row.pitch_type }}</b><small>{{ row.display_name }}</small></td><td>{{ row.count }}<small>{{ number(row.usage_percentage) }}%</small></td><td>{{ number(row.average_velocity) }}<small>{{ number(row.minimum_velocity) }}–{{ number(row.maximum_velocity) }}</small></td><td>{{ integer(row.average_spin_rate) }}<small>rpm</small></td><td>{{ integer(row.average_true_spin) }}<small>rpm</small></td><td>{{ number(row.average_spin_efficiency) }}<small>%</small></td><td>{{ number(row.average_horizontal_break) }} / {{ number(row.average_vertical_break) }}<small>inches</small></td><td>{{ number(row.strike_percentage) }}<small>source Y/N</small></td><td>{{ number(row.average_release_height,2) }} / {{ number(row.average_release_side,2) }}<small>feet</small></td><td>{{ row.average_tilt || '—' }}<small>clock</small></td>
+          <td><b>{{ row.pitch_type }}</b><small>{{ row.display_name }}</small></td><td>{{ row.count }}<small>{{ number(row.usage_percentage) }}%</small></td><td>{{ number(row.average_velocity) }}<small>{{ number(row.minimum_velocity) }}–{{ number(row.maximum_velocity) }}</small></td><td>{{ integer(row.average_spin_rate) }}<small>rpm</small></td><td>{{ integer(row.average_true_spin) }}<small>rpm</small></td><td>{{ number(row.average_spin_efficiency) }}<small>%</small></td><td>{{ number(row.average_horizontal_break) }} / {{ number(induced ? row.average_induced_vertical_break : row.average_vertical_break) }}<small>inches</small></td><td>{{ number(row.strike_percentage) }}<small>source Y/N</small></td><td>{{ number(row.average_release_height,2) }} / {{ number(row.average_release_side,2) }}<small>feet</small></td><td>{{ row.average_tilt || '—' }}<small>clock</small></td>
         </tr></tbody>
       </table>
     </div>
     <div class="mobile-cards">
       <article v-for="row in rows" :key="`mobile-${row.pitch_type}`">
         <header><div><b>{{ row.pitch_type }}</b><span>{{ row.display_name }}</span></div><strong>{{ row.count }} pitches · {{ number(row.usage_percentage) }}%</strong></header>
-        <dl><div><dt>Velocity</dt><dd>{{ number(row.average_velocity) }} mph</dd><small>{{ number(row.minimum_velocity) }}–{{ number(row.maximum_velocity) }}</small></div><div><dt>Total / True Spin</dt><dd>{{ integer(row.average_spin_rate) }} / {{ integer(row.average_true_spin) }}</dd><small>rpm</small></div><div><dt>Efficiency</dt><dd>{{ number(row.average_spin_efficiency) }}%</dd></div><div><dt>Break H / V</dt><dd>{{ number(row.average_horizontal_break) }} / {{ number(row.average_vertical_break) }}</dd><small>inches</small></div><div><dt>Source strikes</dt><dd>{{ number(row.strike_percentage) }}%</dd></div><div><dt>Tilt</dt><dd>{{ row.average_tilt || '—' }}</dd><small>clock</small></div></dl>
+        <dl><div><dt>Velocity</dt><dd>{{ number(row.average_velocity) }} mph</dd><small>{{ number(row.minimum_velocity) }}–{{ number(row.maximum_velocity) }}</small></div><div><dt>Total / True Spin</dt><dd>{{ integer(row.average_spin_rate) }} / {{ integer(row.average_true_spin) }}</dd><small>rpm</small></div><div><dt>Efficiency</dt><dd>{{ number(row.average_spin_efficiency) }}%</dd></div><div><dt>Break H / {{ induced ? 'IVB' : 'V' }}</dt><dd>{{ number(row.average_horizontal_break) }} / {{ number(induced ? row.average_induced_vertical_break : row.average_vertical_break) }}</dd><small>inches</small></div><div><dt>Source strikes</dt><dd>{{ number(row.strike_percentage) }}%</dd></div><div><dt>Tilt</dt><dd>{{ row.average_tilt || '—' }}</dd><small>clock</small></div></dl>
       </article>
     </div>
   </section>

@@ -73,7 +73,8 @@ final class RapsodoImportService
             throw new RuntimeException('The Rapsodo workbook contains no importable pitch rows.');
         }
 
-        $sessionDate = $this->sessionDate($file->getClientOriginalName(), (string) $workbook['worksheet']);
+        $timestamps = array_values(array_filter(array_column($rows, 'occurred_at')));
+        $sessionDate = [] !== $timestamps ? ['date' => substr(min($timestamps), 0, 10), 'source' => 'pitch_timestamp'] : $this->sessionDate($file->getClientOriginalName(), (string) $workbook['worksheet']);
         $snapshotId = (string) Str::uuid();
         $storageKey = "data-hub/imports/{$snapshotId}/".basename($file->getClientOriginalName());
         Storage::disk('local')->put($storageKey, file_get_contents($file->getRealPath()));
@@ -100,7 +101,8 @@ final class RapsodoImportService
                     'status' => 'processing', 'started_at' => $now, 'created_at' => $now, 'updated_at' => $now,
                 ]);
                 $sessionId = (string) Str::uuid();
-                $firstOccurredAt = $this->occurredAt($sessionDate['date'], $rows[0]['event_time_display'] ?? null);
+                $timestamps = array_values(array_filter(array_column($rows, 'occurred_at')));
+                $firstOccurredAt = [] !== $timestamps ? min($timestamps) : $this->occurredAt($sessionDate['date'], $rows[0]['event_time_display'] ?? null);
                 DB::table('external_sessions')->insert([
                     'id' => $sessionId, 'import_batch_id' => $batchId, 'team_id' => $teamId, 'player_id' => $playerId,
                     'platform_definition_id' => $platform->id, 'destination' => $destination,
@@ -119,7 +121,7 @@ final class RapsodoImportService
                     DB::table('canonical_events')->insert([
                         'id' => $eventId, 'external_session_id' => $sessionId, 'player_id' => $playerId,
                         'event_type' => 'pitch_sensor_event', 'event_order' => $index + 1,
-                        'occurred_at' => $this->occurredAt($sessionDate['date'], $row['event_time_display'] ?? null),
+                        'occurred_at' => $row['occurred_at'] ?? $this->occurredAt($sessionDate['date'], $row['event_time_display'] ?? null),
                         'source_row' => $sourceRow, 'source_record_key' => hash('sha256', "{$checksum}:{$sourceRow}"),
                         'source_context' => json_encode([
                             'worksheet' => $row['_worksheet'], 'source_pitch_number' => $row['pitch_number'] ?? null,
@@ -130,7 +132,7 @@ final class RapsodoImportService
 
                     foreach ($entries as $header => $entry) {
                         $raw = $row['_raw'][$header] ?? null;
-                        if (null === $raw || '' === trim((string) $raw) || '-' === trim((string) $raw)) {
+                        if (null === $raw || '' === trim((string) $raw) || in_array(trim((string) $raw), ['-', '--'], true)) {
                             continue;
                         }
                         $numeric = is_numeric($raw) ? (float) $raw : null;
@@ -179,7 +181,7 @@ final class RapsodoImportService
     private function metadata(UploadedFile $file): ImportFileMetadata
     {
         return new ImportFileMetadata(
-            $file->getClientOriginalName(), (int) $file->getSize(), 'xlsx',
+            $file->getClientOriginalName(), (int) $file->getSize(), mb_strtolower($file->getClientOriginalExtension()),
             (string) $file->getMimeType(), $file->getRealPath()
         );
     }

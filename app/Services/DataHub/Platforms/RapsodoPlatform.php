@@ -19,7 +19,7 @@ final class RapsodoPlatform extends AbstractImportPlatform
     }
     public function supportedFileTypes(): array
     {
-        return ['xlsx'];
+        return ['xlsx', 'csv'];
     }
     public function supportedSessionTypes(): array
     {

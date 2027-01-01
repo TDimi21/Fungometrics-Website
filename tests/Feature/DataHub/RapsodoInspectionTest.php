@@ -87,9 +87,9 @@ final class RapsodoInspectionTest extends TestCase
         $this->assertSame([
             'domains' => 14,
             'concepts' => 114,
-            'aliases' => 127,
+            'aliases' => 142,
             'units' => 19,
-            'conversions' => 8,
+            'conversions' => 10,
         ], $before);
         $this->seed(BaseballDictionarySeeder::class);
         $this->assertSame($before['domains'], DB::table('baseball_domains')->count());

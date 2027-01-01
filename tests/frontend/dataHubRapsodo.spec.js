@@ -12,8 +12,8 @@ describe('Data Hub Rapsodo pitching import', () => {
   const columns = source('resources/js/components/data-hub/ColumnMapping.vue')
   const review = source('resources/js/components/data-hub/InspectionReview.vue')
 
-  it('enables Rapsodo XLSX with pitching destinations and defaults to Bullpen', () => {
-    expect(platforms).toMatch(/key:\s*'rapsodo'[\s\S]*fileTypes:\s*\['xlsx'\]/)
+  it('enables Rapsodo XLSX and CSV with pitching destinations and defaults to Bullpen', () => {
+    expect(platforms).toMatch(/key:\s*'rapsodo'[\s\S]*fileTypes:\s*\['xlsx',\s*'csv'\]/)
     expect(platforms).toMatch(/key:\s*'rapsodo'[\s\S]*sessionTypes:\s*\['Bullpen',\s*'Pitching Practice',\s*'Assessment'\]/)
     expect(page).toContain("nextKey === 'rapsodo'")
     expect(page).toContain("? 'Bullpen' :")

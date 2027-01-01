@@ -19,7 +19,7 @@ export const DATA_HUB_PLATFORMS = [
     key: 'rapsodo',
     name: 'Rapsodo',
     initials: 'RA',
-    fileTypes: ['xlsx'],
+    fileTypes: ['xlsx', 'csv'],
     description: 'Pitching and hitting performance measurements.',
     sessionTypes: ['Bullpen', 'Pitching Practice', 'Assessment'],
   },

@@ -39,7 +39,7 @@ final class RapsodoTiltAverager
     private function minutes(mixed $value): ?int
     {
         $text = trim((string) $value);
-        if (1 !== preg_match('/^(00|0?[1-9]|1[0-2])(?:h|:)(?::)?([0-5]\d)m?$/i', $text, $matches)) {
+        if (1 !== preg_match('/^(00|0?[1-9]|1[0-2])(?:h|:)(?::)?([0-5]?\d)m?$/i', $text, $matches)) {
             return null;
         }
 
