@@ -32,7 +32,7 @@ class DataHubFoundationTest extends TestCase
         $registry = app(PlatformRegistry::class);
         $this->assertSame(['csv', 'xlsx'], $registry->get(ImportPlatform::TrackMan)->supportedFileTypes());
         $this->assertSame(['csv', 'xlsx'], $registry->get(ImportPlatform::HitTrax)->supportedFileTypes());
-        $this->assertSame(['xlsx'], $registry->get(ImportPlatform::Rapsodo)->supportedFileTypes());
+        $this->assertSame(['xlsx', 'csv'], $registry->get(ImportPlatform::Rapsodo)->supportedFileTypes());
         $this->assertSame(['csv'], $registry->get(ImportPlatform::BlastMotion)->supportedFileTypes());
 
         $this->assertSame(

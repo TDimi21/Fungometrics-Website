@@ -4,6 +4,13 @@ use App\Models\{User, Player, Team, Practice, PracticeLineUp, LongTossPractice, 
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 class GuidedLongTossTest extends TestCase {
+    protected function setUp(): void {
+        parent::setUp();
+        // Keep the 2005 birthday fixture at age 21 regardless of the calendar year.
+        // Laravel resets the test clock during teardown.
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-06-15 12:00:00', 'UTC'));
+    }
+
     private function setupGuide(): array {
         $coach=User::factory()->create(['type'=>'coach']);$player=User::factory()->create(['type'=>'player']);
         Player::factory()->create(['user_id'=>$player->id,'born_date'=>'2005-01-01']);
